@@ -7,6 +7,7 @@ import { useGetGovernanceActionHistoryQuery, useTranslation } from "@hooks";
 import {
   GovernanceActionHistoryCard,
   GovernanceActionHistoryEmptyState,
+  LoadFailed,
   SearchNotReady,
 } from "@molecules";
 
@@ -27,6 +28,7 @@ export const GovernanceActionHistoryList = () => {
     govActions,
     isGovActionsLoading,
     isSearchNotReady,
+    isLoadFailed,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
@@ -57,7 +59,7 @@ export const GovernanceActionHistoryList = () => {
             display: "flex",
             flex: 1,
             justifyContent: "center",
-            minHeight: "75vh",
+            minHeight: "40vh",
           }}
         >
           <CircularProgress />
@@ -66,24 +68,29 @@ export const GovernanceActionHistoryList = () => {
 
       {isSearchNotReady && <SearchNotReady />}
 
-      {!isGovActionsLoading && !isSearchNotReady && !actions.length && (
-        <Box sx={{ paddingY: 3 }}>
-          <GovernanceActionHistoryEmptyState
-            title={t("governanceActionHistoryList.noResults.title")}
-            description={t("governanceActionHistoryList.noResults.description")}
-          />
-        </Box>
-      )}
+      {isLoadFailed && <LoadFailed />}
+
+      {!isGovActionsLoading &&
+        !isSearchNotReady &&
+        !isLoadFailed &&
+        !actions.length && (
+          <Box sx={{ paddingY: 3 }}>
+            <GovernanceActionHistoryEmptyState
+              title={t("governanceActionHistoryList.noResults.title")}
+              description={t(
+                "governanceActionHistoryList.noResults.description",
+              )}
+            />
+          </Box>
+        )}
 
       {actions.length > 0 && (
-        <Box className="governance-actions-grid">
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
           {actions.map((action) => (
-            <Box
+            <GovernanceActionHistoryCard
               key={`${action.id}-${action.tx_hash}`}
-              sx={{ display: "flex", minWidth: 0 }}
-            >
-              <GovernanceActionHistoryCard action={action} />
-            </Box>
+              action={action}
+            />
           ))}
         </Box>
       )}

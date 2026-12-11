@@ -12,7 +12,9 @@ export type DRepVotingPowerListResponse = {
   view: string;
   /** NULL for the predefined options, which have no credential hash. */
   hashRaw: string | null;
-  votingPower: ApiInteger;
+  /** Null when there is no figure: a predefined option the provider has no
+   *  figure for, or a DRep with none in the newest snapshot (D179). */
+  votingPower: ApiInteger | null;
   givenName: string | null;
 };
 
@@ -64,6 +66,11 @@ export type DRepListItem = {
   type: DRepType;
   latestTxHash: string | null;
   latestRegistrationDate: string;
+  /**
+   * Stake addresses delegated to the DRep, from the provider (db-sync and
+   * Koios count them); null where it supplies none. Not in the Haskell body.
+   */
+  delegatorCount: number | null;
   metadataError: string | null;
   /**
    * CIP-119 `doNotList` from the DRep's document; the directory hides such a
