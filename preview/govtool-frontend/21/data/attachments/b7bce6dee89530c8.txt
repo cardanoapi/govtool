@@ -1,0 +1,4 @@
+✔ Uploaded Shannon-0e44ec77 metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 0116165611db7f6fde315c012c100d31f1463303fbf3fe5e76ed3a5ed78211c0
+✔ Tx completed

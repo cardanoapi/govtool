@@ -1,0 +1,6 @@
+✔ Uploaded Khalid-3109531d metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+✔ Uploaded fcfc9994-9550-48e9-86c9-81797f262d0b-Vote_Context.jsonld metadata to bucket
+ℹ Waiting for tx completion: 0161e71053a3483472606637c85560de2f3cff0c922947754475b4a5e22d8284
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()

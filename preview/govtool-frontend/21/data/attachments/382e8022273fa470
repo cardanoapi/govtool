@@ -1,0 +1,334 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 7-proposal-submission/proposalSubmission.ga.spec.ts >> 7H_2. Should submit a treasury requests proposal as governance action
+- Location: tests/7-proposal-submission/proposalSubmission.ga.spec.ts:34:7
+
+# Error details
+
+```
+Error: Error: expect(locator).toHaveText(expected) failed
+
+Locator: getByTestId('ga-submitted-modal-title')
+Expected pattern: /governance action submitted!/i
+Timeout: 60000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toHaveText" with timeout 60000ms
+  - waiting for getByTestId('ga-submitted-modal-title')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e6]: "Network: Preview"
+      - generic [ref=e7]: "|"
+      - link [ref=e8] [cursor=pointer]:
+        - /url: https://gov.tools/
+        - text: Go to Mainnet
+    - generic [ref=e9]:
+      - banner [ref=e10]:
+        - link [ref=e11] [cursor=pointer]:
+          - /url: "#main-content"
+          - text: Skip to main content
+        - generic [ref=e12]:
+          - link [ref=e13] [cursor=pointer]:
+            - /url: /dashboard
+          - navigation [ref=e15]:
+            - link [ref=e16] [cursor=pointer]:
+              - /url: /dashboard
+              - text: Home
+            - link [ref=e17] [cursor=pointer]:
+              - /url: /dreps
+              - text: DRep Directory
+            - link [ref=e18] [cursor=pointer]:
+              - /url: /actions
+              - text: Governance Actions
+            - link [ref=e19] [cursor=pointer]:
+              - /url: /activity
+              - text: Governance Activity
+            - link [ref=e20] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+              - text: Guides
+          - generic [ref=e21]:
+            - button [ref=e22] [cursor=pointer]
+            - button [ref=e26] [cursor=pointer]:
+              - generic [ref=e29]: stake_t…f64
+            - button [ref=e32] [cursor=pointer]
+            - button [ref=e37] [cursor=pointer]:
+              - generic [ref=e38]: K
+      - main [ref=e39]:
+        - generic [ref=e44]:
+          - navigation [ref=e46]:
+            - link [ref=e47] [cursor=pointer]:
+              - /url: /proposals
+              - text: Governance Actions
+            - generic [ref=e50]: Proposed
+            - generic [ref=e53]: Alioqui callide cultura audio valens veritas.
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - generic [ref=e56]: Treasury requests
+              - generic [ref=e57]: Active
+            - generic [ref=e58]:
+              - generic [ref=e59]:
+                - heading [level=1] [ref=e60]: Alioqui callide cultura audio valens veritas.
+                - generic [ref=e61]:
+                  - generic [ref=e62]: K
+                  - generic [ref=e63]: "@kiel83_1796976827485"
+              - generic [ref=e64]:
+                - button [ref=e66] [cursor=pointer]
+                - button [ref=e73] [cursor=pointer]
+            - generic [ref=e78]:
+              - generic [ref=e79]:
+                - generic [ref=e80]: Proposed on
+                - generic [ref=e81]: 11 December 2026
+              - generic [ref=e82]:
+                - generic [ref=e83]: Last edit
+                - generic [ref=e84]:
+                  - generic [ref=e85]: 11 December 2026
+                  - button [ref=e86] [cursor=pointer]: Review versions
+          - generic [ref=e87]:
+            - generic [ref=e88]:
+              - generic [ref=e89]:
+                - generic [ref=e90]:
+                  - heading [level=2] [ref=e91]: Abstract
+                  - paragraph [ref=e94]: curto balbus venia decerno cruentus
+                - generic [ref=e95]:
+                  - heading [level=2] [ref=e96]: Motivation
+                  - paragraph [ref=e99]: benevolentia amitto alioqui teres curso
+                - generic [ref=e100]:
+                  - heading [level=2] [ref=e101]: Rationale
+                  - paragraph [ref=e104]: exercitationem vel vero canto aeger
+              - generic [ref=e105]:
+                - heading [level=2] [ref=e106]: Treasury withdrawal
+                - generic [ref=e107]:
+                  - generic [ref=e108]:
+                    - generic [ref=e109]: Receiving address
+                    - generic [ref=e110]: stake_test1uryy73ahp64tl4nwel2pvyu348m3qr68vvg84hcaua0wfwqlltf64
+                  - generic [ref=e111]:
+                    - generic [ref=e112]: Amount
+                    - generic [ref=e113]: ₳ 166
+              - generic [ref=e115]:
+                - heading [level=2] [ref=e116]: Supporting links
+                - button [ref=e117] [cursor=pointer]:
+                  - generic [ref=e118]:
+                    - generic [ref=e119]: lighthearted-obedience
+                    - generic [ref=e120]: https://second-hand-cow.name
+            - complementary [ref=e125]:
+              - generic [ref=e126]:
+                - heading [level=2] [ref=e127]: Ready to submit?
+                - paragraph [ref=e128]: If you are ready, submit this proposal as a governance action to get it voted on.
+                - button [ref=e129] [cursor=pointer]: Submit as governance action
+              - generic [ref=e130]:
+                - heading [level=2] [ref=e131]: Sentiment
+                - paragraph [ref=e132]: Show whether you support this proposal.
+                - generic [ref=e133]:
+                  - generic [ref=e134]:
+                    - button [disabled]:
+                      - text: Like
+                      - generic: "0"
+                  - generic [ref=e135]:
+                    - button [disabled]:
+                      - text: Dislike
+                      - generic: "0"
+              - generic [ref=e136]:
+                - heading [level=2] [ref=e137]: Proposal information
+                - generic [ref=e138]:
+                  - generic [ref=e139]:
+                    - term [ref=e140]: Proposal ID
+                    - definition [ref=e141]: "#17129"
+                  - generic [ref=e142]:
+                    - term [ref=e143]: Author
+                    - definition [ref=e144]: "@kiel83_1796976827485"
+                  - generic [ref=e145]:
+                    - term [ref=e146]: Type
+                    - definition [ref=e147]: Treasury requests
+                - generic [ref=e149]:
+                  - generic [ref=e150]:
+                    - term [ref=e151]: Proposed on
+                    - definition [ref=e152]: 11 December 2026
+                  - generic [ref=e153]:
+                    - term [ref=e154]: Last edit
+                    - definition [ref=e155]: 11 December 2026
+                  - generic [ref=e156]:
+                    - term [ref=e157]: Comments
+                    - definition [ref=e158]: "0"
+            - generic [ref=e159]:
+              - region [ref=e160]:
+                - heading [level=2] [ref=e161]: Polls
+                - generic [ref=e162]:
+                  - generic [ref=e163]:
+                    - heading [level=3] [ref=e164]: Do you want to check if your proposal is ready to be submitted as a Governance Action?
+                    - paragraph [ref=e165]: The poll will be pinned to the top of your comments list, and you can close it whenever you like. Opening a new poll will automatically close the previous one, which will then appear as a comment in the comments feed.
+                  - button [ref=e166] [cursor=pointer]: Add poll
+              - region [ref=e167]:
+                - generic [ref=e168]:
+                  - generic [ref=e169]:
+                    - heading [level=2] [ref=e170]: Comments
+                    - generic [ref=e171]: "0"
+                  - button [ref=e172] [cursor=pointer]: Newest first
+                - generic [ref=e176]:
+                  - heading [level=3] [ref=e177]: Add a comment
+                  - generic [ref=e180]:
+                    - textbox [ref=e181]
+                    - paragraph [ref=e182]: 0/15000
+                  - generic [ref=e183]:
+                    - button [disabled]: Comment
+                - generic [ref=e184]:
+                  - heading [level=3] [ref=e187]: No comments yet
+                  - paragraph [ref=e188]: Be the first to share your thoughts on this proposal.
+      - contentinfo [ref=e189]:
+        - generic [ref=e190]:
+          - generic [ref=e191]:
+            - paragraph [ref=e193]: A clearer connection to Cardano governance.
+            - generic [ref=e194]:
+              - link [ref=e195] [cursor=pointer]:
+                - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+                - text: Guides
+              - link [ref=e196] [cursor=pointer]:
+                - /url: https://docs.gov.tools/cardano-govtool/faqs
+                - text: FAQs
+              - link [ref=e197] [cursor=pointer]:
+                - /url: https://www.intersectmbo.org/
+                - text: Intersect ↗
+          - generic [ref=e198]:
+            - paragraph [ref=e199]: © 2026 GovTool
+            - generic [ref=e200]:
+              - link [ref=e201] [cursor=pointer]:
+                - /url: https://docs.gov.tools/legal/privacy-policy
+                - text: Privacy policy
+              - link [ref=e202] [cursor=pointer]:
+                - /url: https://docs.gov.tools/legal/terms-of-use
+                - text: Terms of Use
+              - link [ref=e203] [cursor=pointer]:
+                - /url: https://docs.gov.tools/cardano-govtool/support
+                - text: Help
+              - button [ref=e204] [cursor=pointer]: Feedback
+  - dialog [ref=e207]:
+    - generic [ref=e208]:
+      - heading "Create a Governance Action" [level=1] [ref=e210]
+      - generic [ref=e211]:
+        - button [ref=e212] [cursor=pointer]
+        - generic [ref=e218]:
+          - heading "Information Storage Steps" [level=2] [ref=e220]
+          - button "Read full guide" [ref=e222] [cursor=pointer]
+          - paragraph [ref=e225]: Download your file, save it to your chosen location, and enter the URL of that location in step 3
+          - generic [ref=e226]:
+            - generic [ref=e227]:
+              - paragraph [ref=e229]: "1"
+              - generic [ref=e230]:
+                - paragraph [ref=e231]: Download this file
+                - button "data.jsonld" [ref=e232] [cursor=pointer]
+            - generic [ref=e235]:
+              - paragraph [ref=e237]: "2"
+              - paragraph [ref=e239]: Save this file in a location that provides a public URL (ex. github)
+            - generic [ref=e241]:
+              - paragraph [ref=e243]: "3"
+              - generic [ref=e244]:
+                - paragraph [ref=e245]: Paste the URL here
+                - generic [ref=e246]:
+                  - paragraph [ref=e247]: URL *
+                  - textbox "URL" [ref=e249]: https://metadata-govtool.cardanoapi.io/data/bonus
+                  - paragraph [ref=e250]: Required
+          - generic [ref=e251]:
+            - button "Cancel" [ref=e253] [cursor=pointer]
+            - button "Submit" [active] [ref=e255] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1  | import environments from "@constants/environments";
+  2  | import { Page, expect } from "@playwright/test";
+  3  | import kuberService from "@services/kuberService";
+  4  | import { Logger } from "@helpers/logger";
+  5  | import { functionWaitedAssert } from "./waitedLoop";
+  6  | 
+  7  | /**
+  8  |  * Polls the transaction status until it's resolved or times out.
+  9  |  */
+  10 | export async function pollTransaction(txHash: string) {
+  11 |   await functionWaitedAssert(
+  12 |     async () => {
+  13 |       try {
+  14 |         Logger.info(`Waiting for tx completion: ${txHash}`);
+  15 |         await expect
+  16 |           .poll(
+  17 |             async () => {
+  18 |               const response = await kuberService.getTransactionDetails(txHash);
+  19 |               const data = await response.json();
+  20 |               return data.length;
+  21 |             },
+  22 |             {
+  23 |               timeout: environments.txTimeOut,
+  24 |             }
+  25 |           )
+  26 |           .toBeGreaterThan(0);
+  27 | 
+  28 |         Logger.success("Tx completed");
+  29 |       } catch (err) {
+  30 |         Logger.fail(`Failed due to ${err}`);
+  31 |         throw err;
+  32 |       }
+  33 |     },
+  34 |     { timeout: environments.txTimeOut + 60_000, name: "pollTransaction" }
+  35 |   );
+  36 | }
+  37 | 
+  38 | /**
+  39 |  * Runs `triggerCallback` and waits until the transaction is on chain and the
+  40 |  * app no longer shows it in progress. The hash comes from the first status
+  41 |  * check the app makes after the callback starts, so the callback must submit
+  42 |  * the transaction: the app checks as soon as it submits, and on the devnet a
+  43 |  * block can include the transaction before that check, which is then the
+  44 |  * last one.
+  45 |  */
+  46 | export async function waitForTxConfirmation(
+  47 |   page: Page,
+  48 |   triggerCallback: () => Promise<unknown>
+  49 | ) {
+  50 |   let transactionHash: string | undefined;
+  51 |   try {
+  52 |     const transactionStatusPromise = page.waitForRequest((request) => {
+  53 |       return request.url().includes("/transaction/status/");
+  54 |     });
+  55 |     await triggerCallback();
+  56 | 
+  57 |     await expect(
+  58 |       page
+  59 |         .getByTestId("alert-warning")
+  60 |         .getByText("Transaction in progress", { exact: false })
+  61 |     ).toBeVisible({
+  62 |       timeout: 90_000,
+  63 |     });
+  64 |     const url = (await transactionStatusPromise).url();
+  65 |     const regex = /\/transaction\/status\/([^\/]+)$/;
+  66 |     const match = url.match(regex);
+  67 |     if (match) {
+  68 |       transactionHash = match[1];
+  69 |     }
+  70 | 
+  71 |     if (transactionHash) {
+  72 |       await pollTransaction(transactionHash);
+  73 |       await expect(
+  74 |         page.getByText("In Progress", { exact: true }).first() //FIXME: Only one element needs to be displayed
+  75 |       ).not.toBeVisible({ timeout: 90_000 });
+  76 |     }
+  77 |   } catch (error) {
+  78 |     Logger.fail(error.message);
+> 79 |     throw new Error(error);
+     |           ^ Error: Error: expect(locator).toHaveText(expected) failed
+  80 |   }
+  81 | }
+  82 | 
+```

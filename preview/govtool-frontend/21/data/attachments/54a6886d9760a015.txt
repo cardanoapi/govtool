@@ -1,0 +1,8 @@
+✔ Uploaded Louisa-6df5a73a metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: efa5bcd0897b64e28f6edb897dd8bcc03df2a0d791bddbf5bc3bcb0cb138e9e1
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 404 ()
+✔ Tx completed

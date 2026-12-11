@@ -1,0 +1,606 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 4-proposal-visibility/proposalVisibility.dRep.spec.ts >> Check vote count >> 4G. Should display correct vote counts on governance details page for DRep
+- Location: tests/4-proposal-visibility/proposalVisibility.dRep.spec.ts:122:7
+
+# Error details
+
+```
+Error: expect(locator).toHaveText(expected) failed
+
+Locator: getByTestId('submitted-votes-dReps-yes')
+Expected: "₳ 0"
+Error: strict mode violation: getByTestId('submitted-votes-dReps-yes') resolved to 2 elements:
+    1) <p data-testid="submitted-votes-dReps-yes" class="MuiTypography-root MuiTypography-body1 css-6gb306">₳ 0</p> aka getByTestId('governance-action-details-card').getByTestId('submitted-votes-dReps-yes')
+    2) <p data-testid="submitted-votes-dReps-yes" class="MuiTypography-root MuiTypography-body1 css-6gb306">₳ 0</p> aka getByTestId('submitted-votes-modal').getByTestId('submitted-votes-dReps-yes')
+
+Call log:
+  - Expect "toHaveText" with timeout 5000ms
+  - waiting for getByTestId('submitted-votes-dReps-yes')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: "Network: Preview"
+    - generic [ref=e7]: "|"
+    - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+      - /url: https://gov.tools/
+  - generic [ref=e9]:
+    - banner [ref=e10]:
+      - link "Skip to main content" [ref=e11] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e12]:
+        - link [ref=e13] [cursor=pointer]:
+          - /url: /dashboard
+          - img "Cardano GovTool" [ref=e14]
+        - navigation "Main" [ref=e15]:
+          - link "Home" [ref=e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "DRep Directory" [ref=e17] [cursor=pointer]:
+            - /url: /dreps
+          - link "Governance Actions" [ref=e18] [cursor=pointer]:
+            - /url: /actions
+          - link "Governance Activity" [ref=e19] [cursor=pointer]:
+            - /url: /activity
+          - link "Guides" [ref=e20] [cursor=pointer]:
+            - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+        - generic [ref=e21]:
+          - button "Global Search" [ref=e22] [cursor=pointer]
+          - button "stake_t…kj2" [ref=e26] [cursor=pointer]
+          - button "Notifications" [ref=e32] [cursor=pointer]:
+            - generic [ref=e33]: "0"
+          - button "Your governance profile" [ref=e37] [cursor=pointer]:
+            - generic [ref=e38]: U
+    - main [ref=e39]:
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - generic [ref=e43]:
+            - generic [ref=e44]:
+              - heading "Governance actions" [level=1] [ref=e45]
+              - paragraph [ref=e46]: Explore proposals shaping Cardano. Review the details, follow voting progress and take part in decisions that move the ecosystem forward.
+            - button [ref=e47] [cursor=pointer]
+          - region "Governance action figures" [ref=e53]:
+            - generic [ref=e54]:
+              - generic [ref=e55]: Total Actions
+              - generic [ref=e61]: 1,613
+            - generic [ref=e62]:
+              - generic [ref=e63]: Voting Now
+              - generic [ref=e68]: "27"
+            - generic [ref=e69]:
+              - generic [ref=e70]: Expiring Soon
+              - generic [ref=e74]: "0"
+            - generic [ref=e75]:
+              - generic [ref=e76]: Enacted
+              - generic [ref=e81]: "16"
+          - navigation "Governance Actions" [ref=e83]:
+            - link "Proposed Governance Actions" [ref=e84] [cursor=pointer]:
+              - /url: /proposals
+            - link "Live Voting" [ref=e85] [cursor=pointer]:
+              - /url: /actions
+            - link "Outcomes" [ref=e86] [cursor=pointer]:
+              - /url: /actions/history
+        - generic [ref=e87]:
+          - generic [ref=e88]:
+            - textbox "Search Governance Actions" [ref=e94]
+            - 'button "Sort: Default" [ref=e95] [cursor=pointer]':
+              - text: "Sort:"
+              - generic [ref=e96]: Default
+          - generic [ref=e99]:
+            - generic [ref=e101]:
+              - heading "Action type" [level=2] [ref=e102]
+              - button "All Governance Actions" [pressed] [ref=e103] [cursor=pointer]
+              - button "Info Action" [ref=e107] [cursor=pointer]
+              - button "Treasury Withdrawal" [ref=e112] [cursor=pointer]
+              - button "Protocol Parameter Change" [ref=e121] [cursor=pointer]
+              - button "Hard Fork" [ref=e125] [cursor=pointer]
+              - button "Update to the Constitution" [ref=e133] [cursor=pointer]
+              - button "New Committee" [ref=e139] [cursor=pointer]
+              - button "No Confidence" [ref=e147] [cursor=pointer]
+            - generic [ref=e155]:
+              - tablist "Live Voting" [ref=e156]:
+                - tab "To vote" [selected] [ref=e157] [cursor=pointer]
+                - tab "Voted on by me" [ref=e158] [cursor=pointer]
+              - tabpanel "To vote" [ref=e159]:
+                - generic [ref=e160]:
+                  - article [ref=e161]:
+                    - generic [ref=e162]:
+                      - generic [ref=e163]:
+                        - generic [ref=e164]: Active
+                        - generic [ref=e166]: Update to the Constitution
+                        - generic [ref=e167]: 30d 15h left
+                      - link [ref=e171] [cursor=pointer]:
+                        - /url: /actions/gov_action1a4ku47nesv5ng7w8qww83zu0p3dzz5q42ysqzjlgemkdf3na5ufqqmhsc8z
+                        - heading "Canto alo cresco cauda aspernatur succurro." [level=3] [ref=e173]
+                      - generic [ref=e175]:
+                        - generic [ref=e176]:
+                          - generic [ref=e177]: Submitted
+                          - generic [ref=e178]: 17 minutes ago
+                        - generic [ref=e180]:
+                          - generic [ref=e181]: Expires
+                          - generic [ref=e182]:
+                            - text: Epoch 1539
+                            - generic [ref=e183]: (30d 15h left)
+                            - generic "11th Jan 2027, 00:00" [ref=e184]
+                    - generic [ref=e187]:
+                      - generic [ref=e188]:
+                        - generic [ref=e192]: DRep
+                        - generic [ref=e193]: 0.0% / 75.0%
+                      - generic [ref=e194]:
+                        - generic [ref=e196]: SPO
+                        - generic [ref=e197]: NOT ELIGIBLE
+                      - generic [ref=e198]:
+                        - generic [ref=e201]: CC
+                        - generic [ref=e202]: 0.0% / 66.7%
+                  - article [ref=e203]:
+                    - generic [ref=e204]:
+                      - generic [ref=e205]:
+                        - generic [ref=e206]: Active
+                        - generic [ref=e208]: No Confidence
+                        - generic [ref=e209]: 30d 15h left
+                      - link [ref=e213] [cursor=pointer]:
+                        - /url: /actions/gov_action19svvszv2eervunc5v3nqvc7zvshcgh47yvhcctxqtp23uqe2usjqq2atwvr
+                        - heading "Crastinus correptius arto spiritus cilicium arcus." [level=3] [ref=e215]
+                      - generic [ref=e217]:
+                        - generic [ref=e218]:
+                          - generic [ref=e219]: Submitted
+                          - generic [ref=e220]: 19 minutes ago
+                        - generic [ref=e222]:
+                          - generic [ref=e223]: Expires
+                          - generic [ref=e224]:
+                            - text: Epoch 1539
+                            - generic [ref=e225]: (30d 15h left)
+                            - generic "11th Jan 2027, 00:00" [ref=e226]
+                    - generic [ref=e229]:
+                      - generic [ref=e230]:
+                        - generic [ref=e234]: DRep
+                        - generic [ref=e235]: 1.8% / 67.0%
+                      - generic [ref=e236]:
+                        - generic [ref=e240]: SPO
+                        - generic [ref=e241]: 0.1% / 51.0%
+                      - generic [ref=e242]:
+                        - generic [ref=e244]: CC
+                        - generic [ref=e245]: NOT ELIGIBLE
+                  - article [ref=e246]:
+                    - generic [ref=e247]:
+                      - generic [ref=e248]:
+                        - generic [ref=e249]: Active
+                        - generic [ref=e251]: Info Action
+                        - generic [ref=e252]: 30d 15h left
+                      - link [ref=e256] [cursor=pointer]:
+                        - /url: /actions/gov_action1yz7qpzvwp3kfpq845ja0zvpw44mhw4mjm6xaledrgaycw9qrqrmsq9wvzl0
+                        - heading "Abutor annus occaecati ducimus vos adulescens." [level=3] [ref=e258]
+                      - generic [ref=e260]:
+                        - generic [ref=e261]:
+                          - generic [ref=e262]: Submitted
+                          - generic [ref=e263]: 19 minutes ago
+                        - generic [ref=e265]:
+                          - generic [ref=e266]: Expires
+                          - generic [ref=e267]:
+                            - text: Epoch 1539
+                            - generic [ref=e268]: (30d 15h left)
+                            - generic "11th Jan 2027, 00:00" [ref=e269]
+                    - generic [ref=e272]:
+                      - generic [ref=e273]:
+                        - generic [ref=e277]: DRep
+                        - generic [ref=e278]: 0.0% / 100.0%
+                      - generic [ref=e279]:
+                        - generic [ref=e283]: SPO
+                        - generic [ref=e284]: 0.0% / 100.0%
+                      - generic [ref=e285]:
+                        - generic [ref=e288]: CC
+                        - generic [ref=e289]: 0.0% / 100.0%
+                  - article [ref=e290]:
+                    - generic [ref=e291]:
+                      - generic [ref=e292]:
+                        - generic [ref=e293]: Active
+                        - generic [ref=e295]: Info Action
+                        - generic [ref=e296]: 30d 15h left
+                      - link [ref=e300] [cursor=pointer]:
+                        - /url: /actions/gov_action1td00rfpwa25q0m7y8zdkq7tutdf27hvv6eak77u4re6a6266hsqqqjqc6r2
+                        - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e302]'
+                      - generic [ref=e304]:
+                        - generic [ref=e305]:
+                          - generic [ref=e306]: Submitted
+                          - generic [ref=e307]: 31 minutes ago
+                        - generic [ref=e309]:
+                          - generic [ref=e310]: Expires
+                          - generic [ref=e311]:
+                            - text: Epoch 1539
+                            - generic [ref=e312]: (30d 15h left)
+                            - generic "11th Jan 2027, 00:00" [ref=e313]
+                    - generic [ref=e316]:
+                      - generic [ref=e317]:
+                        - generic [ref=e321]: DRep
+                        - generic [ref=e322]: 0.0% / 100.0%
+                      - generic [ref=e323]:
+                        - generic [ref=e327]: SPO
+                        - generic [ref=e328]: 0.0% / 100.0%
+                      - generic [ref=e329]:
+                        - generic [ref=e332]: CC
+                        - generic [ref=e333]: 0.0% / 100.0%
+                  - article [ref=e334]:
+                    - generic [ref=e335]:
+                      - generic [ref=e336]:
+                        - generic [ref=e337]: Active
+                        - generic [ref=e339]: Info Action
+                        - generic [ref=e340]: 29d 15h left
+                      - link [ref=e344] [cursor=pointer]:
+                        - /url: /actions/gov_action10mh35c20dm74hj7nvgh69q6lp4dgun3lsaudmpyhft2d7m7kp9nqqlvgaaj
+                        - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e346]'
+                      - generic [ref=e348]:
+                        - generic [ref=e349]:
+                          - generic [ref=e350]: Submitted
+                          - generic [ref=e351]: 1 day ago
+                        - generic [ref=e353]:
+                          - generic [ref=e354]: Expires
+                          - generic [ref=e355]:
+                            - text: Epoch 1538
+                            - generic [ref=e356]: (29d 15h left)
+                            - generic "10th Jan 2027, 00:00" [ref=e357]
+                    - generic [ref=e360]:
+                      - generic [ref=e361]:
+                        - generic [ref=e365]: DRep
+                        - generic [ref=e366]: 0.0% / 100.0%
+                      - generic [ref=e367]:
+                        - generic [ref=e371]: SPO
+                        - generic [ref=e372]: 0.0% / 100.0%
+                      - generic [ref=e373]:
+                        - generic [ref=e376]: CC
+                        - generic [ref=e377]: 0.0% / 100.0%
+                  - article [ref=e378]:
+                    - generic [ref=e379]:
+                      - generic [ref=e380]:
+                        - generic [ref=e381]: Active
+                        - generic [ref=e383]: Info Action
+                        - generic [ref=e384]: 28d 15h left
+                      - link [ref=e388] [cursor=pointer]:
+                        - /url: /actions/gov_action1xmf4ade2ahwat8myyh553r3uufhekyqexd8e6ktuftsyx952yqwsq6tnccj
+                        - heading "2027 Net Change Limit (NCL) and Domain Spending Allocations" [level=3] [ref=e390]
+                      - generic [ref=e392]:
+                        - generic [ref=e393]:
+                          - generic [ref=e394]: Submitted
+                          - generic [ref=e395]: 1 day ago
+                        - generic [ref=e397]:
+                          - generic [ref=e398]: Expires
+                          - generic [ref=e399]:
+                            - text: Epoch 1537
+                            - generic [ref=e400]: (28d 15h left)
+                            - generic "9th Jan 2027, 00:00" [ref=e401]
+                    - generic [ref=e404]:
+                      - generic [ref=e405]:
+                        - generic [ref=e409]: DRep
+                        - generic [ref=e410]: 0.0% / 100.0%
+                      - generic [ref=e411]:
+                        - generic [ref=e415]: SPO
+                        - generic [ref=e416]: 0.0% / 100.0%
+                      - generic [ref=e417]:
+                        - generic [ref=e420]: CC
+                        - generic [ref=e421]: 0.0% / 100.0%
+                  - article [ref=e422]:
+                    - generic [ref=e423]:
+                      - generic [ref=e424]:
+                        - generic [ref=e425]: Active
+                        - generic [ref=e427]: Info Action
+                        - generic [ref=e428]: 28d 15h left
+                      - link [ref=e432] [cursor=pointer]:
+                        - /url: /actions/gov_action1dvj9udfrwdc899uwnq7xqekkt0m26uh25v7gkpgrx52hqd40xmjsq8q2l56
+                        - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e434]'
+                      - generic [ref=e436]:
+                        - generic [ref=e437]:
+                          - generic [ref=e438]: Submitted
+                          - generic [ref=e439]: 2 days ago
+                        - generic [ref=e441]:
+                          - generic [ref=e442]: Expires
+                          - generic [ref=e443]:
+                            - text: Epoch 1537
+                            - generic [ref=e444]: (28d 15h left)
+                            - generic "9th Jan 2027, 00:00" [ref=e445]
+                    - generic [ref=e448]:
+                      - generic [ref=e449]:
+                        - generic [ref=e453]: DRep
+                        - generic [ref=e454]: 0.0% / 100.0%
+                      - generic [ref=e455]:
+                        - generic [ref=e459]: SPO
+                        - generic [ref=e460]: 0.0% / 100.0%
+                      - generic [ref=e461]:
+                        - generic [ref=e464]: CC
+                        - generic [ref=e465]: 0.0% / 100.0%
+                  - article [ref=e466]:
+                    - generic [ref=e467]:
+                      - generic [ref=e468]:
+                        - generic [ref=e469]: Active
+                        - generic [ref=e471]: Info Action
+                        - generic [ref=e472]: 27d 15h left
+                      - link [ref=e476] [cursor=pointer]:
+                        - /url: /actions/gov_action1pt30jr8a949d8n9yc26gy5ddm6qmjjxdzxhav0tz58kyjz0cn2ssqss9fjj
+                        - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e478]'
+                      - generic [ref=e480]:
+                        - generic [ref=e481]:
+                          - generic [ref=e482]: Submitted
+                          - generic [ref=e483]: 3 days ago
+                        - generic [ref=e485]:
+                          - generic [ref=e486]: Expires
+                          - generic [ref=e487]:
+                            - text: Epoch 1536
+                            - generic [ref=e488]: (27d 15h left)
+                            - generic "8th Jan 2027, 00:00" [ref=e489]
+                    - generic [ref=e492]:
+                      - generic [ref=e493]:
+                        - generic [ref=e497]: DRep
+                        - generic [ref=e498]: 0.0% / 100.0%
+                      - generic [ref=e499]:
+                        - generic [ref=e503]: SPO
+                        - generic [ref=e504]: 0.0% / 100.0%
+                      - generic [ref=e505]:
+                        - generic [ref=e508]: CC
+                        - generic [ref=e509]: 0.0% / 100.0%
+                  - article [ref=e510]:
+                    - generic [ref=e511]:
+                      - generic [ref=e512]:
+                        - generic [ref=e513]: Active
+                        - generic [ref=e515]: Info Action
+                        - generic [ref=e516]: 26d 15h left
+                      - link [ref=e520] [cursor=pointer]:
+                        - /url: /actions/gov_action1n0zqmlyhzrpgn9y80np55ruv7qtm0zhxmqzjnt8pvrlgn0gem6esq54wavd
+                        - heading "2027 Net Change Limit (NCL) and Domain Spending Allocations" [level=3] [ref=e522]
+                      - generic [ref=e524]:
+                        - generic [ref=e525]:
+                          - generic [ref=e526]: Submitted
+                          - generic [ref=e527]: 4 days ago
+                        - generic [ref=e529]:
+                          - generic [ref=e530]: Expires
+                          - generic [ref=e531]:
+                            - text: Epoch 1535
+                            - generic [ref=e532]: (26d 15h left)
+                            - generic "7th Jan 2027, 00:00" [ref=e533]
+                    - generic [ref=e536]:
+                      - generic [ref=e537]:
+                        - generic [ref=e541]: DRep
+                        - generic [ref=e542]: 0.0% / 100.0%
+                      - generic [ref=e543]:
+                        - generic [ref=e547]: SPO
+                        - generic [ref=e548]: 0.0% / 100.0%
+                      - generic [ref=e549]:
+                        - generic [ref=e552]: CC
+                        - generic [ref=e553]: 0.0% / 100.0%
+                  - article [ref=e554]:
+                    - generic [ref=e555]:
+                      - generic [ref=e556]:
+                        - generic [ref=e557]: Active
+                        - generic [ref=e559]: Info Action
+                        - generic [ref=e560]: 26d 15h left
+                      - link [ref=e564] [cursor=pointer]:
+                        - /url: /actions/gov_action12kud5j43ysqzf9au0g8x95c52ynquehnmgn4ns66pcuxx22zun3qqlamtus
+                        - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e566]'
+                      - generic [ref=e568]:
+                        - generic [ref=e569]:
+                          - generic [ref=e570]: Submitted
+                          - generic [ref=e571]: 4 days ago
+                        - generic [ref=e573]:
+                          - generic [ref=e574]: Expires
+                          - generic [ref=e575]:
+                            - text: Epoch 1535
+                            - generic [ref=e576]: (26d 15h left)
+                            - generic "7th Jan 2027, 00:00" [ref=e577]
+                    - generic [ref=e580]:
+                      - generic [ref=e581]:
+                        - generic [ref=e585]: DRep
+                        - generic [ref=e586]: 0.0% / 100.0%
+                      - generic [ref=e587]:
+                        - generic [ref=e591]: SPO
+                        - generic [ref=e592]: 0.0% / 100.0%
+                      - generic [ref=e593]:
+                        - generic [ref=e596]: CC
+                        - generic [ref=e597]: 0.0% / 100.0%
+                  - navigation "Pagination" [ref=e598]:
+                    - paragraph [ref=e600]: Showing 1–10 of 27 results
+                    - generic [ref=e601]:
+                      - button "Previous" [disabled]:
+                        - generic: ←
+                        - text: Previous
+                      - button "1" [ref=e602] [cursor=pointer]
+                      - button "2" [ref=e603] [cursor=pointer]
+                      - button "3" [ref=e604] [cursor=pointer]
+                      - button "Next" [ref=e605] [cursor=pointer]:
+                        - text: Next
+                        - generic [ref=e606]: →
+    - contentinfo [ref=e607]:
+      - generic [ref=e608]:
+        - generic [ref=e609]:
+          - img "Cardano GovTool" [ref=e610]
+          - paragraph [ref=e611]: A clearer connection to Cardano governance.
+          - generic [ref=e612]:
+            - link "Guides" [ref=e613] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+            - link "FAQs" [ref=e614] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/faqs
+            - link "Intersect ↗" [ref=e615] [cursor=pointer]:
+              - /url: https://www.intersectmbo.org/
+        - generic [ref=e616]:
+          - paragraph [ref=e617]: © 2026 GovTool
+          - generic [ref=e618]:
+            - link "Privacy policy" [ref=e619] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/privacy-policy
+            - link "Terms of Use" [ref=e620] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/terms-of-use
+            - link "Help" [ref=e621] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/support
+            - button "Feedback" [ref=e622] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  80  |       await govActionDetailsPage.contextInput.fill(faker.lorem.sentence(200));
+  81  |       await govActionDetailsPage.confirmModalBtn.click();
+  82  |       await govActionDetailsPage.downloadAndStoreYourselfOptionBtn.click();
+  83  |       await page.getByRole("checkbox").click();
+  84  |       await govActionDetailsPage.confirmModalBtn.click();
+  85  |     });
+  86  | 
+  87  |     test("4N. Should accept valid metadata anchor on vote context", async ({
+  88  |       page,
+  89  |     }) => {
+  90  |       for (let i = 0; i < 100; i++) {
+  91  |         await govActionDetailsPage.metadataUrlInput.fill(mockValid.url());
+  92  |         await expect(page.getByTestId("invalid-url-error")).toBeHidden();
+  93  |       }
+  94  |     });
+  95  | 
+  96  |     test("4O. Should reject invalid metadata anchor on vote context", async ({
+  97  |       page,
+  98  |     }) => {
+  99  |       for (let i = 0; i < 100; i++) {
+  100 |         const invalidUrl = mockInvalid.url(false);
+  101 |         await govActionDetailsPage.metadataUrlInput.fill(invalidUrl);
+  102 |         if (invalidUrl.length <= 128) {
+  103 |           await expect(page.getByTestId("invalid-url-error")).toBeVisible();
+  104 |         } else {
+  105 |           await expect(
+  106 |             page.getByTestId("url-must-be-less-than-128-bytes-error")
+  107 |           ).toBeVisible();
+  108 |         }
+  109 |       }
+  110 |     });
+  111 |   });
+  112 | });
+  113 | 
+  114 | test.describe("Check vote count", () => {
+  115 |   test.use({ walletName: "dRep01" });
+  116 | 
+  117 |   test.beforeAll(async () => {
+  118 |     test.setTimeout(2 * environments.txTimeOut);
+  119 |     await sharedDRep("dRep01");
+  120 |   });
+  121 | 
+  122 |   test("4G. Should display correct vote counts on governance details page for DRep", async ({
+  123 |     page,
+  124 |     browser,
+  125 |     wallet,
+  126 |   }) => {
+  127 |     const voteWhiteListOption = (await isBootStrapingPhase())
+  128 |       ? { InfoAction: "InfoAction" }
+  129 |       : GovernanceActionType;
+  130 |     const responsePromise = page.waitForResponse("**/proposal/list?**");
+  131 | 
+  132 |     const governanceActionsPage = new GovernanceActionsPage(page);
+  133 |     await governanceActionsPage.goto();
+  134 | 
+  135 |     const response = await responsePromise;
+  136 |     const allowedTypes = Object.values(voteWhiteListOption);
+  137 |     const proposals: IProposal[] = (await response.json()).elements.filter(
+  138 |       (proposal: IProposal) => allowedTypes.includes(proposal.type)
+  139 |     );
+  140 | 
+  141 |     const uniqueProposalTypes = Array.from(
+  142 |       new Map(proposals.map((proposal) => [proposal.type, proposal])).values()
+  143 |     );
+  144 | 
+  145 |     expect(proposals.length, "No proposals found!").toBeGreaterThan(0);
+  146 | 
+  147 |     await Promise.all(
+  148 |       uniqueProposalTypes.map(async (proposalToCheck) => {
+  149 |         const dRepPage = await createNewPageWithWallet(browser, {
+  150 |           wallet: wallet!,
+  151 |         });
+  152 | 
+  153 |         const totalStakeResponsePromise = dRepPage.waitForResponse((response) =>
+  154 |           response.url().includes(`network/total-stake`)
+  155 |         );
+  156 |         // The totals the page renders: stake moves every epoch, which on a
+  157 |         // devnet is a minute, so the list read earlier can be a boundary behind.
+  158 |         // The page keeps the first answer's totals; the read it repeats once
+  159 |         // the wallet's DRep id is known only adds the DRep's vote.
+  160 |         const shownProposalPromise = dRepPage.waitForResponse((response) =>
+  161 |           response.url().includes("/proposal/get/")
+  162 |         );
+  163 |         const govActionDetailsPage = new GovernanceActionDetailsPage(dRepPage);
+  164 |         await govActionDetailsPage.goto(
+  165 |           `${proposalToCheck.txHash}#${proposalToCheck.index}`
+  166 |         );
+  167 |         const shown: IProposal = (await (await shownProposalPromise).json())
+  168 |           .proposal;
+  169 | 
+  170 |         await govActionDetailsPage.showVotesBtn.click();
+  171 | 
+  172 |         const dRepTotalAbstainVote =
+  173 |           await govActionDetailsPage.getDRepTotalAbstainVoted(
+  174 |             shown,
+  175 |             totalStakeResponsePromise
+  176 |           );
+  177 | 
+  178 |         // check dRep votes
+  179 |         if (await areDRepVoteTotalsDisplayed(shown)) {
+> 180 |           await expect(govActionDetailsPage.dRepYesVotes).toHaveText(
+      |                                                           ^ Error: expect(locator).toHaveText(expected) failed
+  181 |             `₳ ${correctVoteAdaFormat(shown.dRepYesVotes)}`
+  182 |           );
+  183 |           await expect(govActionDetailsPage.dRepAbstainVotes).toHaveText(
+  184 |             `₳ ${correctVoteAdaFormat(dRepTotalAbstainVote)}`
+  185 |           );
+  186 |           await expect(govActionDetailsPage.dRepNoVotes).toHaveText(
+  187 |             `₳ ${correctVoteAdaFormat(shown.dRepNoVotes)}`
+  188 |           );
+  189 |         }
+  190 | 
+  191 |         // check sPos votes
+  192 |         if (await areSPOVoteTotalsDisplayed(shown)) {
+  193 |           await expect(govActionDetailsPage.sPosYesVotes).toHaveText(
+  194 |             `₳ ${correctVoteAdaFormat(shown.poolYesVotes)}`
+  195 |           );
+  196 |           await expect(govActionDetailsPage.sPosAbstainVotes).toHaveText(
+  197 |             `₳ ${correctVoteAdaFormat(shown.poolAbstainVotes)}`
+  198 |           );
+  199 |           await expect(govActionDetailsPage.sPosNoVotes).toHaveText(
+  200 |             `₳ ${correctVoteAdaFormat(shown.poolNoVotes)}`
+  201 |           );
+  202 |         }
+  203 | 
+  204 |         // check ccCommittee votes
+  205 |         if (areCCVoteTotalsDisplayed(shown)) {
+  206 |           await expect(govActionDetailsPage.ccCommitteeYesVotes).toHaveText(
+  207 |             `${shown.ccYesVotes}`
+  208 |           );
+  209 |           await expect(govActionDetailsPage.ccCommitteeAbstainVotes).toHaveText(
+  210 |             `${shown.ccAbstainVotes}`
+  211 |           );
+  212 |           await expect(govActionDetailsPage.ccCommitteeNoVotes).toHaveText(
+  213 |             `${shown.ccNoVotes}`
+  214 |           );
+  215 |         }
+  216 |       })
+  217 |     );
+  218 |   });
+  219 | });
+  220 | 
+  221 | test("4F. Should Disable DRep functionality upon wallet disconnection on governance actions page", async ({
+  222 |   browser,
+  223 | }, testInfo) => {
+  224 |   test.setTimeout(testInfo.timeout + 2 * environments.txTimeOut);
+  225 | 
+  226 |   const wallet = await registeredDRepWallet("4F:dRep");
+  227 | 
+  228 |   const dRepPage = await createNewPageWithWallet(browser, { wallet });
+  229 | 
+  230 |   const governanceActionsPage = new GovernanceActionsPage(dRepPage);
+  231 |   await governanceActionsPage.goto();
+  232 | 
+  233 |   await new LoginPage(dRepPage).logout();
+  234 | 
+  235 |   await expect(dRepPage).toHaveURL("/actions");
+  236 | 
+  237 |   const govActionDetailsPage = await governanceActionsPage.viewFirstProposal();
+  238 |   await expect(govActionDetailsPage.voteBtn).not.toBeVisible();
+  239 | });
+  240 | 
+```

@@ -1,0 +1,371 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 9-governance-action-history/governance-action-history.loggedin.spec.ts >> Governance action history page >> actionRecord sorting and filtering >> 9C_1B. Should filter Governance Action Type on governance actions page
+- Location: tests/9-governance-action-history/governance-action-history.loggedin.spec.ts:27:9
+
+# Error details
+
+```
+Error: An actionRecord type Update Committee does not contain on Hard-Fork Initiation
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: true
+Received: false
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: "Network: Preview"
+    - generic [ref=e7]: "|"
+    - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+      - /url: https://gov.tools/
+  - generic [ref=e9]:
+    - banner [ref=e10]:
+      - link "Skip to main content" [ref=e11] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e12]:
+        - link [ref=e13] [cursor=pointer]:
+          - /url: /dashboard
+          - img "Cardano GovTool" [ref=e14]
+        - navigation "Main" [ref=e15]:
+          - link "Home" [ref=e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "DRep Directory" [ref=e17] [cursor=pointer]:
+            - /url: /dreps
+          - link "Governance Actions" [ref=e18] [cursor=pointer]:
+            - /url: /actions
+          - link "Governance Activity" [ref=e19] [cursor=pointer]:
+            - /url: /activity
+          - link "Guides" [ref=e20] [cursor=pointer]:
+            - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+        - generic [ref=e21]:
+          - button "Global Search" [ref=e22] [cursor=pointer]
+          - button "stake_t…nug" [ref=e26] [cursor=pointer]
+          - button "Notifications" [ref=e32] [cursor=pointer]:
+            - generic [ref=e33]: "0"
+          - button "Your governance profile" [ref=e37] [cursor=pointer]
+    - main [ref=e42]:
+      - generic [ref=e46]:
+        - generic [ref=e47]:
+          - generic [ref=e49]:
+            - generic [ref=e50]:
+              - heading "Governance actions" [level=1] [ref=e51]
+              - paragraph [ref=e52]: Explore proposals shaping Cardano. Review the details, follow voting progress and take part in decisions that move the ecosystem forward.
+            - button [ref=e53] [cursor=pointer]
+          - region "Governance action figures" [ref=e59]:
+            - generic [ref=e60]:
+              - generic [ref=e61]: Total Actions
+              - generic [ref=e67]: 1,613
+            - generic [ref=e68]:
+              - generic [ref=e69]: Voting Now
+              - generic [ref=e74]: "27"
+            - generic [ref=e75]:
+              - generic [ref=e76]: Expiring Soon
+              - generic [ref=e80]: "0"
+            - generic [ref=e81]:
+              - generic [ref=e82]: Enacted
+              - generic [ref=e87]: "16"
+          - navigation "Governance Actions" [ref=e89]:
+            - link "Proposed Governance Actions" [ref=e90] [cursor=pointer]:
+              - /url: /proposals
+            - link "Live Voting" [ref=e91] [cursor=pointer]:
+              - /url: /actions
+            - link "Outcomes" [ref=e92] [cursor=pointer]:
+              - /url: /actions/history
+        - generic [ref=e93]:
+          - generic [ref=e94]:
+            - textbox "Search Action..." [ref=e100]
+            - 'button "Sort: Newest First" [ref=e101] [cursor=pointer]':
+              - text: "Sort:"
+              - generic [ref=e102]: Newest First
+          - generic [ref=e105]:
+            - generic [ref=e107]:
+              - generic [ref=e108]:
+                - checkbox "All statuses" [ref=e109] [cursor=pointer]
+                - checkbox "Expired" [ref=e115] [cursor=pointer]
+                - checkbox "Enacted" [ref=e126] [cursor=pointer]
+                - checkbox "Ratified" [ref=e132] [cursor=pointer]
+              - generic [ref=e139]:
+                - button "All Governance Actions 1586" [ref=e140] [cursor=pointer]:
+                  - generic [ref=e143]: All Governance Actions
+                  - generic [ref=e144]: "1586"
+                - button "Info 631" [ref=e145] [cursor=pointer]:
+                  - generic [ref=e149]: Info
+                  - generic [ref=e150]: "631"
+                - button "Treasury Withdrawal 451" [ref=e151] [cursor=pointer]:
+                  - generic [ref=e159]: Treasury Withdrawal
+                  - generic [ref=e160]: "451"
+                - button "Parameter Change 54" [ref=e161] [cursor=pointer]:
+                  - generic [ref=e164]: Parameter Change
+                  - generic [ref=e165]: "54"
+                - button "Hard Fork 19" [active] [pressed] [ref=e166] [cursor=pointer]:
+                  - generic [ref=e173]: Hard Fork
+                  - generic [ref=e174]: "19"
+                - button "New Constitution 213" [ref=e175] [cursor=pointer]:
+                  - generic [ref=e180]: New Constitution
+                  - generic [ref=e181]: "213"
+                - button "New Committee 47" [pressed] [ref=e182] [cursor=pointer]:
+                  - generic [ref=e189]: New Committee
+                  - generic [ref=e190]: "47"
+                - button "No Confidence 171" [ref=e191] [cursor=pointer]:
+                  - generic [ref=e197]: No Confidence
+                  - generic [ref=e198]: "171"
+            - generic [ref=e200]:
+              - generic [ref=e201]:
+                - article [ref=e202]:
+                  - generic [ref=e203]:
+                    - generic [ref=e204]:
+                      - generic [ref=e205]: Update Committee
+                      - link "Update Constitutional Committee 2026" [ref=e206] [cursor=pointer]:
+                        - /url: /actions/history/gov_action175kac903d9290t403vtkcy3tq7qaahwntpk8u2t9uq6sa3u47qdsqg0ct2t
+                    - generic [ref=e207]: Expired
+                  - generic [ref=e216]:
+                    - generic [ref=e217]:
+                      - generic [ref=e218]: Submitted
+                      - generic [ref=e219]: Jul 31, 2026 · Epoch 1375
+                    - generic [ref=e221]:
+                      - generic [ref=e222]: Expired
+                      - generic [ref=e223]: Aug 31, 2026 · Epoch 1406
+                - article [ref=e224]:
+                  - generic [ref=e225]:
+                    - generic [ref=e226]:
+                      - generic [ref=e227]: Update Committee
+                      - link "Update Constitutional Committee 2026" [ref=e228] [cursor=pointer]:
+                        - /url: /actions/history/gov_action183q44wlcgmap4cuk8c9dg7wvrh8u5wf6w4qv66kvsn0ejdaacqfsqnakums
+                    - generic [ref=e229]: Expired
+                  - generic [ref=e238]:
+                    - generic [ref=e239]:
+                      - generic [ref=e240]: Submitted
+                      - generic [ref=e241]: Jul 31, 2026 · Epoch 1375
+                    - generic [ref=e243]:
+                      - generic [ref=e244]: Expired
+                      - generic [ref=e245]: Aug 31, 2026 · Epoch 1406
+                - article [ref=e246]:
+                  - generic [ref=e247]:
+                    - generic [ref=e248]:
+                      - generic [ref=e249]: Update Committee
+                      - link "Update Constitutional Committee 2026" [ref=e250] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1kvgwpss6kxr5jjjjv33dy79dfkumrxk5zjmrg8cxdcadrh7wuf8sqx9ze0f
+                    - generic [ref=e251]: Expired
+                  - generic [ref=e260]:
+                    - generic [ref=e261]:
+                      - generic [ref=e262]: Submitted
+                      - generic [ref=e263]: Jul 31, 2026 · Epoch 1375
+                    - generic [ref=e265]:
+                      - generic [ref=e266]: Expired
+                      - generic [ref=e267]: Aug 31, 2026 · Epoch 1406
+                - article [ref=e268]:
+                  - generic [ref=e269]:
+                    - generic [ref=e270]:
+                      - generic [ref=e271]: Update Committee
+                      - link "Remove Expired Constitutional Committee Members" [ref=e272] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1qmwtvr6tdmncqf9af3uh368qjdphjqce3ncxc0zaxjlcy5ffh3esqspcnu4
+                    - generic [ref=e273]: Enacted
+                  - generic [ref=e277]:
+                    - generic [ref=e278]:
+                      - generic [ref=e279]: Submitted
+                      - generic [ref=e280]: Jul 24, 2026 · Epoch 1368
+                    - generic [ref=e282]:
+                      - generic [ref=e283]: Ratified
+                      - generic [ref=e284]: Jul 25, 2026 · Epoch 1369
+                - article [ref=e285]:
+                  - generic [ref=e286]:
+                    - generic [ref=e287]:
+                      - generic [ref=e288]: Update Committee
+                      - link "Restore the Preview Constitutional Committee After Term Expiry" [ref=e289] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1vhzp6936e6etuzuzrdul5u0wr6khangnh5dwsy46mh6ujckf6c4sqfxgtdl
+                    - generic [ref=e290]: Enacted
+                  - generic [ref=e294]:
+                    - generic [ref=e295]:
+                      - generic [ref=e296]: Submitted
+                      - generic [ref=e297]: Jul 15, 2026 · Epoch 1359
+                    - generic [ref=e299]:
+                      - generic [ref=e300]: Ratified
+                      - generic [ref=e301]: Jul 16, 2026 · Epoch 1360
+                - article [ref=e302]:
+                  - generic [ref=e303]:
+                    - generic [ref=e304]:
+                      - generic [ref=e305]: Update Committee
+                      - link "CoSponsor tooling test - Committee Update (please ignore)" [ref=e306] [cursor=pointer]:
+                        - /url: /actions/history/gov_action19sm905y7r9zs0f93yrp6am2xz6qc45u82wpt5695ue5wd5746cjsqrjnxrs
+                    - generic [ref=e307]: Not ratified
+                  - generic [ref=e313]:
+                    - generic [ref=e314]:
+                      - generic [ref=e315]: Submitted
+                      - generic [ref=e316]: Jul 6, 2026 · Epoch 1350
+                    - generic [ref=e318]:
+                      - generic [ref=e319]: Not ratified
+                      - generic [ref=e320]: Jul 17, 2026 · Epoch 1361
+                - article [ref=e321]:
+                  - generic [ref=e322]:
+                    - generic [ref=e323]:
+                      - generic [ref=e324]: Hard-Fork Initiation
+                      - link "Hard Fork to Protocol Version 11 (\"van Rossem\" Hard Fork)" [ref=e325] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1lg4j2tyav3dnwmhx372w4pmkfkkk2y8zq9exjg0qedenzcw2dmuqql0r99d
+                    - generic [ref=e326]: Enacted
+                  - generic [ref=e330]:
+                    - generic [ref=e331]:
+                      - generic [ref=e332]: Submitted
+                      - generic [ref=e333]: May 5, 2026 · Epoch 1288
+                    - generic [ref=e335]:
+                      - generic [ref=e336]: Ratified
+                      - generic [ref=e337]: May 7, 2026 · Epoch 1290
+                - article [ref=e338]:
+                  - generic [ref=e339]:
+                    - generic [ref=e340]:
+                      - generic [ref=e341]: Update Committee
+                      - 'link "[TEST #5] Replace committee with new members" [ref=e342] [cursor=pointer]':
+                        - /url: /actions/history/gov_action1c435rakuyh0phzw8jvg2pjh0zt5mqwyppk94jy7ezr05ywlp0umszxl2ylj
+                    - generic [ref=e343]: Expired
+                  - generic [ref=e352]:
+                    - generic [ref=e353]:
+                      - generic [ref=e354]: Submitted
+                      - generic [ref=e355]: Apr 8, 2026 · Epoch 1261
+                    - generic [ref=e357]:
+                      - generic [ref=e358]: Expired
+                      - generic [ref=e359]: May 9, 2026 · Epoch 1292
+                - article [ref=e360]:
+                  - generic [ref=e361]:
+                    - generic [ref=e362]:
+                      - generic [ref=e363]: Update Committee
+                      - link "Add Constitutional Committee Member - Christina" [ref=e364] [cursor=pointer]:
+                        - /url: /actions/history/gov_action17hv0h5rg3wt89xdvnzpn8k7gzud40yc9x7mlufjevaz8c8v6c6wsqyykxtf
+                    - generic [ref=e365]: Expired
+                  - generic [ref=e374]:
+                    - generic [ref=e375]:
+                      - generic [ref=e376]: Submitted
+                      - generic [ref=e377]: Dec 15, 2025 · Epoch 1147
+                    - generic [ref=e379]:
+                      - generic [ref=e380]: Expired
+                      - generic [ref=e381]: Jan 15, 2026 · Epoch 1178
+                - article [ref=e382]:
+                  - generic [ref=e383]:
+                    - generic [ref=e384]:
+                      - generic [ref=e385]: Update Committee
+                      - link "Add Constitutional Committee Member" [ref=e386] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1qymfwg52gpsx5erfrfrmx3r86rs6akztsy237pefhptj433ymg7sqhc5yfy
+                    - generic [ref=e387]: Expired
+                  - generic [ref=e396]:
+                    - generic [ref=e397]:
+                      - generic [ref=e398]: Submitted
+                      - generic [ref=e399]: Dec 9, 2025 · Epoch 1141
+                    - generic [ref=e401]:
+                      - generic [ref=e402]: Expired
+                      - generic [ref=e403]: Jan 9, 2026 · Epoch 1172
+                - article [ref=e404]:
+                  - generic [ref=e405]:
+                    - generic [ref=e406]:
+                      - generic [ref=e407]: Update Committee
+                      - link "Add Constitutional Committee Member" [ref=e408] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1t0wzadsuq3wm5xvtxyx3mx06v0apuq0mh2lzu87r96u0vjylqzhsqurt93w
+                    - generic [ref=e409]: Expired
+                  - generic [ref=e418]:
+                    - generic [ref=e419]:
+                      - generic [ref=e420]: Submitted
+                      - generic [ref=e421]: Dec 9, 2025 · Epoch 1141
+                    - generic [ref=e423]:
+                      - generic [ref=e424]: Expired
+                      - generic [ref=e425]: Jan 9, 2026 · Epoch 1172
+                - article [ref=e426]:
+                  - generic [ref=e427]:
+                    - generic [ref=e428]:
+                      - generic [ref=e429]: Update Committee
+                      - link "Add Constitutional Committee Member" [ref=e430] [cursor=pointer]:
+                        - /url: /actions/history/gov_action18v6cys4v9yjrrqtxs9e2tsgscekh02yeqne9zdtgjtsjduxmrztqqc8q5pd
+                    - generic [ref=e431]: Expired
+                  - generic [ref=e440]:
+                    - generic [ref=e441]:
+                      - generic [ref=e442]: Submitted
+                      - generic [ref=e443]: Dec 5, 2025 · Epoch 1137
+                    - generic [ref=e445]:
+                      - generic [ref=e446]: Expired
+                      - generic [ref=e447]: Jan 5, 2026 · Epoch 1168
+              - button "Show More Actions" [ref=e449] [cursor=pointer]
+    - contentinfo [ref=e450]:
+      - generic [ref=e451]:
+        - generic [ref=e452]:
+          - img "Cardano GovTool" [ref=e453]
+          - paragraph [ref=e454]: A clearer connection to Cardano governance.
+          - generic [ref=e455]:
+            - link "Guides" [ref=e456] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+            - link "FAQs" [ref=e457] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/faqs
+            - link "Intersect ↗" [ref=e458] [cursor=pointer]:
+              - /url: https://www.intersectmbo.org/
+        - generic [ref=e459]:
+          - paragraph [ref=e460]: © 2026 GovTool
+          - generic [ref=e461]:
+            - link "Privacy policy" [ref=e462] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/privacy-policy
+            - link "Terms of Use" [ref=e463] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/terms-of-use
+            - link "Help" [ref=e464] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/support
+            - button "Feedback" [ref=e465] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1  | import { expect } from "@playwright/test";
+  2  | import { Logger } from "./logger";
+  3  | 
+  4  | export async function waitedLoop(
+  5  |   conditionFn,
+  6  |   timeout = 60000,
+  7  |   interval = 2000
+  8  | ) {
+  9  |   const startTime = Date.now();
+  10 |   while (Date.now() - startTime < timeout) {
+  11 |     if (await conditionFn()) return true;
+  12 |     Logger.info("Retrying the function");
+  13 |     await new Promise((resolve) => setTimeout(resolve, interval));
+  14 |   }
+  15 |   return false;
+  16 | }
+  17 | 
+  18 | export async function functionWaitedAssert(
+  19 |   fn,
+  20 |   options: {
+  21 |     timeout?: number;
+  22 |     interval?: number;
+  23 |     message?: string;
+  24 |     name?: string;
+  25 |   } = {}
+  26 | ) {
+  27 |   const startTime = Date.now();
+  28 |   const timeout = options.timeout || 60000;
+  29 |   const interval = options.interval || 2000;
+  30 |   const name = options.name || "";
+  31 | 
+  32 |   while (true) {
+  33 |     try {
+  34 |       await fn();
+  35 |       return true;
+  36 |     } catch (error) {
+  37 |       if (Date.now() - startTime >= timeout) {
+  38 |         // Callers throw strings as well as Errors; keep either's text.
+  39 |         const errorMessage =
+  40 |           options.message || (error instanceof Error ? error.message : String(error));
+  41 |         console.log(errorMessage);
+> 42 |         expect(false, { message: errorMessage }).toBe(true);
+     |                                                  ^ Error: An actionRecord type Update Committee does not contain on Hard-Fork Initiation
+  43 |       }
+  44 |       Logger.info(`Retrying the function ${name}`);
+  45 |       await new Promise((resolve) => setTimeout(resolve, interval));
+  46 |     }
+  47 |   }
+  48 | }
+  49 | 
+```

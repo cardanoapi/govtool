@@ -1,0 +1,10 @@
+✖ Failed to load resource: the server responded with a status of 404 ()
+✔ Uploaded Angela-af5011eb metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 83127448afa7b96f1819ce2b660321bbdea406637fa3d60f94087c4229e48ef3
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()
+✔ Uploaded 67cb3022-aafe-4882-98d2-3b766aa2b19b-Vote_Context.jsonld metadata to bucket
+ℹ Waiting for tx completion: 4409f67d806c4dd63fac513b1fabe02fc7ca5f3c3746ff475208590354af1842
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()

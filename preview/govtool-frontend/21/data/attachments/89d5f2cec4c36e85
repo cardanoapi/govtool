@@ -1,0 +1,313 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 5-proposal-functionality/proposalFunctionality.dRep.spec.ts >> Perform voting >> 5E. Should re-vote with change vote on an already voted governance action
+- Location: tests/5-proposal-functionality/proposalFunctionality.dRep.spec.ts:164:7
+
+# Error details
+
+```
+TypeError: Cannot read properties of null (reading '1')
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: "Network: Preview"
+    - generic [ref=e7]: "|"
+    - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+      - /url: https://gov.tools/
+  - generic [ref=e9]:
+    - banner [ref=e10]:
+      - link "Skip to main content" [ref=e11] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e12]:
+        - link [ref=e13] [cursor=pointer]:
+          - /url: /dashboard
+          - img "Cardano GovTool" [ref=e14]
+        - navigation "Main" [ref=e15]:
+          - link "Home" [ref=e16] [cursor=pointer]:
+            - /url: /dashboard
+          - link "DRep Directory" [ref=e17] [cursor=pointer]:
+            - /url: /dreps
+          - link "Governance Actions" [ref=e18] [cursor=pointer]:
+            - /url: /actions
+          - link "Governance Activity" [ref=e19] [cursor=pointer]:
+            - /url: /activity
+          - link "Guides" [ref=e20] [cursor=pointer]:
+            - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+        - button "stake_t…4gw" [ref=e22] [cursor=pointer]
+    - main [ref=e28]:
+      - button "Back to dashboard" [ref=e29] [cursor=pointer]
+      - group "Become a DRep, step 4 of 4" [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e34]: Become a DRep
+          - generic [ref=e35]: Step 4 of 4
+        - list [ref=e36]:
+          - listitem [ref=e37]:
+            - generic [ref=e39]: Profile
+          - listitem [ref=e40]:
+            - generic [ref=e42]: Prepare file
+          - listitem [ref=e43]:
+            - generic [ref=e45]: Publish
+          - listitem [ref=e46]:
+            - generic [ref=e48]: Confirm
+      - generic [ref=e50]:
+        - generic [ref=e55]: Registration confirmed
+        - heading "You’re now a DRep" [level=1] [ref=e57]
+        - paragraph [ref=e58]: Your DRep ID is active on Cardano and your public profile is available to delegators.
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e61]: Your DRep ID
+            - generic [ref=e62]:
+              - generic "drep1ytdwg78cxkm2w5326purhenn7ey889a0l49e6wkmx5w9lpggvycgl" [ref=e63]
+              - button "Copy" [ref=e64] [cursor=pointer]
+          - generic [ref=e68]:
+            - generic [ref=e69]: DRep name
+            - generic [ref=e70]: Mabelle
+          - generic [ref=e71]:
+            - generic [ref=e72]: Confirmed
+            - generic [ref=e73]: 11 Dec 2026 · 08:32 UTC
+        - generic [ref=e78]:
+          - generic [ref=e79]: Ready to participate
+          - generic [ref=e80]: Delegators can now find your profile. Visit your dashboard to track delegated voting power and review Governance Actions.
+        - generic [ref=e81]:
+          - button "Back to Dashboard" [ref=e82] [cursor=pointer]
+          - button "View your profile" [ref=e83] [cursor=pointer]
+    - contentinfo [ref=e84]:
+      - generic [ref=e85]:
+        - generic [ref=e86]:
+          - img "Cardano GovTool" [ref=e87]
+          - paragraph [ref=e88]: A clearer connection to Cardano governance.
+          - generic [ref=e89]:
+            - link "Guides" [ref=e90] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+            - link "FAQs" [ref=e91] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/faqs
+            - link "Intersect ↗" [ref=e92] [cursor=pointer]:
+              - /url: https://www.intersectmbo.org/
+        - generic [ref=e93]:
+          - paragraph [ref=e94]: © 2026 GovTool
+          - generic [ref=e95]:
+            - link "Privacy policy" [ref=e96] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/privacy-policy
+            - link "Terms of Use" [ref=e97] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/terms-of-use
+            - link "Help" [ref=e98] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/support
+            - button "Feedback" [ref=e99] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  109 |         await govActionDetailsPage.contextInput.fill(randomContext);
+  110 |         expect(await govActionDetailsPage.contextInput.textContent()).toEqual(
+  111 |           randomContext
+  112 |         );
+  113 | 
+  114 |         await expect(govActionDetailsPage.confirmModalBtn).toBeVisible();
+  115 |       }
+  116 |     });
+  117 | 
+  118 |     test("5D_2. Should reject invalid data in provide context", async () => {
+  119 |       await govActionDetailsPage.yesVoteRadio.click()
+  120 |       await govActionDetailsPage.voteBtn.click()
+  121 | 
+  122 |       await expect(govActionDetailsPage.contextInput).toBeVisible();
+  123 | 
+  124 |       for (let i = 0; i < 100; i++) {
+  125 |         const randomContext = faker.string.fromCharacters(characters, 10001);
+  126 |         await govActionDetailsPage.contextInput.fill(randomContext);
+  127 |         expect(
+  128 |           await govActionDetailsPage.contextInput.textContent()
+  129 |         ).not.toEqual(randomContext);
+  130 |       }
+  131 |     });
+  132 |   });
+  133 | });
+  134 | 
+  135 | test.describe("Perform voting", () => {
+  136 |   let govActionDetailsPage: GovernanceActionDetailsPage;
+  137 |   let dRepPage: Page;
+  138 |   let govActionsPage: GovernanceActionsPage;
+  139 | 
+  140 |   test.beforeEach(async ({ browser }, testInfo) => {
+  141 |     test.setTimeout(testInfo.timeout + 2 * environments.txTimeOut);
+  142 | 
+  143 |     const wallet = await registeredDRepWallet(
+  144 |       `${testInfo.title.split(".")[0]}:dRep`
+  145 |     );
+  146 | 
+  147 |     dRepPage = await createNewPageWithWallet(browser, { wallet });
+  148 | 
+  149 |     govActionsPage = new GovernanceActionsPage(dRepPage);
+  150 |     govActionsPage.goto();
+  151 | 
+  152 |     // assert to wait until the loading button is hidden
+  153 |     await expect(dRepPage.getByTestId("to-vote-tab")).toBeVisible({
+  154 |       timeout: 60_000,
+  155 |     });
+  156 | 
+  157 |     govActionDetailsPage = (await isBootStrapingPhase())
+  158 |       ? await govActionsPage.viewFirstProposalByGovernanceAction(
+  159 |           GovernanceActionType.InfoAction
+  160 |         )
+  161 |       : await govActionsPage.viewFirstProposal();
+  162 |   });
+  163 | 
+  164 |   test("5E. Should re-vote with change vote on an already voted governance action", async ({}, testInfo) => {
+  165 |     test.setTimeout(testInfo.timeout + 2 * environments.txTimeOut);
+  166 | 
+  167 |     await govActionDetailsPage.vote();
+  168 | 
+  169 |     const governanceActionsPage = new GovernanceActionsPage(
+  170 |       govActionDetailsPage.currentPage
+  171 |     );
+  172 | 
+  173 |     await governanceActionsPage.currentPage.reload();
+  174 | 
+  175 |     await governanceActionsPage.votedTab.click();
+  176 | 
+  177 |     await govActionDetailsPage.currentPage.evaluate(() =>
+  178 |       window.scrollTo(0, 500)
+  179 |     );
+  180 | 
+  181 |     await expect(
+  182 |       govActionDetailsPage.currentPage.getByTestId("my-vote").getByText("Yes")
+  183 |     ).toBeVisible({ timeout: 60_000 });
+  184 | 
+  185 |     govActionDetailsPage = await governanceActionsPage.viewFirstVotedProposal();
+  186 |     await govActionDetailsPage.reVote();
+  187 | 
+  188 |     await govActionDetailsPage.currentPage.reload();
+  189 | 
+  190 |     await governanceActionsPage.votedTab.click();
+  191 | 
+  192 |     const isNoVoteVisible = await govActionDetailsPage.currentPage
+  193 |       .getByTestId("my-vote")
+  194 |       .getByText("No")
+  195 |       .isVisible();
+  196 | 
+  197 |     const textContent = await govActionDetailsPage.currentPage
+  198 |       .getByTestId("my-vote")
+  199 |       .textContent();
+  200 | 
+  201 |     await govActionDetailsPage.currentPage.evaluate(() =>
+  202 |       window.scrollTo(0, 500)
+  203 |     );
+  204 |     await expect(
+  205 |       govActionDetailsPage.currentPage.getByTestId("my-vote").getByText("No"),
+  206 |       {
+  207 |         message:
+  208 |           !isNoVoteVisible &&
+> 209 |           `"No" vote not visible, current vote status: ${textContent.match(/My Vote:(Yes|No)/)[1]}`,
+      |                                                                                               ^ TypeError: Cannot read properties of null (reading '1')
+  210 |       }
+  211 |     ).toBeVisible({ timeout: 60_000 });
+  212 |   });
+  213 | 
+  214 |   test("5F. Should show notification of casted vote after vote", async ({}, testInfo) => {
+  215 |     test.setTimeout(testInfo.timeout + environments.txTimeOut);
+  216 |     await govActionDetailsPage.vote();
+  217 |     await expect(govActionDetailsPage.voteSuccessModal).toBeVisible({
+  218 |       timeout: 60_000,
+  219 |     });
+  220 |   });
+  221 | 
+  222 |   test("5L. Should update context on an already voted governance action without changing the vote", async ({}, testInfo) => {
+  223 |     test.setTimeout(testInfo.timeout + 2 * environments.txTimeOut);
+  224 | 
+  225 |     await govActionDetailsPage.vote();
+  226 | 
+  227 |     const governanceActionsPage = new GovernanceActionsPage(
+  228 |       govActionDetailsPage.currentPage
+  229 |     );
+  230 | 
+  231 |     await governanceActionsPage.currentPage.reload();
+  232 | 
+  233 |     await governanceActionsPage.votedTab.click();
+  234 | 
+  235 |     await govActionDetailsPage.currentPage.evaluate(() =>
+  236 |       window.scrollTo(0, 500)
+  237 |     );
+  238 | 
+  239 |     // The voted tab reads the DRep's votes every 20 s; give it one more read
+  240 |     // in case the first came before the vote's block.
+  241 |     await expect(
+  242 |       govActionDetailsPage.currentPage.getByTestId("my-vote").getByText("Yes")
+  243 |     ).toBeVisible({ timeout: 30_000 });
+  244 | 
+  245 |     govActionDetailsPage = await governanceActionsPage.viewFirstVotedProposal();
+  246 | 
+  247 |     const fakerContext = faker.lorem.sentence(200)
+  248 |     await govActionDetailsPage.vote(fakerContext, true);
+  249 | 
+  250 |     await govActionDetailsPage.currentPage.reload();
+  251 | 
+  252 |     await governanceActionsPage.votedTab.click();
+  253 | 
+  254 |     govActionDetailsPage = await governanceActionsPage.viewFirstVotedProposal();
+  255 |     
+  256 |         
+  257 |     await govActionDetailsPage.currentPage.getByTestId("yes-radio").isVisible();
+  258 |     
+  259 |     const voteRationaleContext = await govActionDetailsPage.currentPage.getByTestId("vote-rationale-context").textContent();
+  260 | 
+  261 |     expect(voteRationaleContext).toEqual(fakerContext);
+  262 |   });
+  263 | 
+  264 |   test("5I. Should view the vote details,when viewing governance action already voted by the DRep", async ({}, testInfo) => {
+  265 |     test.setTimeout(testInfo.timeout + environments.txTimeOut);
+  266 | 
+  267 |     await govActionDetailsPage.vote();
+  268 | 
+  269 |     const governanceActionsPage = new GovernanceActionsPage(
+  270 |       govActionDetailsPage.currentPage
+  271 |     );
+  272 | 
+  273 |     await governanceActionsPage.getFirstProposal();
+  274 | 
+  275 |     await governanceActionsPage.votedTab.click();
+  276 |     // The voted tab reads the DRep's votes every 20 s; give it one more read
+  277 |     // in case the first came before the vote's block.
+  278 |     await expect(
+  279 |       govActionDetailsPage.currentPage.getByTestId("my-vote").getByText("Yes")
+  280 |     ).toBeVisible({ timeout: 30_000 });
+  281 |   });
+  282 | 
+  283 |    const verifyVoteWithMetadata = async (testInfo: any, useGovToolIPFS: boolean = false) => {
+  284 |     test.setTimeout(testInfo.timeout + environments.txTimeOut);
+  285 |     const fakerContext = faker.lorem.sentence(200);
+  286 |     
+  287 |     if (useGovToolIPFS) {
+  288 |       await govActionDetailsPage.vote(fakerContext, false, true);
+  289 |     } else {
+  290 |       await govActionDetailsPage.vote(fakerContext);
+  291 |     }
+  292 |     
+  293 |     await dRepPage.reload();
+  294 |     await dRepPage.waitForTimeout(5_000);
+  295 |     await govActionsPage.votedTab.click();
+  296 |     
+  297 |     const votedGovActionDetailsPage = await govActionsPage.viewFirstVotedProposal();
+  298 |     await votedGovActionDetailsPage.currentPage.getByTestId("show-more-button").click();
+  299 |     await votedGovActionDetailsPage.currentPage.waitForTimeout(2000);
+  300 |     
+  301 |     const voteRationaleContext = await votedGovActionDetailsPage.currentPage.getByTestId("vote-rationale-context");
+  302 |     await expect(voteRationaleContext).toContainText(fakerContext);
+  303 |   };
+  304 | 
+  305 |   test("5M_1. Should vote with Context (Download and store yourself)", async ({}, testInfo) => {
+  306 |     await verifyVoteWithMetadata(testInfo, false);
+  307 |   });
+  308 | 
+  309 |   test("5M_2. Should vote with Context (GovTool pins data to IPFS)", async ({}, testInfo) => {
+```

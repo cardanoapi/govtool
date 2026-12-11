@@ -1,0 +1,246 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 2-delegation/delegationFunctionality.delegation.spec.ts >> 2G. Should delegate to myself
+- Location: tests/2-delegation/delegationFunctionality.delegation.spec.ts:192:5
+
+# Error details
+
+```
+Error: expect(locator).toBeVisible() failed
+
+Locator: getByTestId('drep1prldp05uzrf762906r650uw3ggwyh9ph7u9xkmqhf33jq3v37cy-delegated-card')
+Expected: visible
+Timeout: 60000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" with timeout 60000ms
+  - waiting for getByTestId('drep1prldp05uzrf762906r650uw3ggwyh9ph7u9xkmqhf33jq3v37cy-delegated-card')
+
+```
+
+```yaml
+- dialog "Voting delegation confirmed":
+  - status:
+    - heading "Voting delegation confirmed" [level=2]
+    - paragraph: Cardano has confirmed Rochelle as your DRep. Your ADA remains in your wallet.
+  - button "Close"
+  - text: Transaction ID
+  - button "Copy transaction ID": 9f74a744819aa7df92021407e27b602a7c8409bc9d5c06e5abefcdcaee020229
+  - text: Destination Rochelle Voting power ₳ 98
+  - button "Close"
+  - button "View your DRep"
+```
+
+# Test source
+
+```ts
+  111 |     await dRepDirectoryPage.delegateToDRep(dRepIdSecond);
+  112 |     await expect(
+  113 |       page.getByTestId(`${dRepIdSecond}-delegated-card`)
+  114 |     ).toBeVisible({ timeout: 60_000 });
+  115 |     await expect(
+  116 |       page
+  117 |         .getByTestId(`${dRepIdSecond}-delegated-card`)
+  118 |         .getByTestId(`${dRepIdSecond}-menu-button`)
+  119 |     ).toHaveCount(1, { timeout: 60_000 });
+  120 |   });
+  121 | });
+  122 | 
+  123 | test.describe("Register DRep state", () => {
+  124 |   let dRepPage: Page;
+  125 |   let wallet: TestWallet;
+  126 | 
+  127 |   test.beforeEach(async ({ browser }, testInfo) => {
+  128 |     test.setTimeout(testInfo.timeout + environments.txTimeOut);
+  129 | 
+  130 |     wallet = await stakeRegisteredWallet(
+  131 |       singleUseWalletName(`${testInfo.title.split(".")[0]}:directVoter`),
+  132 |       600
+  133 |     );
+  134 | 
+  135 |     dRepPage = await createNewPageWithWallet(browser, { wallet });
+  136 | 
+  137 |     await dRepPage.goto("/");
+  138 |     await dRepPage.waitForTimeout(2_000); // Waits to ensure the wallet-connection modal not interfere with interactions
+  139 |   });
+  140 | 
+  141 |   test("2E. Should register as Direct voter", async ({}, testInfo) => {
+  142 |     test.setTimeout(testInfo.timeout + environments.txTimeOut);
+  143 | 
+  144 |     await dRepPage.getByTestId("register-as-sole-voter-button").click();
+  145 |     await waitForTxConfirmation(dRepPage, async () => {
+  146 |       await dRepPage.getByTestId("continue-button").click();
+  147 |       await expect(
+  148 |         dRepPage.getByTestId("registration-transaction-submitted-modal")
+  149 |       ).toBeVisible({ timeout: 60_000 });
+  150 |       await dRepPage.getByTestId("confirm-modal-button").click();
+  151 |     });
+  152 | 
+  153 |     // Checks in dashboard
+  154 |     await expect(dRepPage.getByText("You are a Direct Voter")).toBeVisible({
+  155 |       timeout: 60_000,
+  156 |     });
+  157 |     await expect(
+  158 |       dRepPage.getByTestId("register-as-sole-voter-button")
+  159 |     ).not.toBeVisible();
+  160 |     await expect(
+  161 |       dRepPage.getByTestId("retire-as-sole-voter-button")
+  162 |     ).toBeVisible();
+  163 |   });
+  164 | 
+  165 |   test("2S. Should retire as a Direct Voter on delegating to another DRep", async ({}, testInfo) => {
+  166 |     test.setTimeout(testInfo.timeout + environments.txTimeOut);
+  167 | 
+  168 |     await dRepPage.getByTestId("register-as-sole-voter-button").click();
+  169 |     await waitForTxConfirmation(dRepPage, async () => {
+  170 |       await dRepPage.getByTestId("continue-button").click();
+  171 |       await expect(
+  172 |         dRepPage.getByTestId("registration-transaction-submitted-modal")
+  173 |       ).toBeVisible({ timeout: 60_000 });
+  174 |       await dRepPage.getByTestId("confirm-modal-button").click();
+  175 |     });
+  176 |     await expect(dRepPage.getByText("You are a Direct Voter")).toBeVisible({
+  177 |       timeout: 60_000,
+  178 |     });
+  179 | 
+  180 |     const dRepDirectoryPage = new DRepDirectoryPage(dRepPage);
+  181 |     await dRepDirectoryPage.goto();
+  182 | 
+  183 |     await dRepDirectoryPage.delegateToDRep(await dRepIdOf("dRep01"));
+  184 |     await dRepPage.goto("/dashboard");
+  185 | 
+  186 |     await expect(
+  187 |       dRepPage.getByText("You Have Retired as a Direct")
+  188 |     ).toBeVisible({ timeout: 60_000 });
+  189 |   });
+  190 | });
+  191 | 
+  192 | test("2G. Should delegate to myself", async ({ browser }, testInfo) => {
+  193 |   test.setTimeout(testInfo.timeout + 3 * environments.txTimeOut);
+  194 | 
+  195 |   // Single use: the test leaves the DRep delegated to itself.
+  196 |   const wallet = await registeredDRepWallet(singleUseWalletName("2G:dRep"));
+  197 |   const dRepId = wallet.dRepId;
+  198 | 
+  199 |   const dRepPage = await createNewPageWithWallet(browser, { wallet });
+  200 | 
+  201 |   const dRepDirectoryPage = new DRepDirectoryPage(dRepPage);
+  202 |   await dRepDirectoryPage.goto();
+  203 | 
+  204 |   await dRepDirectoryPage.delegateToDRep(dRepId);
+  205 | 
+  206 |   await expect(
+  207 |     dRepDirectoryPage.currentPage.getByTestId(`${dRepId}-delegate-button`)
+  208 |   ).not.toBeVisible({ timeout: 60_000 });
+  209 |   await expect(
+  210 |     dRepDirectoryPage.currentPage.getByTestId(`${dRepId}-delegated-card`)
+> 211 |   ).toBeVisible({
+      |     ^ Error: expect(locator).toBeVisible() failed
+  212 |     timeout: 60_000,
+  213 |   });
+  214 | });
+  215 | 
+  216 | test.describe("Multiple delegations", () => {
+  217 |   test.use({ walletName: "adaHolder05", singleUseWallet: true });
+  218 | 
+  219 |   test("2R. Should not let a second delegation start while the previous one is pending", async ({
+  220 |     page,
+  221 |   }) => {
+  222 |     const dRepDirectoryPage = new DRepDirectoryPage(page);
+  223 |     await dRepDirectoryPage.goto();
+  224 | 
+  225 |     const dRepIdFirst = await dRepIdOf("dRep01");
+  226 |     const dRepIdSecond = await dRepIdOf("dRep02");
+  227 | 
+  228 |     await dRepDirectoryPage.searchInput.fill(dRepIdFirst);
+  229 | 
+  230 |     await page.getByTestId(`${dRepIdFirst}-delegate-button`).click();
+  231 |     await page.getByTestId("continue-to-wallet-button").click();
+  232 | 
+  233 |     await expect(page.getByTestId("alert-warning")).toHaveText(/in progress/i, {
+  234 |       timeout: 60_000,
+  235 |     });
+  236 | 
+  237 |     // The directory disables Delegate while a delegation is pending, rather
+  238 |     // than let the user sign a second one and then say it must wait.
+  239 |     await dRepDirectoryPage.searchInput.fill(dRepIdSecond);
+  240 |     await expect(
+  241 |       page.getByTestId(`${dRepIdSecond}-delegate-button`)
+  242 |     ).toBeDisabled({ timeout: 60_000 });
+  243 |   });
+  244 | });
+  245 | 
+  246 | test.describe("No confidence delegation", () => {
+  247 |   test.use({ walletName: "adaHolder04", singleUseWallet: true });
+  248 | 
+  249 |   test("2V. Should show delegated voting power to No confidence", async ({
+  250 |     page,
+  251 |     wallet,
+  252 |   }, testInfo) => {
+  253 |     test.setTimeout(testInfo.timeout + environments.txTimeOut);
+  254 | 
+  255 |     const dRepDirectoryPage = new DRepDirectoryPage(page);
+  256 |     await dRepDirectoryPage.goto();
+  257 | 
+  258 |     await dRepDirectoryPage.automaticDelegationOptionsDropdown.click();
+  259 |     await waitForTxConfirmation(page, () =>
+  260 |       page
+  261 |         .getByTestId("signal-no-confidence-on-every-vote-delegate-button")
+  262 |         .click()
+  263 |     );
+  264 | 
+  265 |     const balance = await adaBalance(wallet!);
+  266 |     await expect(
+  267 |       page.getByText(
+  268 |         `You have delegated ₳${correctDRepDirectoryFormat(balance)}`
+  269 |       )
+  270 |     ).toBeVisible({
+  271 |       timeout: 60_000,
+  272 |     });
+  273 |   });
+  274 | });
+  275 | 
+  276 | test.describe("Delegated ADA visibility", () => {
+  277 |   test.use({
+  278 |     walletName: "adaHolder06",
+  279 |     singleUseWallet: true,
+  280 |     // A second stake key reported as registered, so the app has two to choose
+  281 |     // from. The page preselects the wallet's own key, which the delegation
+  282 |     // uses. The extra key is registered on chain too, so the wallet reports
+  283 |     // only what is true; it is never changed, so one per run is enough.
+  284 |     pageWallet: [
+  285 |       async ({}, use) => {
+  286 |         const other = await stakeRegisteredWallet("2W:extraStake", 5);
+  287 |         await use({
+  288 |           extraRegisteredPubStakeKeys: [other.stake.public],
+  289 |           extraRewardAddresses: [other.rewardAddress],
+  290 |         });
+  291 |       },
+  292 |       { scope: "test", timeout: 3 * environments.txTimeOut },
+  293 |     ],
+  294 |   });
+  295 | 
+  296 |   test("2W. Should show my delegated ADA to the DRep", async ({
+  297 |     page,
+  298 |     wallet,
+  299 |   }, testInfo) => {
+  300 |     test.setTimeout(testInfo.timeout + environments.txTimeOut);
+  301 | 
+  302 |     const dRepDirectoryPage = new DRepDirectoryPage(page);
+  303 |     await dRepDirectoryPage.goto();
+  304 | 
+  305 |     await dRepDirectoryPage.delegateToDRep(await dRepIdOf("dRep01"));
+  306 | 
+  307 |     const adaHolderVotingPower = await adaBalance(wallet!);
+  308 |     await expect(
+  309 |       page.getByText(
+  310 |         `You have delegated ₳ ${correctDRepDirectoryFormat(adaHolderVotingPower)}`
+  311 |       )
+```

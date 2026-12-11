@@ -1,0 +1,5 @@
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 2116f44c41e1016de21ced02fd080ec6afe17f76ce67676115e6a92e52114e67
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()

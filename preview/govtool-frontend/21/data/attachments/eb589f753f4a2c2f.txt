@@ -1,0 +1,8 @@
+wallet balance 1019.819495
+wallet address addr_test1qpypmc6frrfkqwh7ypdhze4ea8xp0qgzz2zx97vwsj4073kg8q926n6fh7dqp69qy6kpjzn0n9kjq4efmsp3834ccaesuuymq5
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 400 ()
+0
+✔ Uploaded demens metadata to bucket
+ℹ Waiting for tx completion: 20bc00898e0c6c9080f5a4baf1302ead77775772de8ddfe5a3474987140300f7
+✔ Tx completed

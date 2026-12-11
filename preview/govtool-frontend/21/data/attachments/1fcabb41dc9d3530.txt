@@ -1,0 +1,8 @@
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Retrying the function download metadata
+✔ Uploaded Mabelle.jsonld metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 31685b2a7d5e595a2d7fcb290debfbba902c4e81cba0ed0a3e8237eb16042780
+✖ Failed to load resource: the server responded with a status of 404 ()
+✔ Tx completed

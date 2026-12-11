@@ -1,0 +1,6 @@
+✔ Uploaded Rochelle-204e0d45 metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 9f74a744819aa7df92021407e27b602a7c8409bc9d5c06e5abefcdcaee020229
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()

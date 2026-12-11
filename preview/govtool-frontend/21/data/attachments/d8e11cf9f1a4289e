@@ -1,0 +1,502 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 4-proposal-visibility/proposalVisibility.spec.ts >> 4H. Should verify none of the displayed governance actions have expired
+- Location: tests/4-proposal-visibility/proposalVisibility.spec.ts:217:5
+
+# Error details
+
+```
+Test timeout of 180000ms exceeded.
+```
+
+```
+Error: locator.innerText: Test timeout of 180000ms exceeded.
+Call log:
+  - waiting for locator('[data-testid$="-card"]').first().getByTestId('expiry-date')
+
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: true
+Received: false
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: "Network: Preview"
+    - generic [ref=e7]: "|"
+    - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+      - /url: https://gov.tools/
+  - generic [ref=e9]:
+    - banner [ref=e10]:
+      - link "Skip to main content" [ref=e11] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e12]:
+        - link [ref=e13] [cursor=pointer]:
+          - /url: /
+          - img "Cardano GovTool" [ref=e14]
+        - navigation "Main" [ref=e15]:
+          - link "Home" [ref=e16] [cursor=pointer]:
+            - /url: /
+          - link "DRep Directory" [ref=e17] [cursor=pointer]:
+            - /url: /dreps
+          - link "Governance Actions" [ref=e18] [cursor=pointer]:
+            - /url: /actions
+          - link "Governance Activity" [ref=e19] [cursor=pointer]:
+            - /url: /activity
+          - link "Guides" [ref=e20] [cursor=pointer]:
+            - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+        - generic [ref=e21]:
+          - button "Global Search" [ref=e22] [cursor=pointer]
+          - button [ref=e26] [cursor=pointer]
+    - main [ref=e31]:
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - generic [ref=e35]:
+            - generic [ref=e36]:
+              - heading "Governance actions" [level=1] [ref=e37]
+              - paragraph [ref=e38]: Explore proposals shaping Cardano. Review the details, follow voting progress and take part in decisions that move the ecosystem forward.
+            - button [ref=e39] [cursor=pointer]
+          - region "Governance action figures" [ref=e45]:
+            - generic [ref=e46]:
+              - generic [ref=e47]: Total Actions
+              - generic [ref=e53]: 1,613
+            - generic [ref=e54]:
+              - generic [ref=e55]: Voting Now
+              - generic [ref=e60]: "27"
+            - generic [ref=e61]:
+              - generic [ref=e62]: Expiring Soon
+              - generic [ref=e66]: "0"
+            - generic [ref=e67]:
+              - generic [ref=e68]: Enacted
+              - generic [ref=e73]: "16"
+          - navigation "Governance Actions" [ref=e75]:
+            - link "Proposed Governance Actions" [ref=e76] [cursor=pointer]:
+              - /url: /proposals
+            - link "Live Voting" [ref=e77] [cursor=pointer]:
+              - /url: /actions
+            - link "Outcomes" [ref=e78] [cursor=pointer]:
+              - /url: /actions/history
+        - generic [ref=e79]:
+          - generic [ref=e80]:
+            - textbox "Search Governance Actions" [ref=e86]
+            - 'button "Sort: Default" [ref=e87] [cursor=pointer]':
+              - text: "Sort:"
+              - generic [ref=e88]: Default
+          - generic [ref=e91]:
+            - generic [ref=e93]:
+              - heading "Action type" [level=2] [ref=e94]
+              - button "All Governance Actions 27" [pressed] [ref=e95] [cursor=pointer]:
+                - generic [ref=e98]: All Governance Actions
+                - generic [ref=e99]: "27"
+              - button "Info Action 15" [ref=e100] [cursor=pointer]:
+                - generic [ref=e104]: Info Action
+                - generic [ref=e105]: "15"
+              - button "Treasury Withdrawal 4" [ref=e106] [cursor=pointer]:
+                - generic [ref=e114]: Treasury Withdrawal
+                - generic [ref=e115]: "4"
+              - button "Protocol Parameter Change 1" [ref=e116] [cursor=pointer]:
+                - generic [ref=e119]: Protocol Parameter Change
+                - generic [ref=e120]: "1"
+              - button "Hard Fork 1" [ref=e121] [cursor=pointer]:
+                - generic [ref=e128]: Hard Fork
+                - generic [ref=e129]: "1"
+              - button "Update to the Constitution 2" [ref=e130] [cursor=pointer]:
+                - generic [ref=e135]: Update to the Constitution
+                - generic [ref=e136]: "2"
+              - button "New Committee 1" [ref=e137] [cursor=pointer]:
+                - generic [ref=e144]: New Committee
+                - generic [ref=e145]: "1"
+              - button "No Confidence 3" [ref=e146] [cursor=pointer]:
+                - generic [ref=e152]: No Confidence
+                - generic [ref=e153]: "3"
+            - generic [ref=e155]:
+              - article [ref=e156]:
+                - generic [ref=e157]:
+                  - generic [ref=e158]:
+                    - generic [ref=e159]: Active
+                    - generic [ref=e161]: Update to the Constitution
+                    - generic [ref=e162]: 30d 15h left
+                  - link [ref=e166] [cursor=pointer]:
+                    - /url: /actions/gov_action1a4ku47nesv5ng7w8qww83zu0p3dzz5q42ysqzjlgemkdf3na5ufqqmhsc8z
+                    - heading "Canto alo cresco cauda aspernatur succurro." [level=3] [ref=e168]
+                  - generic [ref=e170]:
+                    - generic [ref=e171]:
+                      - generic [ref=e172]: Submitted
+                      - generic [ref=e173]: 8 minutes ago
+                    - generic [ref=e175]:
+                      - generic [ref=e176]: Expires
+                      - generic [ref=e177]:
+                        - text: Epoch 1539
+                        - generic [ref=e178]: (30d 15h left)
+                        - generic "11th Jan 2027, 00:00" [ref=e179]
+                - generic [ref=e182]:
+                  - generic [ref=e183]:
+                    - generic [ref=e187]: DRep
+                    - generic [ref=e188]: 0.0% / 75.0%
+                  - generic [ref=e189]:
+                    - generic [ref=e191]: SPO
+                    - generic [ref=e192]: NOT ELIGIBLE
+                  - generic [ref=e193]:
+                    - generic [ref=e196]: CC
+                    - generic [ref=e197]: 0.0% / 66.7%
+              - article [ref=e198]:
+                - generic [ref=e199]:
+                  - generic [ref=e200]:
+                    - generic [ref=e201]: Active
+                    - generic [ref=e203]: No Confidence
+                    - generic [ref=e204]: 30d 15h left
+                  - link [ref=e208] [cursor=pointer]:
+                    - /url: /actions/gov_action19svvszv2eervunc5v3nqvc7zvshcgh47yvhcctxqtp23uqe2usjqq2atwvr
+                    - heading "Crastinus correptius arto spiritus cilicium arcus." [level=3] [ref=e210]
+                  - generic [ref=e212]:
+                    - generic [ref=e213]:
+                      - generic [ref=e214]: Submitted
+                      - generic [ref=e215]: 9 minutes ago
+                    - generic [ref=e217]:
+                      - generic [ref=e218]: Expires
+                      - generic [ref=e219]:
+                        - text: Epoch 1539
+                        - generic [ref=e220]: (30d 15h left)
+                        - generic "11th Jan 2027, 00:00" [ref=e221]
+                - generic [ref=e224]:
+                  - generic [ref=e225]:
+                    - generic [ref=e229]: DRep
+                    - generic [ref=e230]: 1.8% / 67.0%
+                  - generic [ref=e231]:
+                    - generic [ref=e235]: SPO
+                    - generic [ref=e236]: 0.1% / 51.0%
+                  - generic [ref=e237]:
+                    - generic [ref=e239]: CC
+                    - generic [ref=e240]: NOT ELIGIBLE
+              - article [ref=e241]:
+                - generic [ref=e242]:
+                  - generic [ref=e243]:
+                    - generic [ref=e244]: Active
+                    - generic [ref=e246]: Info Action
+                    - generic [ref=e247]: 30d 15h left
+                  - link [ref=e251] [cursor=pointer]:
+                    - /url: /actions/gov_action1yz7qpzvwp3kfpq845ja0zvpw44mhw4mjm6xaledrgaycw9qrqrmsq9wvzl0
+                    - heading "Abutor annus occaecati ducimus vos adulescens." [level=3] [ref=e253]
+                  - generic [ref=e255]:
+                    - generic [ref=e256]:
+                      - generic [ref=e257]: Submitted
+                      - generic [ref=e258]: 9 minutes ago
+                    - generic [ref=e260]:
+                      - generic [ref=e261]: Expires
+                      - generic [ref=e262]:
+                        - text: Epoch 1539
+                        - generic [ref=e263]: (30d 15h left)
+                        - generic "11th Jan 2027, 00:00" [ref=e264]
+                - generic [ref=e267]:
+                  - generic [ref=e268]:
+                    - generic [ref=e272]: DRep
+                    - generic [ref=e273]: 0.0% / 100.0%
+                  - generic [ref=e274]:
+                    - generic [ref=e278]: SPO
+                    - generic [ref=e279]: 0.0% / 100.0%
+                  - generic [ref=e280]:
+                    - generic [ref=e283]: CC
+                    - generic [ref=e284]: 0.0% / 100.0%
+              - article [ref=e285]:
+                - generic [ref=e286]:
+                  - generic [ref=e287]:
+                    - generic [ref=e288]: Active
+                    - generic [ref=e290]: Info Action
+                    - generic [ref=e291]: 30d 15h left
+                  - link [ref=e295] [cursor=pointer]:
+                    - /url: /actions/gov_action1td00rfpwa25q0m7y8zdkq7tutdf27hvv6eak77u4re6a6266hsqqqjqc6r2
+                    - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e297]'
+                  - generic [ref=e299]:
+                    - generic [ref=e300]:
+                      - generic [ref=e301]: Submitted
+                      - generic [ref=e302]: 22 minutes ago
+                    - generic [ref=e304]:
+                      - generic [ref=e305]: Expires
+                      - generic [ref=e306]:
+                        - text: Epoch 1539
+                        - generic [ref=e307]: (30d 15h left)
+                        - generic "11th Jan 2027, 00:00" [ref=e308]
+                - generic [ref=e311]:
+                  - generic [ref=e312]:
+                    - generic [ref=e316]: DRep
+                    - generic [ref=e317]: 0.0% / 100.0%
+                  - generic [ref=e318]:
+                    - generic [ref=e322]: SPO
+                    - generic [ref=e323]: 0.0% / 100.0%
+                  - generic [ref=e324]:
+                    - generic [ref=e327]: CC
+                    - generic [ref=e328]: 0.0% / 100.0%
+              - article [ref=e329]:
+                - generic [ref=e330]:
+                  - generic [ref=e331]:
+                    - generic [ref=e332]: Active
+                    - generic [ref=e334]: Info Action
+                    - generic [ref=e335]: 29d 15h left
+                  - link [ref=e339] [cursor=pointer]:
+                    - /url: /actions/gov_action10mh35c20dm74hj7nvgh69q6lp4dgun3lsaudmpyhft2d7m7kp9nqqlvgaaj
+                    - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e341]'
+                  - generic [ref=e343]:
+                    - generic [ref=e344]:
+                      - generic [ref=e345]: Submitted
+                      - generic [ref=e346]: 1 day ago
+                    - generic [ref=e348]:
+                      - generic [ref=e349]: Expires
+                      - generic [ref=e350]:
+                        - text: Epoch 1538
+                        - generic [ref=e351]: (29d 15h left)
+                        - generic "10th Jan 2027, 00:00" [ref=e352]
+                - generic [ref=e355]:
+                  - generic [ref=e356]:
+                    - generic [ref=e360]: DRep
+                    - generic [ref=e361]: 0.0% / 100.0%
+                  - generic [ref=e362]:
+                    - generic [ref=e366]: SPO
+                    - generic [ref=e367]: 0.0% / 100.0%
+                  - generic [ref=e368]:
+                    - generic [ref=e371]: CC
+                    - generic [ref=e372]: 0.0% / 100.0%
+              - article [ref=e373]:
+                - generic [ref=e374]:
+                  - generic [ref=e375]:
+                    - generic [ref=e376]: Active
+                    - generic [ref=e378]: Info Action
+                    - generic [ref=e379]: 28d 15h left
+                  - link [ref=e383] [cursor=pointer]:
+                    - /url: /actions/gov_action1xmf4ade2ahwat8myyh553r3uufhekyqexd8e6ktuftsyx952yqwsq6tnccj
+                    - heading "2027 Net Change Limit (NCL) and Domain Spending Allocations" [level=3] [ref=e385]
+                  - generic [ref=e387]:
+                    - generic [ref=e388]:
+                      - generic [ref=e389]: Submitted
+                      - generic [ref=e390]: 1 day ago
+                    - generic [ref=e392]:
+                      - generic [ref=e393]: Expires
+                      - generic [ref=e394]:
+                        - text: Epoch 1537
+                        - generic [ref=e395]: (28d 15h left)
+                        - generic "9th Jan 2027, 00:00" [ref=e396]
+                - generic [ref=e399]:
+                  - generic [ref=e400]:
+                    - generic [ref=e404]: DRep
+                    - generic [ref=e405]: 0.0% / 100.0%
+                  - generic [ref=e406]:
+                    - generic [ref=e410]: SPO
+                    - generic [ref=e411]: 0.0% / 100.0%
+                  - generic [ref=e412]:
+                    - generic [ref=e415]: CC
+                    - generic [ref=e416]: 0.0% / 100.0%
+              - article [ref=e417]:
+                - generic [ref=e418]:
+                  - generic [ref=e419]:
+                    - generic [ref=e420]: Active
+                    - generic [ref=e422]: Info Action
+                    - generic [ref=e423]: 28d 15h left
+                  - link [ref=e427] [cursor=pointer]:
+                    - /url: /actions/gov_action1dvj9udfrwdc899uwnq7xqekkt0m26uh25v7gkpgrx52hqd40xmjsq8q2l56
+                    - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e429]'
+                  - generic [ref=e431]:
+                    - generic [ref=e432]:
+                      - generic [ref=e433]: Submitted
+                      - generic [ref=e434]: 2 days ago
+                    - generic [ref=e436]:
+                      - generic [ref=e437]: Expires
+                      - generic [ref=e438]:
+                        - text: Epoch 1537
+                        - generic [ref=e439]: (28d 15h left)
+                        - generic "9th Jan 2027, 00:00" [ref=e440]
+                - generic [ref=e443]:
+                  - generic [ref=e444]:
+                    - generic [ref=e448]: DRep
+                    - generic [ref=e449]: 0.0% / 100.0%
+                  - generic [ref=e450]:
+                    - generic [ref=e454]: SPO
+                    - generic [ref=e455]: 0.0% / 100.0%
+                  - generic [ref=e456]:
+                    - generic [ref=e459]: CC
+                    - generic [ref=e460]: 0.0% / 100.0%
+              - article [ref=e461]:
+                - generic [ref=e462]:
+                  - generic [ref=e463]:
+                    - generic [ref=e464]: Active
+                    - generic [ref=e466]: Info Action
+                    - generic [ref=e467]: 27d 15h left
+                  - link [ref=e471] [cursor=pointer]:
+                    - /url: /actions/gov_action1pt30jr8a949d8n9yc26gy5ddm6qmjjxdzxhav0tz58kyjz0cn2ssqss9fjj
+                    - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e473]'
+                  - generic [ref=e475]:
+                    - generic [ref=e476]:
+                      - generic [ref=e477]: Submitted
+                      - generic [ref=e478]: 3 days ago
+                    - generic [ref=e480]:
+                      - generic [ref=e481]: Expires
+                      - generic [ref=e482]:
+                        - text: Epoch 1536
+                        - generic [ref=e483]: (27d 15h left)
+                        - generic "8th Jan 2027, 00:00" [ref=e484]
+                - generic [ref=e487]:
+                  - generic [ref=e488]:
+                    - generic [ref=e492]: DRep
+                    - generic [ref=e493]: 0.0% / 100.0%
+                  - generic [ref=e494]:
+                    - generic [ref=e498]: SPO
+                    - generic [ref=e499]: 0.0% / 100.0%
+                  - generic [ref=e500]:
+                    - generic [ref=e503]: CC
+                    - generic [ref=e504]: 0.0% / 100.0%
+              - article [ref=e505]:
+                - generic [ref=e506]:
+                  - generic [ref=e507]:
+                    - generic [ref=e508]: Active
+                    - generic [ref=e510]: Info Action
+                    - generic [ref=e511]: 26d 15h left
+                  - link [ref=e515] [cursor=pointer]:
+                    - /url: /actions/gov_action1n0zqmlyhzrpgn9y80np55ruv7qtm0zhxmqzjnt8pvrlgn0gem6esq54wavd
+                    - heading "2027 Net Change Limit (NCL) and Domain Spending Allocations" [level=3] [ref=e517]
+                  - generic [ref=e519]:
+                    - generic [ref=e520]:
+                      - generic [ref=e521]: Submitted
+                      - generic [ref=e522]: 4 days ago
+                    - generic [ref=e524]:
+                      - generic [ref=e525]: Expires
+                      - generic [ref=e526]:
+                        - text: Epoch 1535
+                        - generic [ref=e527]: (26d 15h left)
+                        - generic "7th Jan 2027, 00:00" [ref=e528]
+                - generic [ref=e531]:
+                  - generic [ref=e532]:
+                    - generic [ref=e536]: DRep
+                    - generic [ref=e537]: 0.0% / 100.0%
+                  - generic [ref=e538]:
+                    - generic [ref=e542]: SPO
+                    - generic [ref=e543]: 0.0% / 100.0%
+                  - generic [ref=e544]:
+                    - generic [ref=e547]: CC
+                    - generic [ref=e548]: 0.0% / 100.0%
+              - article [ref=e549]:
+                - generic [ref=e550]:
+                  - generic [ref=e551]:
+                    - generic [ref=e552]: Active
+                    - generic [ref=e554]: Info Action
+                    - generic [ref=e555]: 26d 15h left
+                  - link [ref=e559] [cursor=pointer]:
+                    - /url: /actions/gov_action12kud5j43ysqzf9au0g8x95c52ynquehnmgn4ns66pcuxx22zun3qqlamtus
+                    - 'heading "Preview test: Info action with maximal rationale" [level=3] [ref=e561]'
+                  - generic [ref=e563]:
+                    - generic [ref=e564]:
+                      - generic [ref=e565]: Submitted
+                      - generic [ref=e566]: 4 days ago
+                    - generic [ref=e568]:
+                      - generic [ref=e569]: Expires
+                      - generic [ref=e570]:
+                        - text: Epoch 1535
+                        - generic [ref=e571]: (26d 15h left)
+                        - generic "7th Jan 2027, 00:00" [ref=e572]
+                - generic [ref=e575]:
+                  - generic [ref=e576]:
+                    - generic [ref=e580]: DRep
+                    - generic [ref=e581]: 0.0% / 100.0%
+                  - generic [ref=e582]:
+                    - generic [ref=e586]: SPO
+                    - generic [ref=e587]: 0.0% / 100.0%
+                  - generic [ref=e588]:
+                    - generic [ref=e591]: CC
+                    - generic [ref=e592]: 0.0% / 100.0%
+              - navigation "Pagination" [ref=e593]:
+                - paragraph [ref=e595]: Showing 1–10 of 27 results
+                - generic [ref=e596]:
+                  - button "Previous" [disabled]:
+                    - generic: ←
+                    - text: Previous
+                  - button "1" [ref=e597] [cursor=pointer]
+                  - button "2" [ref=e598] [cursor=pointer]
+                  - button "3" [ref=e599] [cursor=pointer]
+                  - button "Next" [ref=e600] [cursor=pointer]:
+                    - text: Next
+                    - generic [ref=e601]: →
+    - contentinfo [ref=e602]:
+      - generic [ref=e603]:
+        - generic [ref=e604]:
+          - img "Cardano GovTool" [ref=e605]
+          - paragraph [ref=e606]: A clearer connection to Cardano governance.
+          - generic [ref=e607]:
+            - link "Guides" [ref=e608] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+            - link "FAQs" [ref=e609] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/faqs
+            - link "Intersect ↗" [ref=e610] [cursor=pointer]:
+              - /url: https://www.intersectmbo.org/
+        - generic [ref=e611]:
+          - paragraph [ref=e612]: © 2026 GovTool
+          - generic [ref=e613]:
+            - link "Privacy policy" [ref=e614] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/privacy-policy
+            - link "Terms of Use" [ref=e615] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/terms-of-use
+            - link "Help" [ref=e616] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/support
+            - button "Feedback" [ref=e617] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1  | import { expect } from "@playwright/test";
+  2  | import { Logger } from "./logger";
+  3  | 
+  4  | export async function waitedLoop(
+  5  |   conditionFn,
+  6  |   timeout = 60000,
+  7  |   interval = 2000
+  8  | ) {
+  9  |   const startTime = Date.now();
+  10 |   while (Date.now() - startTime < timeout) {
+  11 |     if (await conditionFn()) return true;
+  12 |     Logger.info("Retrying the function");
+  13 |     await new Promise((resolve) => setTimeout(resolve, interval));
+  14 |   }
+  15 |   return false;
+  16 | }
+  17 | 
+  18 | export async function functionWaitedAssert(
+  19 |   fn,
+  20 |   options: {
+  21 |     timeout?: number;
+  22 |     interval?: number;
+  23 |     message?: string;
+  24 |     name?: string;
+  25 |   } = {}
+  26 | ) {
+  27 |   const startTime = Date.now();
+  28 |   const timeout = options.timeout || 60000;
+  29 |   const interval = options.interval || 2000;
+  30 |   const name = options.name || "";
+  31 | 
+  32 |   while (true) {
+  33 |     try {
+  34 |       await fn();
+  35 |       return true;
+  36 |     } catch (error) {
+  37 |       if (Date.now() - startTime >= timeout) {
+  38 |         // Callers throw strings as well as Errors; keep either's text.
+  39 |         const errorMessage =
+  40 |           options.message || (error instanceof Error ? error.message : String(error));
+  41 |         console.log(errorMessage);
+> 42 |         expect(false, { message: errorMessage }).toBe(true);
+     |                                                  ^ Error: locator.innerText: Test timeout of 180000ms exceeded.
+  43 |       }
+  44 |       Logger.info(`Retrying the function ${name}`);
+  45 |       await new Promise((resolve) => setTimeout(resolve, interval));
+  46 |     }
+  47 |   }
+  48 | }
+  49 | 
+```

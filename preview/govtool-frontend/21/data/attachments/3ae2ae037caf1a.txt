@@ -1,0 +1,5 @@
+✔ Uploaded Cory-6e29ec6e metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 2998e7f1354c479a21aa458a843525a5c1c358005d491c0bc91ca81cecb78c64
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()

@@ -1,0 +1,368 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 9-governance-action-history/governance-action-history.spec.ts >> Governance action history page >> actionRecord sorting and filtering >> 9C_1A. Should filter Governance Action Type on governance actions page in disconnect state
+- Location: tests/9-governance-action-history/governance-action-history.spec.ts:26:9
+
+# Error details
+
+```
+Error: An actionRecord type New Constitution does not contain on Ratified
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: true
+Received: false
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: "Network: Preview"
+    - generic [ref=e7]: "|"
+    - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+      - /url: https://gov.tools/
+  - generic [ref=e9]:
+    - banner [ref=e10]:
+      - link "Skip to main content" [ref=e11] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e12]:
+        - link [ref=e13] [cursor=pointer]:
+          - /url: /
+          - img "Cardano GovTool" [ref=e14]
+        - navigation "Main" [ref=e15]:
+          - link "Home" [ref=e16] [cursor=pointer]:
+            - /url: /
+          - link "DRep Directory" [ref=e17] [cursor=pointer]:
+            - /url: /dreps
+          - link "Governance Actions" [ref=e18] [cursor=pointer]:
+            - /url: /actions
+          - link "Governance Activity" [ref=e19] [cursor=pointer]:
+            - /url: /activity
+          - link "Guides" [ref=e20] [cursor=pointer]:
+            - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+        - generic [ref=e21]:
+          - button "Global Search" [ref=e22] [cursor=pointer]
+          - button [ref=e26] [cursor=pointer]
+    - main [ref=e31]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e36]:
+            - generic [ref=e37]:
+              - heading "Governance actions" [level=1] [ref=e38]
+              - paragraph [ref=e39]: Explore proposals shaping Cardano. Review the details, follow voting progress and take part in decisions that move the ecosystem forward.
+            - button [ref=e40] [cursor=pointer]
+          - region "Governance action figures" [ref=e46]:
+            - generic [ref=e47]:
+              - generic [ref=e48]: Total Actions
+              - generic [ref=e54]: 1,613
+            - generic [ref=e55]:
+              - generic [ref=e56]: Voting Now
+              - generic [ref=e61]: "27"
+            - generic [ref=e62]:
+              - generic [ref=e63]: Expiring Soon
+              - generic [ref=e67]: "0"
+            - generic [ref=e68]:
+              - generic [ref=e69]: Enacted
+              - generic [ref=e74]: "16"
+          - navigation "Governance Actions" [ref=e76]:
+            - link "Proposed Governance Actions" [ref=e77] [cursor=pointer]:
+              - /url: /proposals
+            - link "Live Voting" [ref=e78] [cursor=pointer]:
+              - /url: /actions
+            - link "Outcomes" [ref=e79] [cursor=pointer]:
+              - /url: /actions/history
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - textbox "Search Action..." [ref=e87]
+            - 'button "Sort: Newest First" [ref=e88] [cursor=pointer]':
+              - text: "Sort:"
+              - generic [ref=e89]: Newest First
+          - generic [ref=e92]:
+            - generic [ref=e94]:
+              - generic [ref=e95]:
+                - checkbox "All statuses" [ref=e96] [cursor=pointer]
+                - checkbox "Expired" [ref=e102] [cursor=pointer]
+                - checkbox "Enacted" [ref=e113] [cursor=pointer]
+                - checkbox "Ratified" [checked] [active] [ref=e119] [cursor=pointer]
+              - generic [ref=e128]:
+                - button "All Governance Actions 1586" [pressed] [ref=e129] [cursor=pointer]:
+                  - generic [ref=e132]: All Governance Actions
+                  - generic [ref=e133]: "1586"
+                - button "Info 631" [ref=e134] [cursor=pointer]:
+                  - generic [ref=e138]: Info
+                  - generic [ref=e139]: "631"
+                - button "Treasury Withdrawal 451" [ref=e140] [cursor=pointer]:
+                  - generic [ref=e148]: Treasury Withdrawal
+                  - generic [ref=e149]: "451"
+                - button "Parameter Change 54" [ref=e150] [cursor=pointer]:
+                  - generic [ref=e153]: Parameter Change
+                  - generic [ref=e154]: "54"
+                - button "Hard Fork 19" [ref=e155] [cursor=pointer]:
+                  - generic [ref=e162]: Hard Fork
+                  - generic [ref=e163]: "19"
+                - button "New Constitution 213" [ref=e164] [cursor=pointer]:
+                  - generic [ref=e169]: New Constitution
+                  - generic [ref=e170]: "213"
+                - button "New Committee 47" [ref=e171] [cursor=pointer]:
+                  - generic [ref=e178]: New Committee
+                  - generic [ref=e179]: "47"
+                - button "No Confidence 171" [ref=e180] [cursor=pointer]:
+                  - generic [ref=e186]: No Confidence
+                  - generic [ref=e187]: "171"
+            - generic [ref=e189]:
+              - generic [ref=e190]:
+                - article [ref=e191]:
+                  - generic [ref=e192]:
+                    - generic [ref=e193]:
+                      - generic [ref=e194]: New Constitution
+                      - 'link "Preview: adopt CAP-12 v7 constitution and Dijkstra guardrails script" [ref=e195] [cursor=pointer]':
+                        - /url: /actions/history/gov_action1xd49tnwf44eeek8f86jj54p88aplz9e2802xg3q7lzuk7s0twk8sqw7tc7c
+                    - generic [ref=e196]: Enacted
+                  - generic [ref=e200]:
+                    - generic [ref=e201]:
+                      - generic [ref=e202]: Submitted
+                      - generic [ref=e203]: Dec 2, 2026 · Epoch 1499
+                    - generic [ref=e205]:
+                      - generic [ref=e206]: Ratified
+                      - generic [ref=e207]: Dec 3, 2026 · Epoch 1500
+                - article [ref=e208]:
+                  - generic [ref=e209]:
+                    - generic [ref=e210]:
+                      - generic [ref=e211]: Protocol Parameter Change
+                      - link "Revert Plutus Memory Limits and minPoolCost to Mainnet settings" [ref=e212] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1xurkmejqz7dnsdrnplstzp48t8r2pv7mf30t9am8yt62w0ql00fqqnasc9f
+                    - generic [ref=e213]: Enacted
+                  - generic [ref=e217]:
+                    - generic [ref=e218]:
+                      - generic [ref=e219]: Submitted
+                      - generic [ref=e220]: Nov 27, 2026 · Epoch 1494
+                    - generic [ref=e222]:
+                      - generic [ref=e223]: Ratified
+                      - generic [ref=e224]: Dec 1, 2026 · Epoch 1498
+                - article [ref=e225]:
+                  - generic [ref=e226]:
+                    - generic [ref=e227]:
+                      - generic [ref=e228]: Update Committee
+                      - link "Remove Expired Constitutional Committee Members" [ref=e229] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1qmwtvr6tdmncqf9af3uh368qjdphjqce3ncxc0zaxjlcy5ffh3esqspcnu4
+                    - generic [ref=e230]: Enacted
+                  - generic [ref=e234]:
+                    - generic [ref=e235]:
+                      - generic [ref=e236]: Submitted
+                      - generic [ref=e237]: Jul 24, 2026 · Epoch 1368
+                    - generic [ref=e239]:
+                      - generic [ref=e240]: Ratified
+                      - generic [ref=e241]: Jul 25, 2026 · Epoch 1369
+                - article [ref=e242]:
+                  - generic [ref=e243]:
+                    - generic [ref=e244]:
+                      - generic [ref=e245]: Update Committee
+                      - link "Restore the Preview Constitutional Committee After Term Expiry" [ref=e246] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1vhzp6936e6etuzuzrdul5u0wr6khangnh5dwsy46mh6ujckf6c4sqfxgtdl
+                    - generic [ref=e247]: Enacted
+                  - generic [ref=e251]:
+                    - generic [ref=e252]:
+                      - generic [ref=e253]: Submitted
+                      - generic [ref=e254]: Jul 15, 2026 · Epoch 1359
+                    - generic [ref=e256]:
+                      - generic [ref=e257]: Ratified
+                      - generic [ref=e258]: Jul 16, 2026 · Epoch 1360
+                - article [ref=e259]:
+                  - generic [ref=e260]:
+                    - generic [ref=e261]:
+                      - generic [ref=e262]: Protocol Parameter Change
+                      - link "Reduce minPoolCost to 75 ada and increase Plutus Memory Limits (Part 2)" [ref=e263] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1m48mcctgp0tl508e0kq4hha02j7fsukjl5xx7h5mmwr0aupxp3gsqjwupe3
+                    - generic [ref=e264]: Enacted
+                  - generic [ref=e268]:
+                    - generic [ref=e269]:
+                      - generic [ref=e270]: Submitted
+                      - generic [ref=e271]: Jul 14, 2026 · Epoch 1358
+                    - generic [ref=e273]:
+                      - generic [ref=e274]: Ratified
+                      - generic [ref=e275]: Jul 22, 2026 · Epoch 1366
+                - article [ref=e276]:
+                  - generic [ref=e277]:
+                    - generic [ref=e278]:
+                      - generic [ref=e279]: Protocol Parameter Change
+                      - link "Reduce govActionDeposit to increase testnet governance participation" [ref=e280] [cursor=pointer]:
+                        - /url: /actions/history/gov_action19gkux7ezjwwn4eeetj9yp82dqcjjq8ygjfkkg8t0g3qux2r78xaqqvel3c9
+                    - generic [ref=e281]: Enacted
+                  - generic [ref=e285]:
+                    - generic [ref=e286]:
+                      - generic [ref=e287]: Submitted
+                      - generic [ref=e288]: Jun 12, 2026 · Epoch 1326
+                    - generic [ref=e290]:
+                      - generic [ref=e291]: Ratified
+                      - generic [ref=e292]: Jun 15, 2026 · Epoch 1329
+                - article [ref=e293]:
+                  - generic [ref=e294]:
+                    - generic [ref=e295]:
+                      - generic [ref=e296]: Hard-Fork Initiation
+                      - link "Hard Fork to Protocol Version 11 (\"van Rossem\" Hard Fork)" [ref=e297] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1lg4j2tyav3dnwmhx372w4pmkfkkk2y8zq9exjg0qedenzcw2dmuqql0r99d
+                    - generic [ref=e298]: Enacted
+                  - generic [ref=e302]:
+                    - generic [ref=e303]:
+                      - generic [ref=e304]: Submitted
+                      - generic [ref=e305]: May 5, 2026 · Epoch 1288
+                    - generic [ref=e307]:
+                      - generic [ref=e308]: Ratified
+                      - generic [ref=e309]: May 7, 2026 · Epoch 1290
+                - article [ref=e310]:
+                  - generic [ref=e311]:
+                    - generic [ref=e312]:
+                      - generic [ref=e313]: Protocol Parameter Change
+                      - link "Update Plutus Cost Models" [ref=e314] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1q9xr9etnglg3gazzzrsexj3qsnzaqpf2yvfpwrvnwk9l64n089tqqqg02j9
+                    - generic [ref=e315]: Enacted
+                  - generic [ref=e319]:
+                    - generic [ref=e320]:
+                      - generic [ref=e321]: Submitted
+                      - generic [ref=e322]: Apr 14, 2026 · Epoch 1267
+                    - generic [ref=e324]:
+                      - generic [ref=e325]: Ratified
+                      - generic [ref=e326]: Apr 16, 2026 · Epoch 1269
+                - article [ref=e327]:
+                  - generic [ref=e328]:
+                    - generic [ref=e329]:
+                      - generic [ref=e330]: Protocol Parameter Change
+                      - link "Increase Transaction and Block Memory Units (Part 1 of 2)" [ref=e331] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1d8y53n0fp34e6ltpt90g2dxpqmkygyevkpy6kf2c8xwmzfsvra5sq3c8rpt
+                    - generic [ref=e332]: Enacted
+                  - generic [ref=e336]:
+                    - generic [ref=e337]:
+                      - generic [ref=e338]: Submitted
+                      - generic [ref=e339]: Oct 17, 2025 · Epoch 1088
+                    - generic [ref=e341]:
+                      - generic [ref=e342]: Ratified
+                      - generic [ref=e343]: Oct 24, 2025 · Epoch 1095
+                - article [ref=e344]:
+                  - generic [ref=e345]:
+                    - generic [ref=e346]:
+                      - generic [ref=e347]: Update Committee
+                      - link "Remove Expired Constitutional Committee Members" [ref=e348] [cursor=pointer]:
+                        - /url: /actions/history/gov_action14jvnyvwrnf8wzw703z8fw8sfnqyufsydj6n4w24rvyd9a4p05l2qq4ae4xt
+                    - generic [ref=e349]: Enacted
+                  - generic [ref=e353]:
+                    - generic [ref=e354]:
+                      - generic [ref=e355]: Submitted
+                      - generic [ref=e356]: Aug 1, 2025 · Epoch 1011
+                    - generic [ref=e358]:
+                      - generic [ref=e359]: Ratified
+                      - generic [ref=e360]: Aug 2, 2025 · Epoch 1012
+                - article [ref=e361]:
+                  - generic [ref=e362]:
+                    - generic [ref=e363]:
+                      - generic [ref=e364]: Protocol Parameter Change
+                      - link "Update the Cardano committeeMinSize Parameter" [ref=e365] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1vqkc2u3x8y5mmv9t4ygaghk0f0c2yscw9unrlzwlwy2dz6yctatsq3cz009
+                    - generic [ref=e366]: Enacted
+                  - generic [ref=e370]:
+                    - generic [ref=e371]:
+                      - generic [ref=e372]: Submitted
+                      - generic [ref=e373]: Jul 17, 2025 · Epoch 996
+                    - generic [ref=e375]:
+                      - generic [ref=e376]: Ratified
+                      - generic [ref=e377]: Jul 19, 2025 · Epoch 998
+                - article [ref=e378]:
+                  - generic [ref=e379]:
+                    - generic [ref=e380]:
+                      - generic [ref=e381]: Update Committee
+                      - link "Ensure Sufficient Long Term CC Expirations" [ref=e382] [cursor=pointer]:
+                        - /url: /actions/history/gov_action1vg2rzjmddgcprrf9nj2e0s8qzg9hd2jjrcezq3xy9y8u4tyxufaqqwq3u8l
+                    - generic [ref=e383]: Enacted
+                  - generic [ref=e387]:
+                    - generic [ref=e388]:
+                      - generic [ref=e389]: Submitted
+                      - generic [ref=e390]: Jul 17, 2025 · Epoch 996
+                    - generic [ref=e392]:
+                      - generic [ref=e393]: Ratified
+                      - generic [ref=e394]: Jul 18, 2025 · Epoch 997
+              - button "Show More Actions" [ref=e396] [cursor=pointer]
+    - contentinfo [ref=e397]:
+      - generic [ref=e398]:
+        - generic [ref=e399]:
+          - img "Cardano GovTool" [ref=e400]
+          - paragraph [ref=e401]: A clearer connection to Cardano governance.
+          - generic [ref=e402]:
+            - link "Guides" [ref=e403] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+            - link "FAQs" [ref=e404] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/faqs
+            - link "Intersect ↗" [ref=e405] [cursor=pointer]:
+              - /url: https://www.intersectmbo.org/
+        - generic [ref=e406]:
+          - paragraph [ref=e407]: © 2026 GovTool
+          - generic [ref=e408]:
+            - link "Privacy policy" [ref=e409] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/privacy-policy
+            - link "Terms of Use" [ref=e410] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/terms-of-use
+            - link "Help" [ref=e411] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/support
+            - button "Feedback" [ref=e412] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1  | import { expect } from "@playwright/test";
+  2  | import { Logger } from "./logger";
+  3  | 
+  4  | export async function waitedLoop(
+  5  |   conditionFn,
+  6  |   timeout = 60000,
+  7  |   interval = 2000
+  8  | ) {
+  9  |   const startTime = Date.now();
+  10 |   while (Date.now() - startTime < timeout) {
+  11 |     if (await conditionFn()) return true;
+  12 |     Logger.info("Retrying the function");
+  13 |     await new Promise((resolve) => setTimeout(resolve, interval));
+  14 |   }
+  15 |   return false;
+  16 | }
+  17 | 
+  18 | export async function functionWaitedAssert(
+  19 |   fn,
+  20 |   options: {
+  21 |     timeout?: number;
+  22 |     interval?: number;
+  23 |     message?: string;
+  24 |     name?: string;
+  25 |   } = {}
+  26 | ) {
+  27 |   const startTime = Date.now();
+  28 |   const timeout = options.timeout || 60000;
+  29 |   const interval = options.interval || 2000;
+  30 |   const name = options.name || "";
+  31 | 
+  32 |   while (true) {
+  33 |     try {
+  34 |       await fn();
+  35 |       return true;
+  36 |     } catch (error) {
+  37 |       if (Date.now() - startTime >= timeout) {
+  38 |         // Callers throw strings as well as Errors; keep either's text.
+  39 |         const errorMessage =
+  40 |           options.message || (error instanceof Error ? error.message : String(error));
+  41 |         console.log(errorMessage);
+> 42 |         expect(false, { message: errorMessage }).toBe(true);
+     |                                                  ^ Error: An actionRecord type New Constitution does not contain on Ratified
+  43 |       }
+  44 |       Logger.info(`Retrying the function ${name}`);
+  45 |       await new Promise((resolve) => setTimeout(resolve, interval));
+  46 |     }
+  47 |   }
+  48 | }
+  49 | 
+```

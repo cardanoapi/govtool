@@ -1,0 +1,401 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 3-drep-registration/dRepRegistration.spec.ts >> 3C. Should open wallet connection popup on DRep registration in disconnected state
+- Location: tests/3-drep-registration/dRepRegistration.spec.ts:9:5
+
+# Error details
+
+```
+Test timeout of 180000ms exceeded.
+```
+
+```
+Error: locator.click: Test timeout of 180000ms exceeded.
+Call log:
+  - waiting for getByTestId('register-connect-wallet-button')
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: "Network: Preview"
+    - generic [ref=e7]: "|"
+    - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+      - /url: https://gov.tools/
+  - generic [ref=e9]:
+    - banner [ref=e10]:
+      - link "Skip to main content" [ref=e11] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e12]:
+        - link [ref=e13] [cursor=pointer]:
+          - /url: /
+          - img "Cardano GovTool" [ref=e14]
+        - generic [ref=e15]:
+          - button "Global Search" [ref=e16] [cursor=pointer]
+          - button "Connect" [ref=e20] [cursor=pointer]
+          - button "Open menu" [ref=e21] [cursor=pointer]
+    - main [ref=e23]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - paragraph [ref=e30]: A clearer way into Cardano governance
+            - heading "Good governance Starts with all of us." [level=1] [ref=e31]: Good governanceStarts with all of us.
+            - paragraph [ref=e32]: Participate in Cardano governance, understand what's being decided, and make your voice count.
+            - generic [ref=e33]:
+              - button [ref=e34] [cursor=pointer]
+              - button "Find your DRep" [ref=e39] [cursor=pointer]
+            - paragraph [ref=e40]: Open to explore. No wallet needed to start.
+          - generic [ref=e41]:
+            - generic [ref=e42]:
+              - generic [ref=e43]:
+                - heading "Governance Snapshot" [level=2] [ref=e44]
+                - paragraph [ref=e45]: Live signals · Updated just now
+              - generic [ref=e46]: Epoch 1508
+            - generic [ref=e47]:
+              - generic [ref=e48]:
+                - generic [ref=e49]: Active actions
+                - generic [ref=e52]: "27"
+                - generic [ref=e53]: Across 7 types
+              - generic [ref=e54]:
+                - generic [ref=e55]: Ends this epoch
+                - generic [ref=e58]: "0"
+                - generic [ref=e59]: Of 27 in voting
+              - generic [ref=e60]:
+                - generic [ref=e61]: Recently ratified
+                - generic [ref=e64]: "2"
+                - generic [ref=e65]: In last 30 days
+            - generic [ref=e66]:
+              - paragraph [ref=e67]: Latest decision
+              - generic [ref=e72]:
+                - paragraph [ref=e73]: "Preview: adopt CAP-12 v7 constitution and Dijkstra guardrails script"
+                - paragraph [ref=e74]: Enacted · 7 days ago
+            - generic [ref=e75]:
+              - paragraph [ref=e76]: What's being voted on
+              - generic [ref=e81]:
+                - paragraph [ref=e82]: Canto alo cresco cauda aspernatur succurro.
+                - paragraph [ref=e83]: Ends Jan 11, 2027
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - generic [ref=e86]:
+              - paragraph [ref=e87]: Your participation, your choice
+              - heading "Participation looks different for everyone." [level=2] [ref=e88]
+            - paragraph [ref=e89]: Choose the approach that fits you. You don't need to have it all figured out.
+          - generic [ref=e90]:
+            - link "01 / Explore Delegate your voice Find a DRep whose priorities align with yours and explore delegation." [ref=e91] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool/delegating
+              - generic [ref=e92]: 01 / Explore
+              - heading "Delegate your voice" [level=3] [ref=e97]
+              - paragraph [ref=e98]: Find a DRep whose priorities align with yours and explore delegation.
+            - link "02 / Connect Represent your community Learn about becoming a DRep and participating on behalf of others." [ref=e99] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool/dreps/register-as-a-drep
+              - generic [ref=e100]: 02 / Connect
+              - heading "Represent your community" [level=3] [ref=e107]
+              - paragraph [ref=e108]: Learn about becoming a DRep and participating on behalf of others.
+            - link "03 / Discover Take part directly Understand direct voting and what you need to get started." [ref=e109] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool/direct-voting
+              - generic [ref=e110]: 03 / Discover
+              - heading "Take part directly" [level=3] [ref=e115]
+              - paragraph [ref=e116]: Understand direct voting and what you need to get started.
+      - generic [ref=e119]:
+        - generic [ref=e120]:
+          - generic [ref=e121]:
+            - paragraph [ref=e122]: Proposed actions
+            - heading "The pulse of Cardano governance." [level=2] [ref=e123]
+          - button "See all governance proposals" [ref=e124] [cursor=pointer]
+        - generic [ref=e125]:
+          - generic [ref=e126]:
+            - generic [ref=e127]:
+              - generic [ref=e128]: Update to the Constitution
+              - button "Canto alo cresco cauda aspernatur succurro." [ref=e130] [cursor=pointer]
+              - generic [ref=e131]:
+                - generic [ref=e132]: 9 minutes ago
+                - generic [ref=e133]: · Epoch 1508
+                - generic [ref=e134]: · ● 30d 15h left
+            - generic [ref=e135]:
+              - generic [ref=e136]:
+                - generic [ref=e137]: DRep
+                - generic [ref=e141]: 0.0% / 75.0%
+              - generic [ref=e142]:
+                - generic [ref=e143]: SPO
+                - generic [ref=e145]: NOT ELIGIBLE
+              - generic [ref=e146]:
+                - generic [ref=e147]: CC
+                - generic [ref=e150]: 0.0% / 66.7%
+              - generic [ref=e151]:
+                - text: YesNo
+                - generic [ref=e154]: Threshold
+          - generic [ref=e155]:
+            - generic [ref=e156]:
+              - generic [ref=e157]: No Confidence
+              - button "Crastinus correptius arto spiritus cilicium arcus." [ref=e159] [cursor=pointer]
+              - generic [ref=e160]:
+                - generic [ref=e161]: 11 minutes ago
+                - generic [ref=e162]: · Epoch 1508
+                - generic [ref=e163]: · ● 30d 15h left
+            - generic [ref=e164]:
+              - generic [ref=e165]:
+                - generic [ref=e166]: DRep
+                - generic [ref=e170]: 1.8% / 67.0%
+              - generic [ref=e171]:
+                - generic [ref=e172]: SPO
+                - generic [ref=e176]: 0.1% / 51.0%
+              - generic [ref=e177]:
+                - generic [ref=e178]: CC
+                - generic [ref=e180]: NOT ELIGIBLE
+              - generic [ref=e181]:
+                - text: YesNo
+                - generic [ref=e184]: Threshold
+          - generic [ref=e185]:
+            - generic [ref=e186]:
+              - generic [ref=e187]: Info Action
+              - button "Abutor annus occaecati ducimus vos adulescens." [ref=e189] [cursor=pointer]
+              - generic [ref=e190]:
+                - generic [ref=e191]: 11 minutes ago
+                - generic [ref=e192]: · Epoch 1508
+                - generic [ref=e193]: · ● 30d 15h left
+            - generic [ref=e194]:
+              - generic [ref=e195]:
+                - generic [ref=e196]: DRep
+                - generic [ref=e200]: 0.0% / 100.0%
+              - generic [ref=e201]:
+                - generic [ref=e202]: SPO
+                - generic [ref=e206]: 0.0% / 100.0%
+              - generic [ref=e207]:
+                - generic [ref=e208]: CC
+                - generic [ref=e211]: 0.0% / 100.0%
+              - generic [ref=e212]:
+                - text: YesNo
+                - generic [ref=e215]: Threshold
+      - generic [ref=e217]:
+        - generic [ref=e218]:
+          - paragraph [ref=e219]: DRep leaderboard
+          - heading "Meet the DReps with the most voting power" [level=2] [ref=e220]
+          - paragraph [ref=e221]: See the DReps holding the most delegated voting power in Cardano governance.
+        - generic [ref=e222]:
+          - generic [ref=e223]:
+            - generic [ref=e224]:
+              - generic [ref=e225]: D
+              - generic [ref=e226]:
+                - paragraph [ref=e227]: Dev_drep
+                - generic [ref=e228]: Active
+            - generic [ref=e230]:
+              - generic [ref=e231]: Voting power
+              - text: ₳ 21.9M
+            - paragraph [ref=e232]: Developers Drep
+            - button "View Profile" [ref=e233] [cursor=pointer]
+          - generic [ref=e234]:
+            - generic [ref=e235]:
+              - generic [ref=e236]: A
+              - generic [ref=e237]:
+                - paragraph [ref=e238]: Anonymous
+                - generic [ref=e239]: Active
+            - generic [ref=e241]:
+              - generic [ref=e242]: Voting power
+              - text: ₳ 13.4M
+            - paragraph
+            - button "View Profile" [ref=e243] [cursor=pointer]
+          - generic [ref=e244]:
+            - generic [ref=e245]:
+              - generic [ref=e246]: 1P
+              - generic [ref=e247]:
+                - paragraph [ref=e248]: 1694 Preview Test DRep
+                - generic [ref=e249]: Active
+            - generic [ref=e251]:
+              - generic [ref=e252]: Voting power
+              - text: ₳ 122.1k
+            - paragraph [ref=e253]: "Preview-network DRep used to seed and exercise the 1694.io governance dashboard: delegation, voting, rationale and notes."
+            - button "View Profile" [ref=e254] [cursor=pointer]
+      - generic [ref=e256]:
+        - generic [ref=e257]:
+          - generic [ref=e258]:
+            - paragraph [ref=e259]: At a glance
+            - heading "See how governance decisions progress on-chain" [level=2] [ref=e260]
+            - paragraph [ref=e261]: Recently ratified and enacted actions — final tallies, execution status and audit trail.
+          - button "View Action Outcomes →" [ref=e262] [cursor=pointer]
+        - generic [ref=e263]:
+          - generic [ref=e268]:
+            - paragraph [ref=e269]: "14"
+            - paragraph [ref=e270]: Actions decided · 30 days
+          - generic [ref=e276]:
+            - paragraph [ref=e277]: 14%
+            - paragraph [ref=e278]: Ratification rate
+          - generic [ref=e285]:
+            - paragraph [ref=e286]: 57%
+            - paragraph [ref=e287]: DRep voting participation
+        - generic [ref=e288]:
+          - generic [ref=e293]:
+            - generic [ref=e294]:
+              - generic [ref=e295]:
+                - generic [ref=e296]: Ratified
+                - generic [ref=e297]: Enacted
+                - generic [ref=e298]: Update to the Constitution
+              - 'button "Preview: adopt CAP-12 v7 constitution and Dijkstra guardrails script" [ref=e299] [cursor=pointer]'
+            - 'heading "Preview: adopt CAP-12 v7 constitution and Dijkstra guardrails script" [level=3] [ref=e304]'
+            - paragraph [ref=e305]: Adopt the full CAP-12 v7 constitution and its companion guardrails script on the Cardano Preview testnet. The draft takes the ratified Cardano Constitution as its starting point and amends Appendix I for Dijkstra. It defines governance rules for reference-script limits and pricing, Ouroboros Leios, minimum pool margin and maximum pledge leverage. On enactment, the v7 text and script would take effect on Preview. The hard fork and subsequent parameter changes each require their own governance actions.
+            - generic [ref=e306]:
+              - generic [ref=e307]: DRep ₳ 173.64M - 80%
+              - generic [ref=e308]: CC 3 - 100%
+          - generic [ref=e313]:
+            - generic [ref=e314]:
+              - generic [ref=e315]:
+                - generic [ref=e316]: Ratified
+                - generic [ref=e317]: Enacted
+                - generic [ref=e318]: Protocol Parameter Change
+              - button "Revert Plutus Memory Limits and minPoolCost to Mainnet settings" [ref=e319] [cursor=pointer]
+            - heading "Revert Plutus Memory Limits and minPoolCost to Mainnet settings" [level=3] [ref=e324]
+            - paragraph [ref=e325]: "This governance action proposes reverting the Plutus memory limits and minPool cost on Preview and Preprod to their previous values, matching the current Mainnet parameters. The increase on Plutus memory limits was previously approved and enacted on both Preview and PreProd as part 2 of a cumulative increase of 25% following the previously enacted Preview, PreProd and Mainnet values. Bundled with this proposal was the decrease of the minPoolCost to 75 ada. These bundled changes were approved and enacted on Preview via [`gov_action1m48mcctgp0tl508e0kq4hha02j7fsukjl5xx7h5mmwr0aupxp3gsqjwupe3`](https://preview.cardanoscan.io/govAction/gov_action1m48mcctgp0tl508e0kq4hha02j7fsukjl5xx7h5mmwr0aupxp3gsqjwupe3) and Preprod via [`gov_action1ueq7eqptkyy7z58fyrrvqwr7shewl5cfgjjx6zxssgftme2q76wqqvxkqlu`](https://preprod.cardanoscan.io/govAction/gov_action1ueq7eqptkyy7z58fyrrvqwr7shewl5cfgjjx6zxssgftme2q76wqqvxkqlu) but were not approved on Mainnet [`gov_action14dr5yg75pchr2sz42djtuflpvx5qnsek29qg7s7cft8lzrqt5vrqqtqntpk`](https://cardanoscan.io/govAction/gov_action14dr5yg75pchr2sz42djtuflpvx5qnsek29qg7s7cft8lzrqt5vrqqtqntpk)"
+            - generic [ref=e326]:
+              - generic [ref=e327]: DRep ₳ 93.64M - 68%
+              - generic [ref=e328]: SPO ₳ 2.40B - 68%
+              - generic [ref=e329]: CC 3 - 100%
+          - generic [ref=e334]:
+            - generic [ref=e335]:
+              - generic [ref=e336]:
+                - generic [ref=e337]: Expired
+                - generic [ref=e338]: Not Ratified
+                - generic [ref=e339]: Treasury Withdrawal
+              - button "Utique quam coma bestia utroque votum." [ref=e340] [cursor=pointer]
+            - heading "Utique quam coma bestia utroque votum." [level=3] [ref=e345]
+            - paragraph [ref=e346]: ratione temporibus minima astrum pax
+            - generic [ref=e347]:
+              - generic [ref=e348]: DRep ₳ 0 - 0%
+              - generic [ref=e349]: CC 0 - 0%
+      - generic [ref=e351]:
+        - generic [ref=e352]:
+          - generic [ref=e353]:
+            - paragraph [ref=e354]: What is happening in Cardano
+            - heading "Governance is already shaping Cardano." [level=2] [ref=e355]
+          - link "Subscribe for Newsletter" [ref=e356] [cursor=pointer]:
+            - /url: https://newsletter.gov.tools/#/portal/signup
+        - list [ref=e360]:
+          - listitem [ref=e361]:
+            - generic [ref=e362]: "01"
+            - generic [ref=e363]:
+              - generic [ref=e364]: November 2026
+              - heading "Try the new GovTool design on preview.gov.tools" [level=3] [ref=e366]
+              - paragraph [ref=e367]: GovTool has been redesigned, and the new version is now live on preview.gov.tools for you to try before it comes to mainnet. Preview runs on the Cardano preview testnet, so you can try everything with test ada and nothing you do there touches real funds. What’s new * A cleaner, consistent design across every page, built for both desktop and mobile, with better keyboard navigation and contrast. * Global search. Press Ctrl+K (⌘K on Mac) to jump to any governance action or DRep. * Governance
+            - link "Read Try the new GovTool design on preview.gov.tools" [ref=e368] [cursor=pointer]:
+              - /url: https://newsletter.gov.tools/try-the-new-govtool-design-on-preview-gov-tools/
+          - listitem [ref=e372]:
+            - generic [ref=e373]: "02"
+            - generic [ref=e374]:
+              - generic [ref=e375]:
+                - generic [ref=e376]: November 2026
+                - generic [ref=e377]: Governance Digest
+              - 'heading "Cardano Governance Digest : 26 Oct – 2 Nov 2026" [level=3] [ref=e378]'
+              - paragraph [ref=e379]: "This week in Cardano governance: 1 new action, 1 decision, ₳0 requested from the treasury."
+            - 'link "Read Cardano Governance Digest : 26 Oct – 2 Nov 2026" [ref=e380] [cursor=pointer]':
+              - /url: https://newsletter.gov.tools/cardano-governance-digest-26-oct-2-nov-2026-copy/
+          - listitem [ref=e384]:
+            - generic [ref=e385]: "03"
+            - generic [ref=e386]:
+              - generic [ref=e387]: October 2026
+              - 'heading "GovTool October 2026 Update: GovTool 3.0 Released" [level=3] [ref=e389]'
+              - paragraph [ref=e390]: GovTool 3.0 was released on 26 October 2026. It's the first stable release on GovTool's new TypeScript backend, and it brings together the 2.1 alpha and beta work from the past two months. You can keep voting, delegating and submitting proposals the same way. Most of the work is under the hood, and it makes GovTool faster and easier to maintain. What's new Faster lists. Governance actions and DReps load in the background, and search tells you when it's still loading. Clearer metadata errors
+            - 'link "Read GovTool October 2026 Update: GovTool 3.0 Released" [ref=e391] [cursor=pointer]':
+              - /url: https://newsletter.gov.tools/govtool-october-2026-update-govtool-3-0-released/
+          - listitem [ref=e395]:
+            - generic [ref=e396]: "04"
+            - generic [ref=e397]:
+              - generic [ref=e398]: September 2026
+              - 'heading "GovTool September 2026 Update: 2.1 Alpha Release" [level=3] [ref=e400]'
+              - paragraph [ref=e401]: "September brought the first release under GovTool’s new maintainership: v2.1.0-alpha.1, published on 18 September 2026. It’s an early step toward the GovTool roadmap. What’s in the release * A new TypeScript backend, in alpha. It offers an opt-in path with API parity. The existing backend remains the default while the new one is tested and refined. * Linked surveys for governance actions. This adds support for CIP-179 surveys connected to governance activity. * GovTool improvements. The re"
+            - 'link "Read GovTool September 2026 Update: 2.1 Alpha Release" [ref=e402] [cursor=pointer]':
+              - /url: https://newsletter.gov.tools/govtool-september-2026-update-2-1-alpha-release/
+        - link "View all posts" [ref=e407] [cursor=pointer]:
+          - /url: https://newsletter.gov.tools
+        - generic [ref=e413]:
+          - paragraph [ref=e419]: Stay in the loop
+          - heading "The best ideas, delivered thoughtfully." [level=3] [ref=e420]
+          - generic [ref=e421]: Email address
+          - generic [ref=e422]:
+            - textbox "Email address" [ref=e426]:
+              - /placeholder: you@example.com
+            - button "Subscribe" [ref=e427] [cursor=pointer]
+          - status [ref=e431]
+          - paragraph [ref=e432]:
+            - text: No spam. Unsubscribe anytime. By subscribing, you agree to our
+            - link "Privacy Policy" [ref=e433] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/privacy-policy
+            - text: .
+      - generic [ref=e435]:
+        - generic [ref=e436]:
+          - paragraph [ref=e437]: A little clarity
+          - heading "Questions? Start here." [level=2] [ref=e438]
+          - paragraph [ref=e439]: Good participation starts with understanding.
+        - generic [ref=e440]:
+          - generic [ref=e441]:
+            - button [expanded] [ref=e442] [cursor=pointer]
+            - region "What is GovTool?" [ref=e445]:
+              - paragraph [ref=e446]: GovTool brings together tools for Cardano governance, including governance actions, the DRep directory, and budget proposals.
+          - button [ref=e448] [cursor=pointer]
+          - button [ref=e452] [cursor=pointer]
+          - button [ref=e456] [cursor=pointer]
+          - button [ref=e460] [cursor=pointer]
+          - button [ref=e464] [cursor=pointer]
+          - button [ref=e468] [cursor=pointer]
+          - button [ref=e472] [cursor=pointer]
+          - link "Read all FAQs ↗" [ref=e475] [cursor=pointer]:
+            - /url: https://docs.gov.tools/cardano-govtool/faqs
+      - generic [ref=e478]:
+        - generic [ref=e479]:
+          - text: Governance
+          - heading "What is a DRep? Shape Cardano's future with your voice." [level=2] [ref=e480]
+          - paragraph [ref=e481]: Delegated Representatives (DReps) vote on governance actions on behalf of ADA holders. Learn how you can make an impact in Cardano's on-chain democracy.
+        - link "Learn about DReps" [ref=e482] [cursor=pointer]:
+          - /url: https://docs.gov.tools/cardano-govtool/using-govtool/dreps
+    - contentinfo [ref=e485]:
+      - generic [ref=e486]:
+        - generic [ref=e487]:
+          - img "Cardano GovTool" [ref=e488]
+          - paragraph [ref=e489]: A clearer connection to Cardano governance.
+          - generic [ref=e490]:
+            - link "Guides" [ref=e491] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+            - link "FAQs" [ref=e492] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/faqs
+            - link "Intersect ↗" [ref=e493] [cursor=pointer]:
+              - /url: https://www.intersectmbo.org/
+        - generic [ref=e494]:
+          - paragraph [ref=e495]: © 2026 GovTool
+          - generic [ref=e496]:
+            - link "Privacy policy" [ref=e497] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/privacy-policy
+            - link "Terms of Use" [ref=e498] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/terms-of-use
+            - link "Help" [ref=e499] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/support
+            - button "Feedback" [ref=e500] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1  | import { setAllureEpic } from "@helpers/allure";
+  2  | import { expect } from "@playwright/test";
+  3  | import { test } from "@fixtures/walletExtension";
+  4  | 
+  5  | test.beforeEach(async () => {
+  6  |   await setAllureEpic("3. DRep registration");
+  7  | });
+  8  | 
+  9  | test("3C. Should open wallet connection popup on DRep registration in disconnected state", async ({
+  10 |   page,
+  11 | }) => {
+  12 |   await page.goto("/");
+  13 | 
+> 14 |   await page.getByTestId("register-connect-wallet-button").click();
+     |                                                            ^ Error: locator.click: Test timeout of 180000ms exceeded.
+  15 |   await expect(page.getByTestId("connect-your-wallet-modal")).toBeVisible();
+  16 | });
+  17 | 
+```

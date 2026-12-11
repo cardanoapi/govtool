@@ -1,0 +1,4 @@
+✔ Uploaded Ofelia-df38a6eb metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 28c3e79a67280244527044454ede76c822f039417ab69d4dfab39fcbf19c7a23
+✔ Tx completed

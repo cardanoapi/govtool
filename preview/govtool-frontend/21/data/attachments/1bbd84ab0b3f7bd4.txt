@@ -1,0 +1,33 @@
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: a1c423de93f5ae49997316995a9bb6afc525513ce5f052848f7762021d3aa695
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ locator.click: Test timeout of 660000ms exceeded.
+Call log:
+  - waiting for getByTestId('drep196tagflh2h8f6yf06pwuuwuchytf89tel5y0zz952zs7z94xazk-delegate-button')
+    - locator resolved to <button tabindex="0" type="button" data-testid="drep196tagflh2h8f6yf06pwuuwuchytf89tel5y0zz952zs7z94xazk-delegate-button" class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-mkoa46">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" role="presentation" class="MuiDialog-container MuiDialog-scrollPaper css-ekeie0">…</div> from <div role="presentation" data-testid="delegation-review-dialog" class="MuiDialog-root MuiModal-root css-126xj0f">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div tabindex="-1" role="presentation" class="MuiDialog-container MuiDialog-scrollPaper css-ekeie0">…</div> from <div role="presentation" data-testid="delegation-review-dialog" class="MuiDialog-root MuiModal-root css-126xj0f">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    1051 × waiting for element to be visible, enabled and stable
+         - element is visible, enabled and stable
+         - scrolling into view if needed
+         - done scrolling
+         - <div tabindex="-1" role="presentation" class="MuiDialog-container MuiDialog-scrollPaper css-ekeie0">…</div> from <div role="presentation" data-testid="delegation-review-dialog" class="MuiDialog-root MuiModal-root css-126xj0f">…</div> subtree intercepts pointer events
+       - retrying click action
+         - waiting 500ms
+

@@ -1,0 +1,7 @@
+wallet balance 1019.819495
+wallet address addr_test1qzxhr4p62zwfzlls52ujn0t7vlq8v7fryup9v3j9d27arjylvtqfchqgrjzpv4dwsf3m8xmk7rfdgczgyzxl92gswylq3ujxap
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 400 ()
+✔ Uploaded guardrail-script metadata to bucket
+2
+✖ Failed to load resource: the server responded with a status of 404 ()

@@ -1,0 +1,9 @@
+✖ Failed to load resource: the server responded with a status of 404 ()
+✔ Uploaded Maverick-db87124a metadata to bucket
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 778d99997caa11fe60b58021ad752bb09b83be97393785460fa171578586830f
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()
+ℹ Waiting for tx completion: 7176d5f57a331bba77555544ae1b536e74d1d6df785379f5aa744c70ca511921
+✔ Tx completed
+✖ Failed to load resource: the server responded with a status of 404 ()

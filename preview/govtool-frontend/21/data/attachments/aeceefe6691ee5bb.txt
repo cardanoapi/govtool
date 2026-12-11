@@ -1,0 +1,9 @@
+wallet balance 1019.819495
+wallet address addr_test1qp7g2zlgunnf8ffylesh7xwkh7yra7fjskkv8c7scwypmv3svjnp6tueqm6ta9rqv3zxs9zu403ny5w9d7ettrxqduss3sxc5m
+✖ Failed to load resource: the server responded with a status of 404 ()
+✖ Failed to load resource: the server responded with a status of 400 ()
+✔ Uploaded guardrail-script metadata to bucket
+2
+✔ Uploaded aspicio metadata to bucket
+ℹ Waiting for tx completion: ed6dcafa7983293479c7039c788b8f0c5a2150155120014be8ceecd4c67da712
+✔ Tx completed

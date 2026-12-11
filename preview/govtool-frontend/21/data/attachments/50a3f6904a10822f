@@ -1,0 +1,469 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 9-governance-action-history/governance-action-history.spec.ts >> Governance action history page >> GovernanceAction details dependent test >> 9D_1. Should copy governanceActionId in disconnect state
+- Location: tests/9-governance-action-history/governance-action-history.spec.ts:77:9
+
+# Error details
+
+```
+Error: apiResponse.json: Response has been disposed
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: "Network: Preview"
+        - generic [ref=e7]: "|"
+        - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+          - /url: https://gov.tools/
+      - generic [ref=e9]:
+        - banner [ref=e10]:
+          - link "Skip to main content" [ref=e11] [cursor=pointer]:
+            - /url: "#main-content"
+          - generic [ref=e12]:
+            - link [ref=e13] [cursor=pointer]:
+              - /url: /
+              - img "Cardano GovTool" [ref=e14]
+            - navigation "Main" [ref=e15]:
+              - link "Home" [ref=e16] [cursor=pointer]:
+                - /url: /
+              - link "DRep Directory" [ref=e17] [cursor=pointer]:
+                - /url: /dreps
+              - link "Governance Actions" [ref=e18] [cursor=pointer]:
+                - /url: /actions
+              - link "Governance Activity" [ref=e19] [cursor=pointer]:
+                - /url: /activity
+              - link "Guides" [ref=e20] [cursor=pointer]:
+                - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+            - generic [ref=e21]:
+              - button "Global Search" [ref=e22] [cursor=pointer]
+              - button [ref=e26] [cursor=pointer]
+        - main [ref=e31]:
+          - generic [ref=e33]:
+            - navigation "Breadcrumb" [ref=e35]:
+              - link "Governance Actions" [ref=e36] [cursor=pointer]:
+                - /url: /actions
+              - link "Outcome" [ref=e39] [cursor=pointer]:
+                - /url: /actions/history
+              - generic [ref=e42]: "Preview: adopt CAP-12 v7 constitution and Dijkstra guardrails script"
+            - generic [ref=e43]:
+              - generic [ref=e44]:
+                - generic [ref=e45]:
+                  - generic [ref=e49]: Pass
+                  - generic [ref=e50]: DReps
+                  - generic [ref=e51]: • ₳173.64M
+                - generic [ref=e52]:
+                  - generic [ref=e56]: Pass
+                  - generic [ref=e57]: CC
+                  - generic [ref=e58]: • 3
+                - generic [ref=e59]: Ratified
+                - generic [ref=e63]: Enacted
+              - generic [ref=e67]: New Constitution
+              - generic [ref=e68]:
+                - 'heading "Preview: adopt CAP-12 v7 constitution and Dijkstra guardrails script" [level=1] [ref=e69]'
+                - generic [ref=e70]:
+                  - button "Share governance action" [ref=e71] [cursor=pointer]
+                  - button "More actions" [active] [ref=e78] [cursor=pointer]
+              - generic [ref=e83]:
+                - generic [ref=e84]:
+                  - generic [ref=e85]: Submitted
+                  - generic [ref=e86]: Wed Dec 2, 2026, (Epoch 1499)
+                - generic [ref=e87]:
+                  - generic [ref=e88]: Voting ends
+                  - generic [ref=e89]: Sat Jan 2, 2027, (Epoch 1530)
+                - generic [ref=e90]:
+                  - generic [ref=e91]: Enacted on
+                  - generic [ref=e92]: Fri Dec 4, 2026, (Epoch 1501)
+            - tablist "Governance action sections" [ref=e93]:
+              - tab "Overview" [selected] [ref=e94] [cursor=pointer]
+              - tab "Discussions" [ref=e95] [cursor=pointer]
+              - tab "Votes" [ref=e96] [cursor=pointer]
+              - tab "Activity" [ref=e97] [cursor=pointer]
+            - generic [ref=e98]:
+              - tabpanel [ref=e99]:
+                - generic [ref=e100]:
+                  - tablist "Overview sections" [ref=e101]:
+                    - tab "Reasoning" [selected] [ref=e102] [cursor=pointer]
+                    - tab "Parameters" [ref=e104] [cursor=pointer]
+                    - tab "Supporting links" [ref=e106] [cursor=pointer]
+                  - generic [ref=e108]:
+                    - generic [ref=e109]:
+                      - generic [ref=e110]:
+                        - heading "Abstract" [level=3] [ref=e111]
+                        - paragraph [ref=e113]: Adopt the full CAP-12 v7 constitution and its companion guardrails script on the Cardano Preview testnet. The draft takes the ratified Cardano Constitution as its starting point and amends Appendix I for Dijkstra. It defines governance rules for reference-script limits and pricing, Ouroboros Leios, minimum pool margin and maximum pledge leverage. On enactment, the v7 text and script would take effect on Preview. The hard fork and subsequent parameter changes each require their own governance actions.
+                      - generic [ref=e114]:
+                        - heading "Motivation" [level=3] [ref=e115]
+                        - paragraph [ref=e117]: Dijkstra makes additional protocol parameters governable. In the ratified Constitution, PARAM-01 restricts updates to listed parameters, HARDFORK-05 calls for guardrails for new updatable parameters and NEW-CONSTITUTION-01a calls for a constitution action to establish them. Without rules for the new settings, governance could not tune Leios capacity, adjust reference-script protections or introduce a first positive pool margin floor under that framework. Preview provides a public network on which voters and operators can exercise the proposed rules.
+                      - generic [ref=e118]:
+                        - heading "Rationale" [level=3] [ref=e119]
+                        - generic [ref=e120]:
+                          - paragraph [ref=e121]: Proposed by Carlos Lopez de Lara.
+                          - paragraph [ref=e122]
+                          - paragraph [ref=e123]: CAP-12 v7 names the new parameters, assigns them to the groups used by the ledger and sets bounds the guardrails script can check. The text also identifies decisions that require evidence and Constitutional Committee judgment. On enactment, the ledger would record the constitution anchor and the hash of the guardrails script tested on the local devnets.
+                          - paragraph [ref=e124]
+                          - paragraph [ref=e125]: Reviewers raised concerns about safe increases in Leios capacity, restoring service after an incident and the interaction between minimum pool cost and pool margin. The draft requires benchmarks for the combined Endorser Block configuration, allows a zero transaction-capacity setting for a substantiated Leios incident and specifies the conditions for restoration. For pool fees, a joint minimum allows different combinations of fixed cost and margin. For reference scripts, the draft targets the changes that weaken protection and calls for assessment of the combined effect on fees and node workloads.
+                          - paragraph [ref=e126]
+                          - paragraph [ref=e127]: V7 also revises the ratified Appendix’s benchmarking and reversion rules. Seven existing guardrails receive successor labels ending in “a” (MPC-03, MFRS-01 through MFRS-04, NETWORK-02 and PRME-02). Two changes to the script enforce existing constitutional limits on future proposals to change voting thresholds. The permitted stake pool threshold for security-related parameter updates is 51% through 75%. The permitted DRep treasury-withdrawal threshold is above 50% and up to 100%.
+                          - paragraph [ref=e128]
+                          - paragraph [ref=e129]: Enactment would replace the full Interim Constitution on Preview. The proposed test sequence checks the enacted hashes and exercises permitted and out-of-range updates in the era that supports each parameter.
+                          - paragraph [ref=e130]
+                          - paragraph [ref=e131]: The Cabal configuration suite passed all 455 tests with replay seed 42. Separately, cardano-node-tests submitted proposals to local Conway and Dijkstra devnets configured with the proposed v7 script. In Conway, 213 of 221 cases reached the script. In Dijkstra, 301 of 311 reached it. Every script verdict matched the configuration, and the ledger rejected the remaining 8 and 10 cases respectively before script execution. A second run in each era reproduced every verdict. These runs tested proposal submission with the script already installed in genesis. Voting and enactment on Preview are separate steps. See reference 1 for the guardrails test results.
+                    - button "Read more..." [ref=e132] [cursor=pointer]
+                  - generic [ref=e133]:
+                    - heading "Supporting links" [level=2] [ref=e134]
+                    - generic [ref=e135]:
+                      - generic [ref=e136]: CAP-12 v7 guardrails test results
+                      - button "https://claude.ai/artifact/PQxh5ktEK9DCh84GNaXrMA?sk=TN1XrVU_IGCw2N7MKKpAcw" [ref=e137] [cursor=pointer]
+              - generic [ref=e142]:
+                - generic [ref=e143]:
+                  - generic [ref=e144]:
+                    - heading "Votes submitted for this Governance Action" [level=2] [ref=e145]
+                    - generic [ref=e147]:
+                      - generic [ref=e148]: "Yes"
+                      - generic [ref=e150]: "No"
+                      - text: Threshold
+                  - generic [ref=e154]:
+                    - generic [ref=e155]: DReps
+                    - generic [ref=e159]:
+                      - 'progressbar "DReps: 80.1% yes, threshold 75%" [ref=e160]':
+                        - generic [ref=e162]: 75%
+                      - generic [ref=e165]:
+                        - generic [ref=e166]: ₳ 173.64M • 80.10%
+                        - generic [ref=e167]: ₳ 43.15M • 19.90%
+                    - generic [ref=e168]:
+                      - generic [ref=e169]:
+                        - term [ref=e170]: Total Active Stake
+                        - definition [ref=e171]: ₳ 216,793,736
+                      - generic [ref=e172]:
+                        - term [ref=e173]: Total Abstain
+                        - definition [ref=e174]: ₳ 0
+                      - generic [ref=e175]:
+                        - term [ref=e176]: Ratification Threshold Stake
+                        - definition [ref=e177]: ₳ 162,595,302
+                    - button "See all data" [ref=e178] [cursor=pointer]
+                  - generic [ref=e181]:
+                    - generic [ref=e182]: SPOs
+                    - status [ref=e187]: SPOs do not vote on this type of action
+                  - generic [ref=e190]:
+                    - generic [ref=e191]: Constitutional Committee
+                    - generic [ref=e195]:
+                      - 'progressbar "Constitutional Committee: 100% yes, threshold 66.7%" [ref=e196]':
+                        - generic [ref=e198]: 67%
+                      - generic [ref=e201]:
+                        - generic [ref=e202]: 3 • 100.00%
+                        - generic [ref=e203]: 0 • 0.00%
+                    - generic [ref=e204]:
+                      - generic [ref=e205]:
+                        - term [ref=e206]: Constitutional
+                        - definition [ref=e207]: "3"
+                      - generic [ref=e208]:
+                        - term [ref=e209]: Unconstitutional
+                        - definition [ref=e210]: "0"
+                      - generic [ref=e211]:
+                        - term [ref=e212]: Not Voted
+                        - definition [ref=e213]: "0"
+                    - button "See all data" [ref=e214] [cursor=pointer]
+                  - generic [ref=e216]:
+                    - generic [ref=e217]:
+                      - heading "Overall Outcome" [level=3] [ref=e218]
+                      - generic [ref=e219]: Final conclusion across all voting groups
+                    - generic [ref=e220]:
+                      - generic [ref=e224]: Pass
+                      - generic [ref=e225]: DReps
+                      - generic [ref=e226]: • ₳173.64M
+                    - generic [ref=e227]:
+                      - generic [ref=e230]: No vote
+                      - generic [ref=e231]: SPOs
+                      - generic [ref=e232]: • Not Eligible
+                    - generic [ref=e233]:
+                      - generic [ref=e237]: Pass
+                      - generic [ref=e238]: CC
+                      - generic [ref=e239]: • 3
+                    - status [ref=e240]: "Outcome: Enacted"
+                - generic [ref=e241]:
+                  - heading "Action Information" [level=2] [ref=e242]
+                  - generic [ref=e243]:
+                    - generic [ref=e244]: Governance Action ID
+                    - generic [ref=e246]:
+                      - generic "336a55cdc9ad739cd8e93ea52a54273f43f1172a3bd464441ef8b96f41eb758f#0" [ref=e247]
+                      - button "Copy Governance Action ID" [ref=e248] [cursor=pointer]
+                  - generic [ref=e252]:
+                    - generic [ref=e253]: (CIP-129) Governance Action ID
+                    - generic [ref=e255]:
+                      - generic "gov_action1xd49tnwf44eeek8f86jj54p88aplz9e2802xg3q7lzuk7s0twk8sqw7tc7c" [ref=e256]
+                      - button "Copy (CIP-129) Governance Action ID" [ref=e257] [cursor=pointer]
+                  - generic [ref=e262]:
+                    - generic [ref=e263]: Metadata anchor link
+                    - generic [ref=e265]:
+                      - generic "ipfs://bafkreifjauoqsvxj5sm5i4ubsn23wb3uakx2iqujvbdxq4iqr2533yztum" [ref=e266]
+                      - button "Metadata anchor link" [ref=e267] [cursor=pointer]
+                  - generic [ref=e272]:
+                    - generic [ref=e273]: Metadata anchor hash
+                    - generic [ref=e275]:
+                      - generic "2ae8a4b6a169e52a002554208c4a4051c6901a8f03f0167683df5d8f46e0ece8" [ref=e276]
+                      - button "Copy Metadata anchor hash" [ref=e277] [cursor=pointer]
+                  - generic [ref=e281]:
+                    - paragraph [ref=e282]: Author(s)
+                    - paragraph [ref=e286]: Carlos Lopez de Lara
+                  - generic [ref=e289]:
+                    - generic [ref=e290]: Epoch
+                    - generic [ref=e291]: "1499"
+                  - generic [ref=e292]:
+                    - generic [ref=e293]: Submitted
+                    - generic [ref=e294]: Wed Dec 02, 2026, 12:55:23 AM, (Epoch 1499)
+                  - generic [ref=e295]:
+                    - generic [ref=e296]: Ratified
+                    - generic [ref=e297]: Thu Dec 03, 2026, 12:00:00 AM, (Epoch 1500)
+                  - generic [ref=e298]:
+                    - generic [ref=e299]: Enacted
+                    - generic [ref=e300]: Fri Dec 04, 2026, 12:00:00 AM, (Epoch 1501)
+                  - generic [ref=e301]:
+                    - generic [ref=e302]: Voting Ends on
+                    - generic [ref=e303]: Jan 02, 2027, (Epoch 1530)
+        - contentinfo [ref=e304]:
+          - generic [ref=e305]:
+            - generic [ref=e306]:
+              - img "Cardano GovTool" [ref=e307]
+              - paragraph [ref=e308]: A clearer connection to Cardano governance.
+              - generic [ref=e309]:
+                - link "Guides" [ref=e310] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+                - link "FAQs" [ref=e311] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/cardano-govtool/faqs
+                - link "Intersect ↗" [ref=e312] [cursor=pointer]:
+                  - /url: https://www.intersectmbo.org/
+            - generic [ref=e313]:
+              - paragraph [ref=e314]: © 2026 GovTool
+              - generic [ref=e315]:
+                - link "Privacy policy" [ref=e316] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/legal/privacy-policy
+                - link "Terms of Use" [ref=e317] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/legal/terms-of-use
+                - link "Help" [ref=e318] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/cardano-govtool/support
+                - button "Feedback" [ref=e319] [cursor=pointer]
+    - status [ref=e320]:
+      - generic [ref=e325]: Copied to clipboard
+      - button "Close" [ref=e326] [cursor=pointer]
+  - menu [ref=e334]:
+    - menuitem [ref=e335] [cursor=pointer]: Copy governance action ID
+    - menuitem [ref=e336] [cursor=pointer]: Copy CIP-129 governance action ID
+    - menuitem [ref=e337] [cursor=pointer]: Open the metadata document
+```
+
+# Test source
+
+```ts
+  331 | 
+  332 |     await this.sortAndValidate(
+  333 |       SortOption.HighestAmountYesVote,
+  334 |       (p1, p2) => parseInt(p1.yes_votes) >= parseInt(p2.yes_votes)
+  335 |     );
+  336 |   }
+  337 | 
+  338 |   async filterAndSortGovernanceActionHistory() {
+  339 |     const filterOptionKeys = Object.keys(actionRecordType);
+  340 |     const filterOptionNames = Object.values(actionRecordType);
+  341 | 
+  342 |     const choice = Math.floor(Math.random() * filterOptionKeys.length);
+  343 |     await this.goto({ filter: filterOptionKeys[choice] });
+  344 |     await this.sortBtn.click();
+  345 | 
+  346 |     await this.sortAndValidate(
+  347 |       SortOption.OldestFirst,
+  348 |       (p1, p2) => p1.expiry_date <= p2.expiry_date
+  349 |     );
+  350 | 
+  351 |     await this.validateFilters(
+  352 |       [filterOptionNames[choice]],
+  353 |       this._validateFiltersInGovernanceActionHistoryCard
+  354 |     );
+  355 |   }
+  356 | 
+  357 |   // Cards show the date that ended the action (Enacted, Not Ratified,
+  358 |   // Expired) or, while live, its expiry, so only the expired filter can
+  359 |   // promise an "Expired" date on every card.
+  360 |   async verifyAllGovernanceActionHistoryAreExpired() {
+  361 |     await this.goto({ status: "expired" });
+  362 |     const proposalCards = await this.getAllGovernanceActionHistory();
+  363 | 
+  364 |     for (const proposalCard of proposalCards) {
+  365 |       const expiryDateEl = proposalCard.locator(
+  366 |         '[data-testid$="-Expired-date"]'
+  367 |       );
+  368 |       await expect(expiryDateEl).toBeVisible();
+  369 |       // e.g. "Expired: Thu Oct 01, 2026 (Epoch 2883)"
+  370 |       const match = (await expiryDateEl.innerText()).match(
+  371 |         /(\w{3}) (\d{1,2}), (\d{4})/
+  372 |       );
+  373 |       expect(match, "expired date is not readable").not.toBeNull();
+  374 |       const expiryDate = new Date(`${match[1]} ${match[2]}, ${match[3]}`);
+  375 |       expect(new Date() >= expiryDate).toBeTruthy();
+  376 |     }
+  377 |   }
+  378 | 
+  379 |   async VerifyLoadMoreGovernanceActionHistory() {
+  380 |     const responsePromise = this.page.waitForResponse((response) =>
+  381 |       response
+  382 |         .url()
+  383 |         .includes(`governance-actions?search=&filters=&sort=newestFirst&page=2`)
+  384 |     );
+  385 |     await this.goto();
+  386 | 
+  387 |     let governanceActionIdsBefore: String[];
+  388 |     let governanceActionIdsAfter: String[];
+  389 | 
+  390 |     await functionWaitedAssert(
+  391 |       async () => {
+  392 |         governanceActionIdsBefore =
+  393 |           await this.getAllListedCIP105GovernanceIds();
+  394 |         await this.showMoreBtn.click();
+  395 |       },
+  396 |       { message: "Show more button not visible" }
+  397 |     );
+  398 | 
+  399 |     const response = await responsePromise;
+  400 |     const governanceActionListAfter = await response.json();
+  401 | 
+  402 |     await functionWaitedAssert(
+  403 |       async () => {
+  404 |         governanceActionIdsAfter = await this.getAllListedCIP105GovernanceIds();
+  405 |         expect(governanceActionIdsAfter.length).toBeGreaterThan(
+  406 |           governanceActionIdsBefore.length
+  407 |         );
+  408 |       },
+  409 |       { message: "GovernanceActionHistory not loaded after clicking show more" }
+  410 |     );
+  411 | 
+  412 |     if (governanceActionListAfter.length >= governanceActionIdsBefore.length) {
+  413 |       await expect(this.showMoreBtn).toBeVisible();
+  414 |       expect(true).toBeTruthy();
+  415 |     } else {
+  416 |       await expect(this.showMoreBtn).not.toBeVisible();
+  417 |     }
+  418 |   }
+  419 | 
+  420 |   async fetchGovernanceActionIdAndTitleFromNetwork(
+  421 |     governanceActionId?: string,
+  422 |     governanceActionTitle?: string
+  423 |   ): Promise<{ governanceActionId: string; governanceActionTitle: string }> {
+  424 |     let updatedGovernanceActionId = governanceActionId;
+  425 |     let updatedGovernanceActionTitle = governanceActionTitle;
+  426 | 
+  427 |     await this.page.route(
+  428 |       "**/governance-actions?search=&filters=&sort=**",
+  429 |       async (route) => {
+  430 |         const response = await route.fetch();
+> 431 |         const data: actionRecordProposal[] = await response.json();
+      |                                                             ^ Error: apiResponse.json: Response has been disposed
+  432 | 
+  433 |         if (!updatedGovernanceActionId && data.length > 0) {
+  434 |           const randomIndex = Math.floor(Math.random() * data.length);
+  435 |           updatedGovernanceActionId = `${data[randomIndex].tx_hash}#${data[randomIndex].index}`;
+  436 |         }
+  437 | 
+  438 |         if (!updatedGovernanceActionTitle) {
+  439 |           const itemWithTitle = data.find((item) => item.title != null);
+  440 |           if (itemWithTitle) {
+  441 |             updatedGovernanceActionTitle = itemWithTitle.title;
+  442 |           }
+  443 |         }
+  444 | 
+  445 |         await route.fulfill({
+  446 |           status: 200,
+  447 |           contentType: "application/json",
+  448 |           body: JSON.stringify(data),
+  449 |         });
+  450 |       }
+  451 |     );
+  452 | 
+  453 |     await this.page.route(
+  454 |       "**/governance-actions/metadata?**",
+  455 |       async (route) => {
+  456 |         try {
+  457 |           const response = await route.fetch();
+  458 |           if (response.status() !== 200) {
+  459 |             await route.continue();
+  460 |             return;
+  461 |           }
+  462 | 
+  463 |           const data: actionRecordMetadata = await response.json();
+  464 |           if (!updatedGovernanceActionTitle && data.data.title) {
+  465 |             updatedGovernanceActionTitle = data.data.title;
+  466 |           }
+  467 | 
+  468 |           await route.fulfill({
+  469 |             status: 200,
+  470 |             contentType: "application/json",
+  471 |             body: JSON.stringify(data),
+  472 |           });
+  473 |         } catch (error) {
+  474 |           // Just return without handling the error
+  475 |           return;
+  476 |         }
+  477 |       }
+  478 |     );
+  479 | 
+  480 |     const actionsResponsePromise = this.page.waitForResponse(
+  481 |       "**/governance-actions?search=&filters=&sort=**"
+  482 |     );
+  483 | 
+  484 |     await this.goto();
+  485 |     await actionsResponsePromise;
+  486 | 
+  487 |     const needMetadataForTitle = !updatedGovernanceActionTitle;
+  488 |     const metadataResponsePromise = needMetadataForTitle
+  489 |       ? this.page.waitForResponse("**/governance-actions/metadata?**")
+  490 |       : Promise.resolve(null);
+  491 |     if (needMetadataForTitle) {
+  492 |       await metadataResponsePromise;
+  493 |     }
+  494 | 
+  495 |     return {
+  496 |       governanceActionId: updatedGovernanceActionId,
+  497 |       governanceActionTitle: updatedGovernanceActionTitle,
+  498 |     };
+  499 |   }
+  500 | 
+  501 |   async searchGovernanceActionHistoryById(governanceActionId: string) {
+  502 |     await this.searchInput.fill(governanceActionId);
+  503 | 
+  504 |     try {
+  505 |       await expect(
+  506 |         this.page.getByRole("progressbar").getByRole("img")
+  507 |       ).toBeVisible();
+  508 |     } catch (error) {
+  509 |       // Handle the case where the progress bar is not visible
+  510 |       console.warn("Progress bar not visible, proceeding with search.");
+  511 |     }
+  512 |     await functionWaitedAssert(
+  513 |       async () => {
+  514 |         const idSearchGovernanceActionHistoryCards = await this.getAllGovernanceActionHistory();
+  515 |         expect(idSearchGovernanceActionHistoryCards.length, {
+  516 |           message:
+  517 |             idSearchGovernanceActionHistoryCards.length == 0 && "No governance actions found",
+  518 |         }).toBeGreaterThan(0);
+  519 |         for (const actionRecordCard of idSearchGovernanceActionHistoryCards) {
+  520 |           const id = await this._cardCIP105Id(actionRecordCard);
+  521 |           expect(id).toContain(governanceActionId);
+  522 |         }
+  523 |       },
+  524 |       { name: "search by id" }
+  525 |     );
+  526 |   }
+  527 | 
+  528 |   async searchGovernanceActionHistoryByTitle(governanceActionTitle: string) {
+  529 |     await this.searchInput.fill(governanceActionTitle);
+  530 |     try {
+  531 |       await expect(
+```
