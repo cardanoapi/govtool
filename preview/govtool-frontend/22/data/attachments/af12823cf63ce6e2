@@ -1,0 +1,330 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 9-governance-action-history/governance-action-history.spec.ts >> Governance action history page >> actionRecord sorting and filtering >> 9C_2A. Should sort Governance Action Type on governance action history page in disconnect state
+- Location: tests/9-governance-action-history/governance-action-history.spec.ts:33:9
+
+# Error details
+
+```
+Error: expect(received).toContain(expected) // indexOf
+
+Expected substring: "Info Action"
+Received string:    "New Constitution"
+
+expect(received).toBe(expected) // Object.is equality
+
+Expected: true
+Received: false
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]: "Network: Preview"
+    - generic [ref=e7]: "|"
+    - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+      - /url: https://gov.tools/
+  - generic [ref=e9]:
+    - banner [ref=e10]:
+      - link "Skip to main content" [ref=e11] [cursor=pointer]:
+        - /url: "#main-content"
+      - generic [ref=e12]:
+        - link [ref=e13] [cursor=pointer]:
+          - /url: /
+          - img "Cardano GovTool" [ref=e14]
+        - generic [ref=e15]:
+          - button "Global Search" [ref=e16] [cursor=pointer]
+          - button "Connect" [ref=e20] [cursor=pointer]
+          - button "Open menu" [ref=e21] [cursor=pointer]
+    - main [ref=e23]:
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - generic [ref=e28]:
+            - generic [ref=e29]:
+              - heading "Governance actions" [level=1] [ref=e30]
+              - paragraph [ref=e31]: Explore proposals shaping Cardano. Review the details, follow voting progress and take part in decisions that move the ecosystem forward.
+            - button [ref=e32] [cursor=pointer]
+          - region "Governance action figures" [ref=e38]:
+            - generic [ref=e39]:
+              - generic [ref=e40]: Total Actions
+              - generic [ref=e46]: 1,621
+            - generic [ref=e47]:
+              - generic [ref=e48]: Voting Now
+              - generic [ref=e53]: "35"
+            - generic [ref=e54]:
+              - generic [ref=e55]: Expiring Soon
+              - generic [ref=e59]: "0"
+            - generic [ref=e60]:
+              - generic [ref=e61]: Enacted
+              - generic [ref=e66]: "16"
+          - navigation "Governance Actions" [ref=e68]:
+            - link "Proposed Governance Actions" [ref=e69] [cursor=pointer]:
+              - /url: /proposals
+            - link "Live Voting" [ref=e70] [cursor=pointer]:
+              - /url: /actions
+            - link "Outcomes" [ref=e71] [cursor=pointer]:
+              - /url: /actions/history
+        - generic [ref=e72]:
+          - generic [ref=e73]:
+            - textbox "Search Action..." [ref=e79]
+            - button "Filters" [ref=e80] [cursor=pointer]
+            - 'button "Sort: Newest First" [active] [ref=e82] [cursor=pointer]':
+              - text: "Sort:"
+              - generic [ref=e83]: Newest First
+          - generic [ref=e88]:
+            - generic [ref=e89]:
+              - article [ref=e90]:
+                - generic [ref=e91]:
+                  - generic [ref=e92]:
+                    - generic [ref=e93]: New Constitution
+                    - 'link "Preview: adopt CAP-12 v7 constitution and Dijkstra guardrails script" [ref=e94] [cursor=pointer]':
+                      - /url: /actions/history/gov_action1xd49tnwf44eeek8f86jj54p88aplz9e2802xg3q7lzuk7s0twk8sqw7tc7c
+                  - generic [ref=e95]: Enacted
+                - generic [ref=e99]:
+                  - generic [ref=e100]:
+                    - generic [ref=e101]: Submitted
+                    - generic [ref=e102]: Dec 2, 2026 · Epoch 1499
+                  - generic [ref=e104]:
+                    - generic [ref=e105]: Ratified
+                    - generic [ref=e106]: Dec 3, 2026 · Epoch 1500
+              - article [ref=e107]:
+                - generic [ref=e108]:
+                  - generic [ref=e109]:
+                    - generic [ref=e110]: Protocol Parameter Change
+                    - link "Revert Plutus Memory Limits and minPoolCost to Mainnet settings" [ref=e111] [cursor=pointer]:
+                      - /url: /actions/history/gov_action1xurkmejqz7dnsdrnplstzp48t8r2pv7mf30t9am8yt62w0ql00fqqnasc9f
+                  - generic [ref=e112]: Enacted
+                - generic [ref=e116]:
+                  - generic [ref=e117]:
+                    - generic [ref=e118]: Submitted
+                    - generic [ref=e119]: Nov 27, 2026 · Epoch 1494
+                  - generic [ref=e121]:
+                    - generic [ref=e122]: Ratified
+                    - generic [ref=e123]: Dec 1, 2026 · Epoch 1498
+              - article [ref=e124]:
+                - generic [ref=e125]:
+                  - generic [ref=e126]:
+                    - generic [ref=e127]: New Constitution
+                    - link "Tenetur vesco praesentium eius acceptus armarium." [ref=e128] [cursor=pointer]:
+                      - /url: /actions/history/gov_action19yq7z2kf9646la9and0t2wdz07lr0tzlxnhgntlt005dkp5cvzasqa9005y
+                  - generic [ref=e129]: Not ratified
+                - generic [ref=e135]:
+                  - generic [ref=e136]:
+                    - generic [ref=e137]: Submitted
+                    - generic [ref=e138]: Nov 24, 2026 · Epoch 1491
+                  - generic [ref=e140]:
+                    - generic [ref=e141]: Not ratified
+                    - generic [ref=e142]: Dec 4, 2026 · Epoch 1501
+              - article [ref=e143]:
+                - generic [ref=e144]:
+                  - generic [ref=e145]:
+                    - generic [ref=e146]: Treasury Withdrawals
+                    - link "Utique quam coma bestia utroque votum." [ref=e147] [cursor=pointer]:
+                      - /url: /actions/history/gov_action1l0vauj465jns90j5vgg9y0k66wwa76ucggkucpvwzdq8g9nv4jsqqtrwhvy
+                  - generic [ref=e148]: Expired
+                - generic [ref=e157]:
+                  - generic [ref=e158]:
+                    - generic [ref=e159]: Submitted
+                    - generic [ref=e160]: Oct 16, 2026 · Epoch 1452
+                  - generic [ref=e162]:
+                    - generic [ref=e163]: Expired
+                    - generic [ref=e164]: Nov 16, 2026 · Epoch 1483
+              - article [ref=e165]:
+                - generic [ref=e166]:
+                  - generic [ref=e167]:
+                    - generic [ref=e168]: New Constitution
+                    - link "Solus cimentarius earum adnuo aiunt minima." [ref=e169] [cursor=pointer]:
+                      - /url: /actions/history/gov_action1x2j56d9k4pu3grp8s97adwkkhp5f2483d3yh3rkqae6ct8fwmjkqqjq2687
+                  - generic [ref=e170]: Expired
+                - generic [ref=e179]:
+                  - generic [ref=e180]:
+                    - generic [ref=e181]: Submitted
+                    - generic [ref=e182]: Oct 16, 2026 · Epoch 1452
+                  - generic [ref=e184]:
+                    - generic [ref=e185]: Expired
+                    - generic [ref=e186]: Nov 16, 2026 · Epoch 1483
+              - article [ref=e187]:
+                - generic [ref=e188]:
+                  - generic [ref=e189]:
+                    - generic [ref=e190]: Motion of no Confidence
+                    - link "Cursim caecus adiuvo sufficio quo animus." [ref=e191] [cursor=pointer]:
+                      - /url: /actions/history/gov_action1anrqtcpmn5x56xf6gchtldw8vqlmaxekaasxjv4tx3w5th2aklxqqkxf03e
+                  - generic [ref=e192]: Expired
+                - generic [ref=e201]:
+                  - generic [ref=e202]:
+                    - generic [ref=e203]: Submitted
+                    - generic [ref=e204]: Oct 16, 2026 · Epoch 1452
+                  - generic [ref=e206]:
+                    - generic [ref=e207]: Expired
+                    - generic [ref=e208]: Nov 16, 2026 · Epoch 1483
+              - article [ref=e209]:
+                - generic [ref=e210]:
+                  - generic [ref=e211]:
+                    - generic [ref=e212]: Info Action
+                    - link "Pax patrocinor audax aeternus talio cattus." [ref=e213] [cursor=pointer]:
+                      - /url: /actions/history/gov_action18uh2e6dhha52tjmlryuw26jp78dsmygzp2c674xwd0zguf09jt9qq8u60lv
+                  - generic [ref=e214]: Expired
+                - generic [ref=e223]:
+                  - generic [ref=e224]:
+                    - generic [ref=e225]: Submitted
+                    - generic [ref=e226]: Oct 16, 2026 · Epoch 1452
+                  - generic [ref=e228]:
+                    - generic [ref=e229]: Expired
+                    - generic [ref=e230]: Nov 16, 2026 · Epoch 1483
+              - article [ref=e231]:
+                - generic [ref=e232]:
+                  - generic [ref=e233]:
+                    - generic [ref=e234]: New Constitution
+                    - link "Tonsor arbitro repudiandae comburo advoco thesaurus." [ref=e235] [cursor=pointer]:
+                      - /url: /actions/history/gov_action1p0qkxqv977pgpln3ej6uxjgdprdlpn68w80lg0kz9efsutr6jf9sqn2gkww
+                  - generic [ref=e236]: Expired
+                - generic [ref=e245]:
+                  - generic [ref=e246]:
+                    - generic [ref=e247]: Submitted
+                    - generic [ref=e248]: Oct 15, 2026 · Epoch 1451
+                  - generic [ref=e250]:
+                    - generic [ref=e251]: Expired
+                    - generic [ref=e252]: Nov 15, 2026 · Epoch 1482
+              - article [ref=e253]:
+                - generic [ref=e254]:
+                  - generic [ref=e255]:
+                    - generic [ref=e256]: Motion of no Confidence
+                    - link "Pecco sto arx sto recusandae sub." [ref=e257] [cursor=pointer]:
+                      - /url: /actions/history/gov_action15yya378zlmz8vv72w6vkppahrcpaqm2ljcmvntm2tpvkan7hy6xqq7wvwyl
+                  - generic [ref=e258]: Expired
+                - generic [ref=e267]:
+                  - generic [ref=e268]:
+                    - generic [ref=e269]: Submitted
+                    - generic [ref=e270]: Oct 15, 2026 · Epoch 1451
+                  - generic [ref=e272]:
+                    - generic [ref=e273]: Expired
+                    - generic [ref=e274]: Nov 15, 2026 · Epoch 1482
+              - article [ref=e275]:
+                - generic [ref=e276]:
+                  - generic [ref=e277]:
+                    - generic [ref=e278]: Treasury Withdrawals
+                    - link "Subito tutis aperte varius atqui voluptatum." [ref=e279] [cursor=pointer]:
+                      - /url: /actions/history/gov_action1atu20jv7sdgztp8q7w3d8n8f3tmkm2z2zzq56kmk9ngju464t3ysqtsqykn
+                  - generic [ref=e280]: Expired
+                - generic [ref=e289]:
+                  - generic [ref=e290]:
+                    - generic [ref=e291]: Submitted
+                    - generic [ref=e292]: Oct 15, 2026 · Epoch 1451
+                  - generic [ref=e294]:
+                    - generic [ref=e295]: Expired
+                    - generic [ref=e296]: Nov 15, 2026 · Epoch 1482
+              - article [ref=e297]:
+                - generic [ref=e298]:
+                  - generic [ref=e299]:
+                    - generic [ref=e300]: Info Action
+                    - link "Auctor voro valetudo acceptus sordeo ab." [ref=e301] [cursor=pointer]:
+                      - /url: /actions/history/gov_action10t3axzk02x7qs9vrhzvy8hs6zqruzg8y0tu60gr8v6zwms7yg4jsqn3fqkn
+                  - generic [ref=e302]: Expired
+                - generic [ref=e311]:
+                  - generic [ref=e312]:
+                    - generic [ref=e313]: Submitted
+                    - generic [ref=e314]: Oct 15, 2026 · Epoch 1451
+                  - generic [ref=e316]:
+                    - generic [ref=e317]: Expired
+                    - generic [ref=e318]: Nov 15, 2026 · Epoch 1482
+              - article [ref=e319]:
+                - generic [ref=e320]:
+                  - generic [ref=e321]:
+                    - generic [ref=e322]: Motion of no Confidence
+                    - link "Explicabo iure amoveo dolorum vinitor terga." [ref=e323] [cursor=pointer]:
+                      - /url: /actions/history/gov_action183f465x7m2almtnl8cprh5vhr3tq8k35lcwkzjawqv6tsjphu64sqd2guje
+                  - generic [ref=e324]: Expired
+                - generic [ref=e333]:
+                  - generic [ref=e334]:
+                    - generic [ref=e335]: Submitted
+                    - generic [ref=e336]: Oct 13, 2026 · Epoch 1449
+                  - generic [ref=e338]:
+                    - generic [ref=e339]: Expired
+                    - generic [ref=e340]: Nov 13, 2026 · Epoch 1480
+            - button "Show More Actions" [ref=e342] [cursor=pointer]
+    - contentinfo [ref=e343]:
+      - generic [ref=e344]:
+        - generic [ref=e345]:
+          - img "Cardano GovTool" [ref=e346]
+          - paragraph [ref=e347]: A clearer connection to Cardano governance.
+          - generic [ref=e348]:
+            - link "Guides" [ref=e349] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+            - link "FAQs" [ref=e350] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/faqs
+            - link "Intersect ↗" [ref=e351] [cursor=pointer]:
+              - /url: https://www.intersectmbo.org/
+        - generic [ref=e352]:
+          - paragraph [ref=e353]: © 2026 GovTool
+          - generic [ref=e354]:
+            - link "Privacy policy" [ref=e355] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/privacy-policy
+            - link "Terms of Use" [ref=e356] [cursor=pointer]:
+              - /url: https://docs.gov.tools/legal/terms-of-use
+            - link "Help" [ref=e357] [cursor=pointer]:
+              - /url: https://docs.gov.tools/cardano-govtool/support
+            - button "Feedback" [ref=e358] [cursor=pointer]
+```
+
+# Test source
+
+```ts
+  1  | import { expect } from "@playwright/test";
+  2  | import { Logger } from "./logger";
+  3  | 
+  4  | export async function waitedLoop(
+  5  |   conditionFn,
+  6  |   timeout = 60000,
+  7  |   interval = 2000
+  8  | ) {
+  9  |   const startTime = Date.now();
+  10 |   while (Date.now() - startTime < timeout) {
+  11 |     if (await conditionFn()) return true;
+  12 |     Logger.info("Retrying the function");
+  13 |     await new Promise((resolve) => setTimeout(resolve, interval));
+  14 |   }
+  15 |   return false;
+  16 | }
+  17 | 
+  18 | export async function functionWaitedAssert(
+  19 |   fn,
+  20 |   options: {
+  21 |     timeout?: number;
+  22 |     interval?: number;
+  23 |     message?: string;
+  24 |     name?: string;
+  25 |   } = {}
+  26 | ) {
+  27 |   const startTime = Date.now();
+  28 |   const timeout = options.timeout || 60000;
+  29 |   const interval = options.interval || 2000;
+  30 |   const name = options.name || "";
+  31 | 
+  32 |   while (true) {
+  33 |     try {
+  34 |       await fn();
+  35 |       return true;
+  36 |     } catch (error) {
+  37 |       if (Date.now() - startTime >= timeout) {
+  38 |         // Callers throw strings as well as Errors; keep either's text.
+  39 |         const errorMessage =
+  40 |           options.message || (error instanceof Error ? error.message : String(error));
+  41 |         console.log(errorMessage);
+> 42 |         expect(false, { message: errorMessage }).toBe(true);
+     |                                                  ^ Error: expect(received).toContain(expected) // indexOf
+  43 |       }
+  44 |       Logger.info(`Retrying the function ${name}`);
+  45 |       await new Promise((resolve) => setTimeout(resolve, interval));
+  46 |     }
+  47 |   }
+  48 | }
+  49 | 
+```

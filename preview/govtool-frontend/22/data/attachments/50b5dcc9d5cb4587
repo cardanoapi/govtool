@@ -1,0 +1,441 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 9-governance-action-history/governance-action-history.spec.ts >> Governance action history page >> GovernanceAction details dependent test >> 9D_1. Should copy governanceActionId in disconnect state
+- Location: tests/9-governance-action-history/governance-action-history.spec.ts:77:9
+
+# Error details
+
+```
+Error: apiResponse.json: Response has been disposed
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: "Network: Preview"
+        - generic [ref=e7]: "|"
+        - link "Go to Mainnet" [ref=e8] [cursor=pointer]:
+          - /url: https://gov.tools/
+      - generic [ref=e9]:
+        - banner [ref=e10]:
+          - link "Skip to main content" [ref=e11] [cursor=pointer]:
+            - /url: "#main-content"
+          - generic [ref=e12]:
+            - link [ref=e13] [cursor=pointer]:
+              - /url: /
+              - img "Cardano GovTool" [ref=e14]
+            - generic [ref=e15]:
+              - button "Global Search" [ref=e16] [cursor=pointer]
+              - button "Connect" [ref=e20] [cursor=pointer]
+              - button "Open menu" [ref=e21] [cursor=pointer]
+        - main [ref=e23]:
+          - generic [ref=e25]:
+            - navigation "Breadcrumb" [ref=e27]:
+              - link "Governance Actions" [ref=e28] [cursor=pointer]:
+                - /url: /actions
+              - link "Outcome" [ref=e31] [cursor=pointer]:
+                - /url: /actions/history
+              - generic [ref=e34]: Pecco sto arx sto recusandae sub.
+            - generic [ref=e35]:
+              - generic [ref=e36]:
+                - generic [ref=e37]:
+                  - generic [ref=e41]: Fail
+                  - generic [ref=e42]: DReps
+                  - generic [ref=e43]: • ₳3.77M
+                - generic [ref=e44]:
+                  - generic [ref=e48]: Fail
+                  - generic [ref=e49]: SPOs
+                  - generic [ref=e50]: • ₳1.52M
+                - generic [ref=e51]: Expired
+              - generic [ref=e60]: Motion of no Confidence
+              - generic [ref=e61]:
+                - heading "Pecco sto arx sto recusandae sub." [level=1] [ref=e62]
+                - generic [ref=e63]:
+                  - button "Share governance action" [ref=e64] [cursor=pointer]
+                  - button "More actions" [active] [ref=e71] [cursor=pointer]
+              - generic [ref=e76]:
+                - generic [ref=e77]:
+                  - generic [ref=e78]: Submitted
+                  - generic [ref=e79]: Thu Oct 15, 2026, (Epoch 1451)
+                - generic [ref=e80]:
+                  - generic [ref=e81]: Voting ends
+                  - generic [ref=e82]: Sun Nov 15, 2026, (Epoch 1482)
+                - generic [ref=e83]:
+                  - generic [ref=e84]: Expired on
+                  - generic [ref=e85]: Sun Nov 15, 2026, (Epoch 1482)
+            - tablist "Governance action sections" [ref=e86]:
+              - tab "Overview" [selected] [ref=e87] [cursor=pointer]
+              - tab "Discussions" [ref=e88] [cursor=pointer]
+              - tab "Votes" [ref=e89] [cursor=pointer]
+              - tab "Activity" [ref=e90] [cursor=pointer]
+            - generic [ref=e91]:
+              - tabpanel [ref=e92]:
+                - generic [ref=e93]:
+                  - tablist "Overview sections" [ref=e94]:
+                    - tab "Reasoning" [selected] [ref=e95] [cursor=pointer]
+                    - tab "Supporting links" [ref=e97] [cursor=pointer]
+                  - generic [ref=e100]:
+                    - generic [ref=e101]:
+                      - heading "Abstract" [level=3] [ref=e102]
+                      - paragraph [ref=e104]: delectatio cognomen virgo amoveo depereo
+                    - generic [ref=e105]:
+                      - heading "Motivation" [level=3] [ref=e106]
+                      - paragraph [ref=e108]: thorax accommodo delectatio arcus bonus
+                    - generic [ref=e109]:
+                      - heading "Rationale" [level=3] [ref=e110]
+                      - paragraph [ref=e112]: voluptatibus decet defungo acervus umquam
+                  - generic [ref=e113]:
+                    - heading "Supporting links" [level=2] [ref=e114]
+                    - generic [ref=e115]:
+                      - generic [ref=e116]: hot-parade
+                      - button "https://deserted-cuckoo.org/" [ref=e117] [cursor=pointer]
+              - generic [ref=e122]:
+                - generic [ref=e123]:
+                  - generic [ref=e124]:
+                    - heading "Votes submitted for this Governance Action" [level=2] [ref=e125]
+                    - generic [ref=e127]:
+                      - generic [ref=e128]: "Yes"
+                      - generic [ref=e130]: "No"
+                      - text: Threshold
+                  - generic [ref=e134]:
+                    - generic [ref=e135]: DReps
+                    - generic [ref=e139]:
+                      - 'progressbar "DReps: 16.9% yes, threshold 67%" [ref=e140]':
+                        - generic [ref=e142]: 67%
+                      - generic [ref=e145]:
+                        - generic [ref=e146]: ₳ 3.77M • 16.90%
+                        - generic [ref=e147]: ₳ 18.55M • 83.10%
+                    - generic [ref=e148]:
+                      - generic [ref=e149]:
+                        - term [ref=e150]: Total Active Stake
+                        - definition [ref=e151]: ₳ 22,316,820
+                      - generic [ref=e152]:
+                        - term [ref=e153]: Total Abstain
+                        - definition [ref=e154]: ₳ 0
+                      - generic [ref=e155]:
+                        - term [ref=e156]: Ratification Threshold Stake
+                        - definition [ref=e157]: ₳ 14,952,269
+                    - button "See all data" [ref=e158] [cursor=pointer]
+                  - generic [ref=e161]:
+                    - generic [ref=e162]: SPOs
+                    - generic [ref=e166]:
+                      - 'progressbar "SPOs: 0.11% yes, threshold 51%" [ref=e167]':
+                        - generic [ref=e169]: 51%
+                      - generic [ref=e172]:
+                        - generic [ref=e173]: ₳ 1.52M • 0.11%
+                        - generic [ref=e174]: ₳ 1.38B • 99.89%
+                    - generic [ref=e175]:
+                      - generic [ref=e176]:
+                        - term [ref=e177]: Total Active Stake
+                        - definition [ref=e178]: ₳ 1,677,433,620
+                      - generic [ref=e179]:
+                        - term [ref=e180]: Total Abstain
+                        - definition [ref=e181]: ₳ 293,757,509
+                      - generic [ref=e182]:
+                        - term [ref=e183]: Ratification Threshold Stake
+                        - definition [ref=e184]: ₳ 705,674,817
+                    - button "See all data" [ref=e185] [cursor=pointer]
+                  - generic [ref=e188]:
+                    - generic [ref=e189]: Constitutional Committee
+                    - status [ref=e194]: CC do not vote on this type of action
+                  - generic [ref=e196]:
+                    - generic [ref=e197]:
+                      - heading "Overall Outcome" [level=3] [ref=e198]
+                      - generic [ref=e199]: Final conclusion across all voting groups
+                    - generic [ref=e200]:
+                      - generic [ref=e204]: Fail
+                      - generic [ref=e205]: DReps
+                      - generic [ref=e206]: • ₳3.77M
+                    - generic [ref=e207]:
+                      - generic [ref=e211]: Fail
+                      - generic [ref=e212]: SPOs
+                      - generic [ref=e213]: • ₳1.52M
+                    - generic [ref=e214]:
+                      - generic [ref=e217]: No vote
+                      - generic [ref=e218]: CC
+                      - generic [ref=e219]: • Not Eligible
+                    - status [ref=e220]: "Outcome: Expired"
+                - generic [ref=e221]:
+                  - heading "Action Information" [level=2] [ref=e222]
+                  - generic [ref=e223]:
+                    - generic [ref=e224]: Governance Action ID
+                    - generic [ref=e226]:
+                      - generic "a109d8f8e2fec47633ca76996087b71e03d06d5f9636c9af6a58596ecfd7268c#0" [ref=e227]
+                      - button "Copy Governance Action ID" [ref=e228] [cursor=pointer]
+                  - generic [ref=e232]:
+                    - generic [ref=e233]: (CIP-129) Governance Action ID
+                    - generic [ref=e235]:
+                      - generic "gov_action15yya378zlmz8vv72w6vkppahrcpaqm2ljcmvntm2tpvkan7hy6xqq7wvwyl" [ref=e236]
+                      - button "Copy (CIP-129) Governance Action ID" [ref=e237] [cursor=pointer]
+                  - generic [ref=e242]:
+                    - generic [ref=e243]: Metadata anchor link
+                    - generic [ref=e245]:
+                      - generic "https://metadata-govtool.cardanoapi.io/data/totus" [ref=e246]
+                      - button "Metadata anchor link" [ref=e247] [cursor=pointer]
+                  - generic [ref=e252]:
+                    - generic [ref=e253]: Metadata anchor hash
+                    - generic [ref=e255]:
+                      - generic "9e9bfea5df97b3912253989128f6b4d3836d49391e3d8390a38b3adec302d2d0" [ref=e256]
+                      - button "Copy Metadata anchor hash" [ref=e257] [cursor=pointer]
+                  - generic [ref=e261]:
+                    - paragraph [ref=e262]: Author(s)
+                    - paragraph [ref=e263]: No author data available
+                  - generic [ref=e264]:
+                    - generic [ref=e265]: Epoch
+                    - generic [ref=e266]: "1451"
+                  - generic [ref=e267]:
+                    - generic [ref=e268]: Submitted
+                    - generic [ref=e269]: Thu Oct 15, 2026, 04:13:43 AM, (Epoch 1451)
+                  - generic [ref=e270]:
+                    - generic [ref=e271]: Expired
+                    - generic [ref=e272]: Sun Nov 15, 2026, 12:00:00 AM, (Epoch 1482)
+                  - generic [ref=e273]:
+                    - generic [ref=e274]: Voting Ends on
+                    - generic [ref=e275]: Nov 15, 2026, (Epoch 1482)
+        - contentinfo [ref=e276]:
+          - generic [ref=e277]:
+            - generic [ref=e278]:
+              - img "Cardano GovTool" [ref=e279]
+              - paragraph [ref=e280]: A clearer connection to Cardano governance.
+              - generic [ref=e281]:
+                - link "Guides" [ref=e282] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/cardano-govtool/using-govtool
+                - link "FAQs" [ref=e283] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/cardano-govtool/faqs
+                - link "Intersect ↗" [ref=e284] [cursor=pointer]:
+                  - /url: https://www.intersectmbo.org/
+            - generic [ref=e285]:
+              - paragraph [ref=e286]: © 2026 GovTool
+              - generic [ref=e287]:
+                - link "Privacy policy" [ref=e288] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/legal/privacy-policy
+                - link "Terms of Use" [ref=e289] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/legal/terms-of-use
+                - link "Help" [ref=e290] [cursor=pointer]:
+                  - /url: https://docs.gov.tools/cardano-govtool/support
+                - button "Feedback" [ref=e291] [cursor=pointer]
+    - status [ref=e292]:
+      - generic [ref=e297]: Copied to clipboard
+      - button "Close" [ref=e298] [cursor=pointer]
+  - menu [ref=e305]:
+    - menuitem [ref=e306] [cursor=pointer]: Copy governance action ID
+    - menuitem [ref=e307] [cursor=pointer]: Copy CIP-129 governance action ID
+    - menuitem [ref=e308] [cursor=pointer]: Open the metadata document
+```
+
+# Test source
+
+```ts
+  331 | 
+  332 |     await this.sortAndValidate(
+  333 |       SortOption.HighestAmountYesVote,
+  334 |       (p1, p2) => parseInt(p1.yes_votes) >= parseInt(p2.yes_votes)
+  335 |     );
+  336 |   }
+  337 | 
+  338 |   async filterAndSortGovernanceActionHistory() {
+  339 |     const filterOptionKeys = Object.keys(actionRecordType);
+  340 |     const filterOptionNames = Object.values(actionRecordType);
+  341 | 
+  342 |     const choice = Math.floor(Math.random() * filterOptionKeys.length);
+  343 |     await this.goto({ filter: filterOptionKeys[choice] });
+  344 |     await this.sortBtn.click();
+  345 | 
+  346 |     await this.sortAndValidate(
+  347 |       SortOption.OldestFirst,
+  348 |       (p1, p2) => p1.expiry_date <= p2.expiry_date
+  349 |     );
+  350 | 
+  351 |     await this.validateFilters(
+  352 |       [filterOptionNames[choice]],
+  353 |       this._validateFiltersInGovernanceActionHistoryCard
+  354 |     );
+  355 |   }
+  356 | 
+  357 |   // Cards show the date that ended the action (Enacted, Not Ratified,
+  358 |   // Expired) or, while live, its expiry, so only the expired filter can
+  359 |   // promise an "Expired" date on every card.
+  360 |   async verifyAllGovernanceActionHistoryAreExpired() {
+  361 |     await this.goto({ status: "expired" });
+  362 |     const proposalCards = await this.getAllGovernanceActionHistory();
+  363 | 
+  364 |     for (const proposalCard of proposalCards) {
+  365 |       const expiryDateEl = proposalCard.locator(
+  366 |         '[data-testid$="-Expired-date"]'
+  367 |       );
+  368 |       await expect(expiryDateEl).toBeVisible();
+  369 |       // e.g. "Expired: Thu Oct 01, 2026 (Epoch 2883)"
+  370 |       const match = (await expiryDateEl.innerText()).match(
+  371 |         /(\w{3}) (\d{1,2}), (\d{4})/
+  372 |       );
+  373 |       expect(match, "expired date is not readable").not.toBeNull();
+  374 |       const expiryDate = new Date(`${match[1]} ${match[2]}, ${match[3]}`);
+  375 |       expect(new Date() >= expiryDate).toBeTruthy();
+  376 |     }
+  377 |   }
+  378 | 
+  379 |   async VerifyLoadMoreGovernanceActionHistory() {
+  380 |     const responsePromise = this.page.waitForResponse((response) =>
+  381 |       response
+  382 |         .url()
+  383 |         .includes(`governance-actions?search=&filters=&sort=newestFirst&page=2`)
+  384 |     );
+  385 |     await this.goto();
+  386 | 
+  387 |     let governanceActionIdsBefore: String[];
+  388 |     let governanceActionIdsAfter: String[];
+  389 | 
+  390 |     await functionWaitedAssert(
+  391 |       async () => {
+  392 |         governanceActionIdsBefore =
+  393 |           await this.getAllListedCIP105GovernanceIds();
+  394 |         await this.showMoreBtn.click();
+  395 |       },
+  396 |       { message: "Show more button not visible" }
+  397 |     );
+  398 | 
+  399 |     const response = await responsePromise;
+  400 |     const governanceActionListAfter = await response.json();
+  401 | 
+  402 |     await functionWaitedAssert(
+  403 |       async () => {
+  404 |         governanceActionIdsAfter = await this.getAllListedCIP105GovernanceIds();
+  405 |         expect(governanceActionIdsAfter.length).toBeGreaterThan(
+  406 |           governanceActionIdsBefore.length
+  407 |         );
+  408 |       },
+  409 |       { message: "GovernanceActionHistory not loaded after clicking show more" }
+  410 |     );
+  411 | 
+  412 |     if (governanceActionListAfter.length >= governanceActionIdsBefore.length) {
+  413 |       await expect(this.showMoreBtn).toBeVisible();
+  414 |       expect(true).toBeTruthy();
+  415 |     } else {
+  416 |       await expect(this.showMoreBtn).not.toBeVisible();
+  417 |     }
+  418 |   }
+  419 | 
+  420 |   async fetchGovernanceActionIdAndTitleFromNetwork(
+  421 |     governanceActionId?: string,
+  422 |     governanceActionTitle?: string
+  423 |   ): Promise<{ governanceActionId: string; governanceActionTitle: string }> {
+  424 |     let updatedGovernanceActionId = governanceActionId;
+  425 |     let updatedGovernanceActionTitle = governanceActionTitle;
+  426 | 
+  427 |     await this.page.route(
+  428 |       "**/governance-actions?search=&filters=&sort=**",
+  429 |       async (route) => {
+  430 |         const response = await route.fetch();
+> 431 |         const data: actionRecordProposal[] = await response.json();
+      |                                                             ^ Error: apiResponse.json: Response has been disposed
+  432 | 
+  433 |         if (!updatedGovernanceActionId && data.length > 0) {
+  434 |           const randomIndex = Math.floor(Math.random() * data.length);
+  435 |           updatedGovernanceActionId = `${data[randomIndex].tx_hash}#${data[randomIndex].index}`;
+  436 |         }
+  437 | 
+  438 |         if (!updatedGovernanceActionTitle) {
+  439 |           const itemWithTitle = data.find((item) => item.title != null);
+  440 |           if (itemWithTitle) {
+  441 |             updatedGovernanceActionTitle = itemWithTitle.title;
+  442 |           }
+  443 |         }
+  444 | 
+  445 |         await route.fulfill({
+  446 |           status: 200,
+  447 |           contentType: "application/json",
+  448 |           body: JSON.stringify(data),
+  449 |         });
+  450 |       }
+  451 |     );
+  452 | 
+  453 |     await this.page.route(
+  454 |       "**/governance-actions/metadata?**",
+  455 |       async (route) => {
+  456 |         try {
+  457 |           const response = await route.fetch();
+  458 |           if (response.status() !== 200) {
+  459 |             await route.continue();
+  460 |             return;
+  461 |           }
+  462 | 
+  463 |           const data: actionRecordMetadata = await response.json();
+  464 |           if (!updatedGovernanceActionTitle && data.data.title) {
+  465 |             updatedGovernanceActionTitle = data.data.title;
+  466 |           }
+  467 | 
+  468 |           await route.fulfill({
+  469 |             status: 200,
+  470 |             contentType: "application/json",
+  471 |             body: JSON.stringify(data),
+  472 |           });
+  473 |         } catch (error) {
+  474 |           // Just return without handling the error
+  475 |           return;
+  476 |         }
+  477 |       }
+  478 |     );
+  479 | 
+  480 |     const actionsResponsePromise = this.page.waitForResponse(
+  481 |       "**/governance-actions?search=&filters=&sort=**"
+  482 |     );
+  483 | 
+  484 |     await this.goto();
+  485 |     await actionsResponsePromise;
+  486 | 
+  487 |     const needMetadataForTitle = !updatedGovernanceActionTitle;
+  488 |     const metadataResponsePromise = needMetadataForTitle
+  489 |       ? this.page.waitForResponse("**/governance-actions/metadata?**")
+  490 |       : Promise.resolve(null);
+  491 |     if (needMetadataForTitle) {
+  492 |       await metadataResponsePromise;
+  493 |     }
+  494 | 
+  495 |     return {
+  496 |       governanceActionId: updatedGovernanceActionId,
+  497 |       governanceActionTitle: updatedGovernanceActionTitle,
+  498 |     };
+  499 |   }
+  500 | 
+  501 |   async searchGovernanceActionHistoryById(governanceActionId: string) {
+  502 |     await this.searchInput.fill(governanceActionId);
+  503 | 
+  504 |     try {
+  505 |       await expect(
+  506 |         this.page.getByRole("progressbar").getByRole("img")
+  507 |       ).toBeVisible();
+  508 |     } catch (error) {
+  509 |       // Handle the case where the progress bar is not visible
+  510 |       console.warn("Progress bar not visible, proceeding with search.");
+  511 |     }
+  512 |     await functionWaitedAssert(
+  513 |       async () => {
+  514 |         const idSearchGovernanceActionHistoryCards = await this.getAllGovernanceActionHistory();
+  515 |         expect(idSearchGovernanceActionHistoryCards.length, {
+  516 |           message:
+  517 |             idSearchGovernanceActionHistoryCards.length == 0 && "No governance actions found",
+  518 |         }).toBeGreaterThan(0);
+  519 |         for (const actionRecordCard of idSearchGovernanceActionHistoryCards) {
+  520 |           const id = await this._cardCIP105Id(actionRecordCard);
+  521 |           expect(id).toContain(governanceActionId);
+  522 |         }
+  523 |       },
+  524 |       { name: "search by id" }
+  525 |     );
+  526 |   }
+  527 | 
+  528 |   async searchGovernanceActionHistoryByTitle(governanceActionTitle: string) {
+  529 |     await this.searchInput.fill(governanceActionTitle);
+  530 |     try {
+  531 |       await expect(
+```

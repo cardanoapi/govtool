@@ -1,0 +1,207 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: dRep.setup.ts >> Register shared DReps
+- Location: tests/dRep.setup.ts:16:6
+
+# Error details
+
+```
+Error: Blockfrost DRep lookup failed: 410
+```
+
+# Test source
+
+```ts
+  1   | import environments from "@constants/environments";
+  2   | import { uploadMetadataAndGetJsonHash } from "@helpers/metadata";
+  3   | import { isStakeAddressRegistered } from "./services";
+  4   | import {
+  5   |   buildSignSubmit,
+  6   |   ensureFunded,
+  7   |   faucetWallet,
+  8   |   testWallet,
+  9   |   TestWallet,
+  10  |   withFileLock,
+  11  | } from "./testWallets";
+  12  | import path = require("path");
+  13  | 
+  14  | /**
+  15  |  * Governance transactions for test wallets. Each is built by Kuber from the
+  16  |  * wallet's UTxOs, signed in this process (libcardano-wallet adds the stake or
+  17  |  * DRep witness a certificate needs) and submitted through Blockfrost.
+  18  |  */
+  19  | 
+  20  | export type Anchor = { url: string; dataHash: string };
+  21  | 
+  22  | export function registerStake(wallet: TestWallet): Promise<string> {
+  23  |   return buildSignSubmit(wallet, {
+  24  |     certificates: [{ type: "registerstake", key: wallet.stake.pkh }],
+  25  |   });
+  26  | }
+  27  | 
+  28  | /**
+  29  |  * Registers the wallet's DRep key, with the anchor if given. `withStake` also
+  30  |  * registers the stake key in the same transaction.
+  31  |  */
+  32  | export function registerDRep(
+  33  |   wallet: TestWallet,
+  34  |   anchor?: Anchor,
+  35  |   { withStake = false }: { withStake?: boolean } = {}
+  36  | ): Promise<string> {
+  37  |   return buildSignSubmit(wallet, {
+  38  |     certificates: [
+  39  |       ...(withStake ? [{ type: "registerstake", key: wallet.stake.pkh }] : []),
+  40  |       {
+  41  |         type: "registerdrep",
+  42  |         key: wallet.dRep.pkh,
+  43  |         ...(anchor && { anchor }),
+  44  |       },
+  45  |     ],
+  46  |   });
+  47  | }
+  48  | 
+  49  | export function deregisterDRep(wallet: TestWallet): Promise<string> {
+  50  |   // The deposit refund can pay the fee on its own, and Kuber would then pick
+  51  |   // no input; a transaction must spend at least one.
+  52  |   return buildSignSubmit(wallet, {
+  53  |     inputs: wallet.address,
+  54  |     certificates: [{ type: "deregisterdrep", key: wallet.dRep.pkh }],
+  55  |   });
+  56  | }
+  57  | 
+  58  | /** Delegates voting power to a DRep id, or to "abstain" / "noconfidence". */
+  59  | export function delegateVote(
+  60  |   wallet: TestWallet,
+  61  |   dRep: string | "abstain" | "noconfidence"
+  62  | ): Promise<string> {
+  63  |   return buildSignSubmit(wallet, {
+  64  |     certificates: [{ type: "delegate", key: wallet.stake.pkh, drep: dRep }],
+  65  |   });
+  66  | }
+  67  | 
+  68  | /** Sends everything the wallet holds back to the faucet. */
+  69  | export async function sweepToFaucet(wallet: TestWallet): Promise<string> {
+  70  |   return buildSignSubmit(wallet, {
+  71  |     inputs: wallet.address,
+  72  |     changeAddress: (await faucetWallet()).wallet.addressBech32(
+  73  |       environments.networkId
+  74  |     ),
+  75  |   });
+  76  | }
+  77  | 
+  78  | /** Whether the wallet's DRep key is registered and not retired (Blockfrost). */
+  79  | export async function isDRepRegistered(wallet: TestWallet): Promise<boolean> {
+  80  |   const res = await fetch(
+  81  |     `${environments.blockfrostApiUrl}/v0/governance/dreps/${wallet.dRepId}`,
+  82  |     { headers: { project_id: environments.blockfrostApiKey } }
+  83  |   );
+  84  |   if (res.status === 404) return false;
+> 85  |   if (!res.ok) throw new Error(`Blockfrost DRep lookup failed: ${res.status}`);
+      |                      ^ Error: Blockfrost DRep lookup failed: 410
+  86  |   const dRep = (await res.json()) as { retired: boolean };
+  87  |   return !dRep.retired;
+  88  | }
+  89  | 
+  90  | const LOCK_DIR = path.resolve(__dirname, "../..");
+  91  | 
+  92  | /**
+  93  |  * Registers the wallet's stake key unless it is already registered. Serialized
+  94  |  * per wallet across workers, as two concurrent registrations of one key would
+  95  |  * fail. The wallet must hold the deposit and fee.
+  96  |  */
+  97  | export function ensureStakeRegistered(wallet: TestWallet): Promise<void> {
+  98  |   return withStakeLock(wallet, async () => {
+  99  |     if (!(await isStakeAddressRegistered(wallet.stakeAddress))) {
+  100 |       await registerStake(wallet);
+  101 |       await waitForStakeIndexed(wallet);
+  102 |     }
+  103 |   });
+  104 | }
+  105 | 
+  106 | /**
+  107 |  * Waits until Blockfrost reports the stake key registered. Kuber confirms the
+  108 |  * transaction from the node a few seconds before Blockfrost indexes it, and the
+  109 |  * page wallet answers each CIP-95 stake key call with its own Blockfrost read:
+  110 |  * a page that connects inside that window can see the key as neither
+  111 |  * registered nor unregistered, and GovTool then selects no stake key.
+  112 |  */
+  113 | async function waitForStakeIndexed(wallet: TestWallet): Promise<void> {
+  114 |   const deadline = Date.now() + environments.txTimeOut;
+  115 |   while (!(await isStakeAddressRegistered(wallet.stakeAddress))) {
+  116 |     if (Date.now() > deadline) {
+  117 |       throw new Error(
+  118 |         `Stake key of ${wallet.name} registered, but not indexed by Blockfrost`
+  119 |       );
+  120 |     }
+  121 |     await new Promise((resolve) => setTimeout(resolve, 2_000));
+  122 |   }
+  123 | }
+  124 | 
+  125 | function withStakeLock<T>(wallet: TestWallet, fn: () => Promise<T>) {
+  126 |   const name = wallet.name.replace(/[^\w@:-]/g, "_");
+  127 |   return withFileLock(
+  128 |     path.join(LOCK_DIR, `.stakeRegistration-${name}.lock`),
+  129 |     fn
+  130 |   );
+  131 | }
+  132 | 
+  133 | /**
+  134 |  * The named wallet, funded and with its stake key registered, as a wallet
+  135 |  * that has been used on chain before. The app then adds no stake registration
+  136 |  * to its transactions.
+  137 |  */
+  138 | export async function stakeRegisteredWallet(
+  139 |   name: string,
+  140 |   ada = 50
+  141 | ): Promise<TestWallet> {
+  142 |   const wallet = await testWallet(name);
+  143 |   await ensureFunded(wallet, ada);
+  144 |   await ensureStakeRegistered(wallet);
+  145 |   return wallet;
+  146 | }
+  147 | 
+  148 | /**
+  149 |  * The named wallet, funded beyond the DRep deposit and registered as a DRep.
+  150 |  * Registration happens once per run; later calls find it on chain.
+  151 |  *
+  152 |  * Without an anchor it registers with fresh CIP-119 metadata. `soleVoter`
+  153 |  * registers without one instead: GovTool treats a DRep registered without
+  154 |  * metadata as a Direct Voter, whose dashboard and flows differ (no retire-button,
+  155 |  * delegating first retires it).
+  156 |  *
+  157 |  * The stake key is registered too unless `stakeRegistered` is false, as the
+  158 |  * old static DRep wallets had it; the DRep registration and the stake
+  159 |  * registration go in one transaction when both are missing.
+  160 |  */
+  161 | export async function registeredDRepWallet(
+  162 |   name: string,
+  163 |   {
+  164 |     anchor,
+  165 |     ada = 600,
+  166 |     soleVoter = false,
+  167 |     stakeRegistered = true,
+  168 |   }: {
+  169 |     anchor?: Anchor;
+  170 |     ada?: number;
+  171 |     soleVoter?: boolean;
+  172 |     stakeRegistered?: boolean;
+  173 |   } = {}
+  174 | ): Promise<TestWallet> {
+  175 |   const wallet = await testWallet(name);
+  176 |   await ensureFunded(wallet, ada);
+  177 |   // Under the stake lock, so a concurrent ensureStakeRegistered of this wallet
+  178 |   // cannot submit a second registration.
+  179 |   await withStakeLock(wallet, async () => {
+  180 |     const withStake =
+  181 |       stakeRegistered && !(await isStakeAddressRegistered(wallet.stakeAddress));
+  182 |     if (!(await isDRepRegistered(wallet))) {
+  183 |       if (!anchor && !soleVoter) {
+  184 |         const { url, dataHash } = await uploadMetadataAndGetJsonHash();
+  185 |         anchor = { url, dataHash };
+```
