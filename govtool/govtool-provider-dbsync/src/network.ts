@@ -296,12 +296,38 @@ export function mapProtocolParams(row: ProtocolParamsRow): ProtocolParams | unde
  * follow each pool's reward account (from its latest registration or update
  * before the epoch) to that account's latest vote delegation before the
  * epoch, which is the state the epoch-boundary snapshot was taken from.
+ *
+ * For the tip epoch, a DRep that voted or sent a registration or update
+ * certificate since the snapshot counts as active, and one that retired since
+ * without registering again does not, as in a live action's tally
+ * (aggregates.ts, RENEWED and RETIRED): the denominator holds the stake behind
+ * the votes it is shown against. A past epoch keeps its snapshot's answer.
+ * `snap` is the last transaction before the tip epoch, NULL for any other,
+ * which leaves `renewed` and `retired` empty.
  */
 export const STAKE_DISTRIBUTION_SQL = `WITH ${TIP_EPOCH_CTE},
 target AS (SELECT COALESCE($1::int, (SELECT epoch_no FROM tip)) AS epoch_no),
+snap AS (
+  SELECT (SELECT t.id FROM tx t WHERE t.block_id <= lb.max_block ORDER BY t.block_id DESC, t.id DESC LIMIT 1) AS tx
+    FROM (SELECT max(x.id) AS max_block
+            FROM (SELECT b.id FROM block b, target, tip
+                   WHERE target.epoch_no = tip.epoch_no AND b.epoch_no = tip.epoch_no - 1 OFFSET 0) x) lb),
+renewed AS (
+  SELECT vp.drep_voter AS hash_id FROM voting_procedure vp, snap
+   WHERE snap.tx IS NOT NULL AND vp.drep_voter IS NOT NULL AND vp.tx_id > snap.tx
+  UNION
+  SELECT r.drep_hash_id FROM drep_registration r, snap
+   WHERE snap.tx IS NOT NULL AND (r.deposit IS NULL OR r.deposit > 0) AND r.tx_id > snap.tx),
+retired AS (
+  SELECT r.drep_hash_id AS hash_id FROM drep_registration r, snap
+   WHERE snap.tx IS NOT NULL AND r.deposit < 0 AND r.tx_id > snap.tx
+     AND NOT EXISTS (SELECT 1 FROM drep_registration again
+                      WHERE again.drep_hash_id = r.drep_hash_id AND again.deposit > 0 AND again.tx_id > r.tx_id)),
 dd AS (
   SELECT count(*) AS n,
-         sum(d.amount) FILTER (WHERE h.raw IS NOT NULL AND d.active_until >= d.epoch_no) AS active_dreps,
+         sum(d.amount) FILTER (WHERE h.raw IS NOT NULL
+                                 AND (d.active_until >= d.epoch_no OR d.hash_id IN (SELECT hash_id FROM renewed))
+                                 AND d.hash_id NOT IN (SELECT hash_id FROM retired)) AS active_dreps,
          sum(d.amount) FILTER (WHERE h.raw IS NULL AND h.view = 'drep_always_abstain') AS always_abstain,
          sum(d.amount) FILTER (WHERE h.raw IS NULL AND h.view = 'drep_always_no_confidence') AS always_no_confidence
     FROM drep_distr d JOIN drep_hash h ON h.id = d.hash_id
@@ -355,9 +381,12 @@ export interface StakeDistributionRow {
 /**
  * Omitted versus zero, per SPEC.md §3.2: a DRep field is present only when
  * `drep_distr` has been computed for the epoch, and then a target nobody
- * delegates to is a known `"0"`. The SPO total is present only when every pool
- * row for the epoch carries a voting power. `totalLiveStake` is never served:
- * it needs the live UTxO of every delegated address, which is a full scan.
+ * delegates to is a known `"0"`. db-sync writes a `pool_stat` row for every
+ * pool it counted blocks for and leaves `voting_power` NULL for a pool outside
+ * the SPO voting distribution (`mkPoolStats`), such as one that retired during
+ * the epoch, so a NULL counts as 0. The SPO total is omitted only when no row
+ * has a voting power, as before Conway. `totalLiveStake` is never served: it
+ * needs the live UTxO of every delegated address, which is a full scan.
  */
 export function mapStakeDistribution(row: StakeDistributionRow): StakeDistribution {
   if (row.epoch_no === null) throw staleData('db-sync has no blocks');
@@ -371,9 +400,9 @@ export function mapStakeDistribution(row: StakeDistributionRow): StakeDistributi
     out.alwaysNoConfidenceVotingPower = toLovelace(row.always_no_confidence ?? 0);
   }
   const pools = toInt(row.pool_rows);
-  if (pools > 0 && toInt(row.pool_rows_with_vp) === pools && row.pool_voting_power !== null) {
+  if (pools > 0 && toInt(row.pool_rows_with_vp) > 0 && row.pool_voting_power !== null) {
     out.totalStakeControlledBySPOs = toLovelace(row.pool_voting_power);
-    // Known zeros once every pool is counted, like the DRep targets above.
+    // Known zeros once the pools are counted, like the DRep targets above.
     out.spoAlwaysAbstainVotingPower = toLovelace(row.spo_always_abstain ?? 0);
     out.spoAlwaysNoConfidenceVotingPower = toLovelace(row.spo_always_no_confidence ?? 0);
   }

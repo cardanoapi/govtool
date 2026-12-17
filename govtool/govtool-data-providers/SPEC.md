@@ -334,6 +334,11 @@ implementation returns the wrong id and the ledger rejects the transaction.
 ledger decides by for DReps and pools. The denominator must be **the total as it
 stood for that action**, not the current total, so a percentage is reproducible
 after the fact. A declared representation is served completely or not declared.
+A concluded action is tallied from the state the ledger decided it from, the
+start of its ratified or expired epoch (decisions.md D172): it counts the votes
+cast before that epoch, a voter's later vote, retirement, resignation or key
+change leaves it as it was, and a committee member who had left before it does
+not count (D173, D174).
 
 **Lifecycle** (`live`, `ratified`, `enacted`, `expired`, `dropped`) is returned
 on the entity. Filtering by status is **optional**, and a provider that does not
@@ -395,8 +400,11 @@ row. `delegatedAt`, `liveVotingPower` and `previousDRepId` are optional.
 filter between them. A not-voted row has no vote choice and no anchor.
 
 **Activity** is `x / y` — actions voted out of actions votable — **since the
-DRep registered**. Not a rolling window. `y` is the length of the unfiltered
-vote listing, so the headline number and the list explaining it cannot disagree.
+DRep's first registration**. Not a rolling window, and a later registration does
+not restart it: the window runs from the first registration to the DRep's
+retirement, or to now while it is registered, spells retired in between included
+(D182). `y` is the length of the unfiltered vote listing, so the headline number
+and the list explaining it cannot disagree.
 
 **Active vs inactive is a ledger fact.** The ledger tracks a DRep's expiry
 epoch, pushed forward by `drepActivity` whenever the DRep votes or re-registers;

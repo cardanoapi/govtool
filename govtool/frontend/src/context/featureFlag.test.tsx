@@ -355,7 +355,7 @@ describe("capability-derived feature flags", () => {
     expect(result.current.dRepDirectorySort.isSelectionStale("Activity")).toBe(
       false,
     );
-    expect(result.current.isFeatureAvailable("dashboard.committeeThreshold")).toBe(
+    expect(result.current.isFeatureAvailable("dashboard.metrics")).toBe(
       true,
     );
   });
@@ -403,6 +403,28 @@ describe("capability-derived feature flags", () => {
       expect(
         result.current.dRepDirectorySort.options.map(({ key }) => key),
       ).toEqual(["VotingPower", "Random"]);
+    });
+
+    it("offers the delegator sort only when the backend counts delegators", () => {
+      withCapabilities(
+        makeFeatureSet({ options: { "drepDirectory.sort": ["votingPower", "delegators"] } }),
+      );
+      const { result } = renderHook(() => useFeatureFlag(), {
+        wrapper: FeatureFlagProvider,
+      });
+      expect(
+        result.current.dRepDirectorySort.options.map(({ key }) => key),
+      ).toEqual(["VotingPower", "Delegators"]);
+
+      withCapabilities(
+        makeFeatureSet({ options: { "drepDirectory.sort": ["votingPower"] } }),
+      );
+      const { result: withheld } = renderHook(() => useFeatureFlag(), {
+        wrapper: FeatureFlagProvider,
+      });
+      expect(withheld.current.dRepDirectorySort.isSelectionStale("Delegators")).toBe(
+        true,
+      );
     });
 
     it("reports GovTool's forced `Activity` default as stale and falls back", () => {
@@ -490,7 +512,7 @@ describe("capability-derived feature flags", () => {
   describe("whole-feature gate", () => {
     it("reports a refused feature as unavailable", () => {
       withCapabilities(
-        makeFeatureSet(unavailable("dashboard.committeeThreshold")),
+        makeFeatureSet(unavailable("dashboard.metrics")),
       );
 
       const { result } = renderHook(() => useFeatureFlag(), {
@@ -498,7 +520,7 @@ describe("capability-derived feature flags", () => {
       });
 
       expect(
-        result.current.isFeatureAvailable("dashboard.committeeThreshold"),
+        result.current.isFeatureAvailable("dashboard.metrics"),
       ).toBe(false);
     });
 
@@ -512,7 +534,7 @@ describe("capability-derived feature flags", () => {
       });
 
       expect(
-        result.current.isFeatureAvailable("dashboard.committeeThreshold"),
+        result.current.isFeatureAvailable("dashboard.metrics"),
       ).toBe(true);
     });
 

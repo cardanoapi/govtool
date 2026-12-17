@@ -12,7 +12,9 @@ export type DRepVotingPowerListResponse = {
   view: string;
   /** NULL for the predefined options, which have no credential hash. */
   hashRaw: string | null;
-  votingPower: ApiInteger;
+  /** Null when there is no figure: a predefined option the provider has no
+   *  figure for, or a DRep with none in the newest snapshot (D179). */
+  votingPower: ApiInteger | null;
   givenName: string | null;
 };
 
@@ -26,6 +28,7 @@ export const drepListSorts = [
   'Activity',
   'RegistrationDate',
   'Status',
+  'Delegators',
 ] as const;
 export type DRepListSort = (typeof drepListSorts)[number];
 
@@ -62,8 +65,30 @@ export type DRepListItem = {
   votingPower: ApiInteger | null;
   status: DRepStatus;
   type: DRepType;
+  /** The newest registration or update certificate, as the Haskell backend
+   *  dated a row; the registration-date sort orders by it. */
   latestTxHash: string | null;
   latestRegistrationDate: string;
+  /**
+   * The DRep's LATEST registration certificate: its ISO time (null when the
+   * provider gives it no time) and transaction. An update never moves it; a
+   * registration after retiring does. Participation on the dashboard counts
+   * from here, whereas the provider's `activity` counts from the first
+   * registration. Not in the Haskell body (D182).
+   */
+  registrationDate: string | null;
+  /** Never null: every DRep has a registration. */
+  registrationTxHash: string;
+  /**
+   * The epoch of that same certificate. Never null: the contract requires it,
+   * so this is set where `registrationDate` is not.
+   */
+  registrationEpoch: number;
+  /**
+   * Stake addresses delegated to the DRep, from the provider (db-sync and
+   * Koios count them); null where it supplies none. Not in the Haskell body.
+   */
+  delegatorCount: number | null;
   metadataError: string | null;
   /**
    * CIP-119 `doNotList` from the DRep's document; the directory hides such a

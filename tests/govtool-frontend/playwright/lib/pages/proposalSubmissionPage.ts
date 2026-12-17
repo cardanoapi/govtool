@@ -48,7 +48,6 @@ export default class ProposalSubmissionPage {
     "propose-a-governance-action-button"
   );
   readonly registerBtn = this.page.getByTestId("register-button");
-  readonly skipBtn = this.page.getByTestId("skip-button");
   readonly confirmBtn = this.page.getByTestId("confirm-modal-button");
 
   readonly continueBtn = this.page.getByTestId("continue-button");
@@ -145,7 +144,7 @@ export default class ProposalSubmissionPage {
   }
 
   async goto() {
-    await this.page.goto(`${environments.frontendUrl}/proposal_discussion`);
+    await this.page.goto(`${environments.frontendUrl}/proposals`);
 
     await this.verifyIdentityBtn.click();
     await setUsernameIfPrompted(this.page);

@@ -11,6 +11,7 @@ import {
   type DRep,
   type DRepSort,
   type DRepVoteRow,
+  type RegistrationEvent,
 } from '@govtool/data-providers/chain-data';
 
 import { CacheService } from 'src/cache/cache.service';
@@ -44,6 +45,7 @@ import {
 import { DocumentStore } from 'src/metadata/document-store';
 import { readAll } from 'src/common/snapshot';
 import { ProposalService } from 'src/proposal/proposal.service';
+import type { SeoDRep } from 'src/seo/seo.types';
 import {
   GovernanceActionSortMode,
   GovernanceActionType,
@@ -100,6 +102,14 @@ function isPredefinedView(
   return identifier in PREDEFINED_VIEW;
 }
 
+/**
+ * The DRep's newest registration or update certificate. `latestUpdate` is
+ * only ever one sent after the latest registration, so it wins when present.
+ */
+function newestCertificate(drep: DRep): RegistrationEvent {
+  return drep.registration.latestUpdate ?? drep.registration.latest;
+}
+
 function isNotFound(error: unknown): boolean {
   return (
     typeof error === 'object' &&
@@ -148,6 +158,40 @@ export class DRepService {
       documentBody(this.documents.document({ url, hash })) ??
         (await resolveBody(this.metadata, { url, hash })),
     );
+  }
+
+  /**
+   * One DRep for the SEO pages, from the cached directory snapshot and the
+   * stored document only: a page load never waits on a document fetch.
+   */
+  async storedSeoDRep(id: string): Promise<SeoDRep | null> {
+    const candidates = tryLegacyDRepCandidates(id);
+    if (candidates === undefined) return null;
+    const dreps = await this.getCachedDReps('');
+    const drep = dreps.find((d) => candidates.includes(d.id));
+    return drep === undefined ? null : this.toSeoDRep(drep);
+  }
+
+  /** Every DRep in the directory snapshot, for the sitemap. */
+  async storedSeoDReps(): Promise<SeoDRep[]> {
+    const dreps = await this.getCachedDReps('');
+    return dreps.map((drep) => this.toSeoDRep(drep));
+  }
+
+  private toSeoDRep(drep: DRep): SeoDRep {
+    const item = this.withStoredProfile(this.toLegacyListItem(drep));
+    return {
+      view: item.view,
+      givenName: item.givenName,
+      objectives: item.objectives,
+      status: item.status,
+      votingPower:
+        item.votingPower === null ? null : BigInt(String(item.votingPower)),
+      doNotList: item.doNotList,
+      metadataError: item.metadataError,
+      hasMetadata: item.url !== null,
+      latestRegistrationDate: item.latestRegistrationDate,
+    };
   }
 
   /**
@@ -203,16 +247,17 @@ export class DRepService {
   }
 
   /**
-   * The legacy endpoint answered 0 for a credential with no distribution row.
-   * Voting power is a field on the DRep now rather than a lookup of its own,
-   * so an unknown credential is a `NOT_FOUND` and becomes the same 0.
+   * The DRep's figure in the newest snapshot, or null when there is none: a
+   * DRep registered since the snapshot (db-sync), one whose amount the
+   * provider did not report (Koios), or an id that names no DRep (a
+   * `NOT_FOUND`). Null, never 0 (D179); the legacy endpoint answered 0.
    */
-  async getVotingPower(drepId: string): Promise<ApiInteger> {
+  async getVotingPower(drepId: string): Promise<ApiInteger | null> {
     return this.cacheService.getOrSet('drepVotingPower', drepId, () =>
       asHttp(async () => {
         const drep = await this.findDRep(legacyDRepCandidates(drepId));
         return drep?.votingPower === null || drep?.votingPower === undefined
-          ? 0
+          ? null
           : dbInteger(drep.votingPower.amount);
       }),
     );
@@ -254,8 +299,9 @@ export class DRepService {
                     // NULL for the predefined options, which have no credential —
                     // exactly as the legacy endpoint reported them.
                     hashRaw: null,
-                    votingPower: dbInteger(
-                      distribution?.[PREDEFINED_VIEW[identifier]] ?? 0,
+                    // Null, never 0, when the provider has no figure (D179).
+                    votingPower: toLegacyNullableInteger(
+                      distribution?.[PREDEFINED_VIEW[identifier]],
                     ),
                     givenName: null,
                   },
@@ -282,9 +328,10 @@ export class DRepService {
                   // directory, whose search takes CIP-105.
                   view: drepIdToCip105(drep.id),
                   hashRaw: drepIdToHex(drep.id),
+                  // Null, never 0, for a DRep with no snapshot figure (D179).
                   votingPower:
                     drep.votingPower == null
-                      ? 0
+                      ? null
                       : dbInteger(drep.votingPower.amount),
                   // The DRep's CIP-119 name, through the metadata service.
                   givenName:
@@ -333,6 +380,12 @@ export class DRepService {
         const latest = drep.registration.latest;
         const registeredWithAnchor =
           latest.anchor === undefined ? hasAnchor : latest.anchor !== null;
+        // While registered, the transaction named is the certificate that set
+        // the current anchor, or cleared it: the newest registration or
+        // update, as the Haskell backend reported it. The registration itself
+        // is a directory row's `registrationTxHash` (D182).
+        const current = registered ? newestCertificate(drep) : latest;
+        const asDRep = registered ? hasAnchor : registeredWithAnchor;
 
         return {
           isScriptBased: drep.isScriptBased ?? false,
@@ -347,13 +400,11 @@ export class DRepService {
             drep.votingPower === null
               ? null
               : dbInteger(drep.votingPower.amount),
-          dRepRegisterTxHash: registeredWithAnchor ? latest.txRef.txHash : null,
+          dRepRegisterTxHash: asDRep ? current.txRef.txHash : null,
           // Retirement is dated on the contract but not attributed to a
           // transaction.
           dRepRetireTxHash: null,
-          soleVoterRegisterTxHash: registeredWithAnchor
-            ? null
-            : latest.txRef.txHash,
+          soleVoterRegisterTxHash: asDRep ? null : current.txRef.txHash,
           soleVoterRetireTxHash: null,
           // The CIP-119 body, resolved through the metadata service; null
           // when it is not configured or the document does not resolve.
@@ -387,6 +438,9 @@ export class DRepService {
     const isName =
       search !== '' && tryLegacyDRepCandidates(search) === undefined;
     const snapshot = await this.getCachedDReps(isName ? '' : search);
+    // The Activity sort ranks by `activity.voted`: every action the DRep has
+    // voted on, under any of its registrations, so it has no start date. The
+    // dashboard's participation counts from the latest registration (D182).
     const activityVotes = new Map(
       snapshot.flatMap((drep) =>
         drep.activity === undefined
@@ -404,8 +458,13 @@ export class DRepService {
     }
 
     dreps = this.filterDRepsBySearchRule(dreps, search);
+    // Whether rows carry counts is one answer for the whole directory (D181),
+    // not for the rows this search read: a search by id that finds no DRep
+    // sorts to an empty page, as every other sort does.
+    const hasDelegatorCounts =
+      sort === 'Delegators' && (await this.hasDelegatorCounts());
     dreps = await asHttp(() =>
-      this.sortDReps(dreps, sort, seed, activityVotes),
+      this.sortDReps(dreps, sort, seed, activityVotes, hasDelegatorCounts),
     );
 
     // Every document is fetched ahead into the store, so rows are read from
@@ -712,8 +771,19 @@ export class DRepService {
       // reconstructed from its registration.
       status: LEGACY_STATUS[drep.status],
       type: LEGACY_KIND[drep.kind],
-      latestTxHash: drep.registration.latest.txRef.txHash,
-      latestRegistrationDate: drep.registration.latest.at.time ?? '',
+      // The newest registration or update certificate, as the Haskell
+      // backend dated it, so the registration-date sort orders a DRep by its
+      // last change.
+      latestTxHash: newestCertificate(drep).txRef.txHash,
+      latestRegistrationDate: newestCertificate(drep).at.time ?? '',
+      // The latest registration itself, which an update does not move and a
+      // registration after retiring does. The dashboard counts participation
+      // from it; `activity` counts from the first registration (D182).
+      registrationTxHash: drep.registration.latest.txRef.txHash,
+      registrationDate: drep.registration.latest.at.time ?? null,
+      registrationEpoch: drep.registration.latest.at.epoch,
+      // Optional on the provider: absent means it cannot count, not zero.
+      delegatorCount: drep.delegatorCount ?? null,
       // Whether an anchor resolved is the metadata service's answer, and this
       // backend has none wired; the same goes for every field below.
       metadataError: null,
@@ -826,11 +896,22 @@ export class DRepService {
     });
   }
 
+  /**
+   * Whether the provider counts each DRep's delegators: it fills the
+   * contract's optional `delegatorCount` on directory rows or never does
+   * (D177), so the cached directory snapshot answers it.
+   */
+  async hasDelegatorCounts(): Promise<boolean> {
+    const snapshot = await this.getCachedDReps('');
+    return snapshot.some((drep) => drep.delegatorCount !== undefined);
+  }
+
   private async sortDReps(
     dreps: DRepListItem[],
     sort?: DRepListSort,
     seed?: string,
     activityVotes: ReadonlyMap<string, number> = new Map(),
+    hasDelegatorCounts = false,
   ): Promise<DRepListItem[]> {
     const copied = [...dreps];
 
@@ -874,6 +955,21 @@ export class DRepService {
       case 'Status':
         return copied.sort(
           (a, b) => this.statusOrder(a.status) - this.statusOrder(b.status),
+        );
+
+      case 'Delegators':
+        if (!hasDelegatorCounts) {
+          throw new ChainDataError(
+            'CAPABILITY_UNSUPPORTED',
+            'The configured chain-data provider does not count DRep delegators',
+          );
+        }
+        // Most delegators first; a DRep without a count goes last. Counts tie
+        // often, so voting power orders a tie.
+        return copied.sort(
+          (a, b) =>
+            (b.delegatorCount ?? -1) - (a.delegatorCount ?? -1) ||
+            compareIntegers(b.votingPower ?? -1, a.votingPower ?? -1),
         );
 
       case 'Random':

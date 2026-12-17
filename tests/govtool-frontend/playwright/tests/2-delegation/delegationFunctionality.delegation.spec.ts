@@ -58,10 +58,11 @@ test.describe("Delegate to others", () => {
     );
 
     await expect(page.getByTestId(`${dRepId}-delegated-card`)).toBeVisible();
+    // The card's test id names the DRep; its menu is that DRep's.
     await expect(
       page
         .getByTestId(`${dRepId}-delegated-card`)
-        .getByTestId(`${dRepId}-copy-id-button`)
+        .getByTestId(`${dRepId}-menu-button`)
     ).toHaveCount(1, {
       timeout: 60_000,
     });
@@ -103,8 +104,8 @@ test.describe("Change delegation", () => {
     await expect(
       page
         .getByTestId(`${dRepIdFirst}-delegated-card`)
-        .getByTestId(`${dRepIdFirst}-copy-id-button`)
-    ).toHaveText(`(CIP-105) ${dRepIdFirst}`, { timeout: 60_000 });
+        .getByTestId(`${dRepIdFirst}-menu-button`)
+    ).toHaveCount(1, { timeout: 60_000 });
 
     // verify delegation
     await dRepDirectoryPage.delegateToDRep(dRepIdSecond);
@@ -114,8 +115,8 @@ test.describe("Change delegation", () => {
     await expect(
       page
         .getByTestId(`${dRepIdSecond}-delegated-card`)
-        .getByTestId(`${dRepIdSecond}-copy-id-button`)
-    ).toHaveText(`(CIP-105) ${dRepIdSecond}`, { timeout: 60_000 });
+        .getByTestId(`${dRepIdSecond}-menu-button`)
+    ).toHaveCount(1, { timeout: 60_000 });
   });
 });
 
@@ -141,12 +142,13 @@ test.describe("Register DRep state", () => {
     test.setTimeout(testInfo.timeout + environments.txTimeOut);
 
     await dRepPage.getByTestId("register-as-sole-voter-button").click();
-    await dRepPage.getByTestId("continue-button").click();
-    await expect(
-      dRepPage.getByTestId("registration-transaction-submitted-modal")
-    ).toBeVisible({ timeout: 60_000 });
-    await dRepPage.getByTestId("confirm-modal-button").click();
-    await waitForTxConfirmation(dRepPage);
+    await waitForTxConfirmation(dRepPage, async () => {
+      await dRepPage.getByTestId("continue-button").click();
+      await expect(
+        dRepPage.getByTestId("registration-transaction-submitted-modal")
+      ).toBeVisible({ timeout: 60_000 });
+      await dRepPage.getByTestId("confirm-modal-button").click();
+    });
 
     // Checks in dashboard
     await expect(dRepPage.getByText("You are a Direct Voter")).toBeVisible({
@@ -164,12 +166,13 @@ test.describe("Register DRep state", () => {
     test.setTimeout(testInfo.timeout + environments.txTimeOut);
 
     await dRepPage.getByTestId("register-as-sole-voter-button").click();
-    await dRepPage.getByTestId("continue-button").click();
-    await expect(
-      dRepPage.getByTestId("registration-transaction-submitted-modal")
-    ).toBeVisible({ timeout: 60_000 });
-    await dRepPage.getByTestId("confirm-modal-button").click();
-    await waitForTxConfirmation(dRepPage);
+    await waitForTxConfirmation(dRepPage, async () => {
+      await dRepPage.getByTestId("continue-button").click();
+      await expect(
+        dRepPage.getByTestId("registration-transaction-submitted-modal")
+      ).toBeVisible({ timeout: 60_000 });
+      await dRepPage.getByTestId("confirm-modal-button").click();
+    });
     await expect(dRepPage.getByText("You are a Direct Voter")).toBeVisible({
       timeout: 60_000,
     });
@@ -200,20 +203,23 @@ test("2G. Should delegate to myself", async ({ browser }, testInfo) => {
 
   await dRepDirectoryPage.delegateToDRep(dRepId);
 
-  await expect(
-    dRepDirectoryPage.currentPage.getByTestId(`${dRepId}-delegate-button`)
-  ).not.toBeVisible({ timeout: 60_000 });
-  await expect(
-    dRepDirectoryPage.currentPage.getByTestId(`${dRepId}-copy-id-button`)
-  ).toHaveCount(1, {
-    timeout: 60_000,
-  });
+  // A DRep delegated to itself keeps its own list card (no separate
+  // delegated card, which shows another DRep), and the card's delegate
+  // button goes once the delegation is the current one.
+  const ownCard = dRepDirectoryPage.currentPage.getByTestId(
+    `${dRepId}-drep-card`
+  );
+  await expect(ownCard).toBeVisible({ timeout: 60_000 });
+  await expect(ownCard.getByTestId(`${dRepId}-delegate-button`)).toHaveCount(
+    0,
+    { timeout: 60_000 }
+  );
 });
 
 test.describe("Multiple delegations", () => {
   test.use({ walletName: "adaHolder05", singleUseWallet: true });
 
-  test("2R. Should display a modal indicating waiting for previous transaction when delegating if the previous transaction is not completed", async ({
+  test("2R. Should not let a second delegation start while the previous one is pending", async ({
     page,
   }) => {
     const dRepDirectoryPage = new DRepDirectoryPage(page);
@@ -225,16 +231,20 @@ test.describe("Multiple delegations", () => {
     await dRepDirectoryPage.searchInput.fill(dRepIdFirst);
 
     await page.getByTestId(`${dRepIdFirst}-delegate-button`).click();
+    await page.getByTestId("continue-to-wallet-button").click();
+
     await expect(page.getByTestId("alert-warning")).toHaveText(/in progress/i, {
       timeout: 60_000,
     });
+    // The review dialog stays open over the directory until hidden.
+    await page.getByTestId("delegation-review-hide").click();
 
+    // The directory disables Delegate while a delegation is pending, rather
+    // than let the user sign a second one and then say it must wait.
     await dRepDirectoryPage.searchInput.fill(dRepIdSecond);
-    await page.getByTestId(`${dRepIdSecond}-delegate-button`).click();
-
-    await expect(page.getByTestId("transaction-inprogress-modal")).toBeVisible({
-      timeout: 60_000,
-    });
+    await expect(
+      page.getByTestId(`${dRepIdSecond}-delegate-button`)
+    ).toBeDisabled({ timeout: 60_000 });
   });
 });
 
@@ -251,10 +261,11 @@ test.describe("No confidence delegation", () => {
     await dRepDirectoryPage.goto();
 
     await dRepDirectoryPage.automaticDelegationOptionsDropdown.click();
-    await page
-      .getByTestId("signal-no-confidence-on-every-vote-delegate-button")
-      .click();
-    await waitForTxConfirmation(page);
+    await waitForTxConfirmation(page, () =>
+      page
+        .getByTestId("signal-no-confidence-on-every-vote-delegate-button")
+        .click()
+    );
 
     const balance = await adaBalance(wallet!);
     await expect(

@@ -10,6 +10,7 @@ import type { Response } from 'express';
 
 import { CacheService } from '../src/cache/cache.service';
 import type { ConfigService } from '../src/config/config.service';
+import type { DRepService } from '../src/drep/drep.service';
 import { isAvailable } from '../src/system/capabilities';
 import { ProposalService } from '../src/proposal/proposal.service';
 import { SystemService } from '../src/system/system.service';
@@ -235,9 +236,14 @@ describe('the survey.linkedVoting feature', () => {
   const features = (surveys: boolean) => {
     const chain = {
       system: { getCapabilities: () => Promise.resolve(env(capabilities)) },
+      accounts: {},
       ...(surveys && { surveys: { getDefinition: found() } }),
     } as unknown as ChainDataApiV1;
-    return new SystemService(chain, cache()).getFeatures();
+    // The survey gate does not read the directory.
+    const dreps = {
+      hasDelegatorCounts: () => Promise.resolve(false),
+    } as unknown as DRepService;
+    return new SystemService(chain, cache(), dreps).getFeatures();
   };
 
   it('is available when the provider has the surveys namespace', async () => {

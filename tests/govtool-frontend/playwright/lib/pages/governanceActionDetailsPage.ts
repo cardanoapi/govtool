@@ -5,6 +5,7 @@ import { randomUUID } from "crypto";
 import metadataBucketService from "@services/metadataBucketService";
 import { IProposal } from "@types";
 import { withTxConfirmation } from "lib/transaction.decorator";
+import { toGovActionUrlId } from "@helpers/encodeDecode";
 
 export default class GovernanceActionDetailsPage {
   readonly voteBtn = this.page.getByTestId("vote-button");
@@ -13,9 +14,9 @@ export default class GovernanceActionDetailsPage {
   readonly yesVoteRadio = this.page.getByTestId("yes-radio");
   readonly noVoteRadio = this.page.getByTestId("no-radio");
   readonly abstainRadio = this.page.getByTestId("abstain-radio");
-  readonly governanceActionType = this.page.getByText(
-    "Governance Action Type:"
-  );
+  readonly governanceActionType = this.page
+    .getByTestId("governance-action-details-header")
+    .locator('[data-testid$="-type"]');
   readonly showVotesBtn = this.page.getByTestId("show-votes-button");
   readonly submittedDate = this.page.getByTestId("submission-date");
   readonly expiryDate = this.page.getByTestId("expiry-date");
@@ -72,9 +73,10 @@ export default class GovernanceActionDetailsPage {
     return this.page;
   }
 
+  /** Takes "txHash#index" or a gov_action1… id. */
   async goto(proposalId: string) {
     await this.page.goto(
-      `${environments.frontendUrl}/governance_actions/${proposalId}`
+      `${environments.frontendUrl}/actions/${toGovActionUrlId(proposalId)}`
     );
   }
 

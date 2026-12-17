@@ -41,7 +41,7 @@ export const BACKEND_VERSION = '3.0.0';
  * When this was last reviewed against `src/`. A constant rather than
  * `new Date()`, so the digest a consumer compares does not change on restart.
  */
-export const BACKEND_CAPABILITIES_REVIEWED_AT = '2026-10-02T00:00:00Z';
+export const BACKEND_CAPABILITIES_REVIEWED_AT = '2026-12-01T00:00:00Z';
 
 /* ------------------------------------------------------------------------- */
 /* Vocabulary                                                                 */
@@ -131,7 +131,6 @@ const NO_ROUTE: Readonly<Partial<Record<FeatureId, Unavailable>>> = {
   ),
   'drep.delegatorList': notExposed('no /drep/{id}/delegators route'),
   'drep.registrationHistory': notExposed('no /drep/{id}/history route'),
-  'account.delegationHistory': notExposed('no delegation history route'),
   'account.stakeEvents': notExposed('no stake certificate route'),
   'committee.browse': notExposed(
     'this backend has no /committee/* routes; /network/metrics reads the ' +
@@ -189,14 +188,6 @@ const SUPPLIED_BY_BACKEND: readonly ControlId[] = [
  */
 const BACKEND_CAVEATS: readonly Caveat[] = [
   {
-    feature: 'account.votingPower',
-    kind: 'notExhaustive',
-    note:
-      'AdaHolderService.getVotingPower catches every failure and returns 0, ' +
-      'because /ada-holder/get-voting-power has always answered 0 rather ' +
-      'than erroring. A zero here is not evidence of zero stake.',
-  },
-  {
     feature: 'govAction.myVoteBadge',
     kind: 'impliedFilter',
     param: 'drepId',
@@ -214,8 +205,9 @@ const BACKEND_CAVEATS: readonly Caveat[] = [
       'assembles the counters from the DRep counts, the proposal total, the ' +
       'committee and the stake distribution. The five no resource owns — ' +
       'delegator and delegation counts, DRep vote count, CIP-119 compliance ' +
-      'and direct voters — are reported as 0, and so is the DRep stake total ' +
-      'under a provider that cannot aggregate it.',
+      'and direct voters — are null, and so is any counter the provider ' +
+      'omits, such as the DRep stake total under a provider that cannot ' +
+      'aggregate it (D179).',
   },
   {
     feature: 'drep.directory',
@@ -274,20 +266,29 @@ function providerControls(
  * of naming it.
  */
 /**
- * Which optional chain-data members the provider has. Availability is the
+ * What the provider can serve beyond its declaration. Availability is the
  * interface (SPEC.md §4): an absent namespace is the only way a provider says
- * it cannot serve something, so it is read off the provider object, not off
- * its declaration.
+ * it cannot serve something, so `surveys` and `delegationHistory` are read off
+ * the provider object, not off its declaration. `drepDelegatorCounts` is read
+ * off the directory's data instead, since the count is an optional field on
+ * the rows, not a member.
  */
 export interface ProviderSurface {
   /** `chain.surveys`: CIP-179 survey definitions (SPEC.md §5.6). */
   surveys: boolean;
+  /**
+   * `chain.accounts.listDelegationHistory`, behind
+   * /account/{stakeKey}/delegation-history. Absent means not served.
+   */
+  delegationHistory?: boolean;
+  /** Directory rows carry `delegatorCount` (D177), which the delegator sort orders by. */
+  drepDelegatorCounts: boolean;
 }
 
 export function backendFeatures(
   provider: ProviderCapabilities,
   network: NetworkId,
-  surface: ProviderSurface = { surveys: false },
+  surface: ProviderSurface = { surveys: false, drepDelegatorCounts: false },
 ): FeatureSet {
   const options = providerControls(provider);
   for (const control of SUPPLIED_BY_BACKEND) {
@@ -296,14 +297,21 @@ export function backendFeatures(
     delete options[control];
   }
 
-  // Sorting in memory cannot recover activity omitted from directory rows.
-  if (!provider.sorts.dreps.includes('activity')) {
+  // Sorting in memory cannot recover activity or delegator counts omitted
+  // from directory rows.
+  const unsortable = [
+    ...(provider.sorts.dreps.includes('activity') ? [] : ['activity']),
+    ...(surface.drepDelegatorCounts ? [] : ['delegators']),
+  ];
+  if (unsortable.length > 0) {
     options['drepDirectory.sort'] = [
       'votingPower',
       'registrationDate',
+      'activity',
       'status',
       'random',
-    ];
+      'delegators',
+    ].filter((sort) => !unsortable.includes(sort));
   }
 
   const unavailable: Partial<Record<FeatureId, Unavailable>> = {};
@@ -312,6 +320,14 @@ export function backendFeatures(
     Unavailable,
   ][]) {
     unavailable[feature] = why;
+  }
+  if (!surface.delegationHistory) {
+    unavailable['account.delegationHistory'] = {
+      cause: 'noSource',
+      reason:
+        'The configured chain-data provider does not serve delegation ' +
+        'history (accounts.listDelegationHistory).',
+    };
   }
   if (!surface.surveys) {
     unavailable['survey.linkedVoting'] = {

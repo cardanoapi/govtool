@@ -282,6 +282,13 @@ test('getStakeDistribution maps every computed field and never serves live stake
   });
 });
 
+test('the tip epoch counts DReps renewed since its snapshot as active; a past epoch keeps its snapshot', () => {
+  assert.match(STAKE_DISTRIBUTION_SQL, /WHERE target\.epoch_no = tip\.epoch_no AND b\.epoch_no = tip\.epoch_no - 1 OFFSET 0/);
+  assert.match(STAKE_DISTRIBUTION_SQL, /snap\.tx IS NOT NULL AND vp\.drep_voter IS NOT NULL AND vp\.tx_id > snap\.tx/);
+  assert.match(STAKE_DISTRIBUTION_SQL, /snap\.tx IS NOT NULL AND \(r\.deposit IS NULL OR r\.deposit > 0\) AND r\.tx_id > snap\.tx/);
+  assert.match(STAKE_DISTRIBUTION_SQL, /d\.active_until >= d\.epoch_no OR d\.hash_id IN \(SELECT hash_id FROM renewed\)/);
+});
+
 test('getStakeDistribution({ epoch }) binds the epoch; without one it binds null', async () => {
   const { chainData, db } = provider([[STAKE_DISTRIBUTION_SQL, (params) => [{ ...stakeRow, epoch_no: params[0] ?? 1430 }]]]);
   assert.equal((await chainData.network.getStakeDistribution({ epoch: 1400 })).data.epoch, 1400);
@@ -300,8 +307,17 @@ test('getStakeDistribution({ epoch }): future or never-snapshotted epochs are NO
   await rejectsWith(() => current.chainData.network.getStakeDistribution({ epoch: -1 }), 'INVALID_INPUT');
 });
 
+// Before Conway no pool_stat row has a voting power: there is no SPO total.
+const noVotingPowerRow = {
+  ...stakeRow,
+  pool_rows_with_vp: '0',
+  pool_voting_power: null,
+  spo_always_abstain: null,
+  spo_always_no_confidence: null,
+};
+
 test('getStakeDistribution: SPO default-vote sums are omitted with the SPO total', async () => {
-  const { chainData } = provider([[STAKE_DISTRIBUTION_SQL, [{ ...stakeRow, pool_rows_with_vp: '600' }]]]);
+  const { chainData } = provider([[STAKE_DISTRIBUTION_SQL, [noVotingPowerRow]]]);
   const { data } = await chainData.network.getStakeDistribution();
   assert.ok(!('spoAlwaysAbstainVotingPower' in data));
   assert.ok(!('spoAlwaysNoConfidenceVotingPower' in data));
@@ -324,9 +340,20 @@ test('getStakeDistribution: a computed distribution with no predefined delegator
   assert.equal(data.alwaysNoConfidenceVotingPower, '0');
 });
 
-test('getStakeDistribution: SPO total omitted when any pool lacks a voting power', async () => {
-  const row = { ...stakeRow, pool_rows_with_vp: '600' };
+test('getStakeDistribution: a pool outside the SPO voting distribution counts as 0', async () => {
+  // db-sync writes a pool_stat row for every pool it counted blocks for and
+  // leaves voting_power NULL for one the ledger does not count, such as a pool
+  // that retired during the epoch (mainnet epoch 671: 2,813 of 2,814 rows).
+  const row = { ...stakeRow, pool_rows: '2814', pool_rows_with_vp: '2813' };
   const { chainData } = provider([[STAKE_DISTRIBUTION_SQL, [row]]]);
+  const { data } = await chainData.network.getStakeDistribution();
+  assert.equal(data.totalStakeControlledBySPOs, '1553042315738513');
+  assert.equal(data.spoAlwaysAbstainVotingPower, '41000000000000');
+  assert.equal(data.spoAlwaysNoConfidenceVotingPower, '0');
+});
+
+test('getStakeDistribution: SPO total omitted when no pool has a voting power', async () => {
+  const { chainData } = provider([[STAKE_DISTRIBUTION_SQL, [noVotingPowerRow]]]);
   const { data } = await chainData.network.getStakeDistribution();
   assert.ok(!('totalStakeControlledBySPOs' in data));
 });

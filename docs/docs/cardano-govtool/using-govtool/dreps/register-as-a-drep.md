@@ -1,5 +1,5 @@
 ---
-description: How to register as a DRep
+description: "How to register as a DRep with GovTool: fill in your CIP-119 DRep profile, store it off-chain, and pay the refundable DRep deposit."
 ---
 
 # Register as a DRep
@@ -10,7 +10,7 @@ description: How to register as a DRep
 
     <div align="left"><figure><img src="/img/gitbook/Artboard%20Copy%201000.webp" alt=""><figcaption></figcaption></figure></div>
 2.  **Roles and Responsibilities**\
-    The "Roles & Responsibilities" screen explains what a DRep does, and tells you about the refundable deposit (the amount comes from the `drepDeposit` protocol parameter). If you previously retired as a DRep, this step is skipped.
+    The "Roles & Responsibilities" screen explains what a DRep does, and tells you about the refundable deposit (the amount comes from the `drepDeposit` protocol parameter). If you previously retired as a DRep, you start from "Reactivate as DRep" on your dashboard instead, and a "Register as a DRep again" screen replaces this step: click "Continue to Register again".
 
 
     <div align="left"><figure><img src="/img/gitbook/drep%20reg%202.webp" alt=""><figcaption></figcaption></figure></div>
@@ -21,7 +21,7 @@ description: How to register as a DRep
     * **Image**: a URL to an image, or a base64-encoded image
     * **References**: **Links** (social media or other web pages) and **Identity** links (ideally a page that clearly shows your DRep ID). Up to 7 of each; each description is limited to 80 characters.
     * **Payment Address**: an address for receiving payments
-    * **Do Not List**: tick this if you don't want to appear in the GovTool DRep Directory
+    * **Do Not List**: tick this if you don't want to appear in the GovTool [DRep Directory](https://gov.tools/dreps)
 
     This information will be displayed on your DRep page, and is publicly available to all users of GovTool.
 4.  **Data storage confirmation**\
@@ -64,12 +64,13 @@ description: How to register as a DRep
     &#x20;
 
     <figure><img src="/img/gitbook/drep%20reg%207.webp" alt=""><figcaption></figcaption></figure>
-12. **Your transaction will be submitted to the blockchain**
+12. **Confirm**\
+    GovTool follows your transaction: "Registration transaction submitted!" while it waits for Cardano to confirm it. You can leave the page; your dashboard shows the registration once it is confirmed.
 
 
     <figure><img src="/img/gitbook/drep%20reg%208.webp" alt=""><figcaption></figcaption></figure>
 13. **Now you are registered as a DRep**\
-    The registration transaction also delegates your own Voting Power to your new DRep ID, and registers your stake key if it wasn't registered yet (which requires an additional refundable stake key deposit).
+    Once Cardano confirms it, the page says "You're now a DRep" and shows your DRep ID, with "Back to Dashboard" and "View your profile". The registration transaction also delegates your own Voting Power to your new DRep ID, and registers your stake key if it wasn't registered yet (which requires an additional refundable stake key deposit).
 
 
     <figure><img src="/img/gitbook/drep%20reg%209.webp" alt=""><figcaption></figcaption></figure>
@@ -116,7 +117,7 @@ Your transaction will be checked and submitted:
 
 <figure><img src="/img/gitbook/image%20%283%29.webp" alt=""><figcaption></figcaption></figure>
 
-You can return to the dashboard, and when the transaction is submitted, you will see your DRep registration there.
+GovTool follows the transaction on the Confirm step until it says "You're now a DRep". You can also return to the dashboard, which shows your DRep registration once it is confirmed.
 
 <figure><img src="/img/gitbook/image%20%284%29.webp" alt=""><figcaption></figcaption></figure>
 

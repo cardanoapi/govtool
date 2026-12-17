@@ -4,7 +4,7 @@ import { convertDRep, fetchFirstActiveDRepDetails } from "@helpers/dRep";
 import { functionWaitedAssert } from "@helpers/waitedLoop";
 import DRepDetailsPage from "@pages/dRepDetailsPage";
 import DRepDirectoryPage from "@pages/dRepDirectoryPage";
-import { expect, Locator } from "@playwright/test";
+import { expect } from "@playwright/test";
 import { test } from "@fixtures/walletExtension";
 import { DRepStatus, IDRep, PaginatedDRepResponse } from "@types";
 
@@ -17,6 +17,7 @@ enum SortOption {
   RegistrationDate = "RegistrationDate",
   VotingPower = "VotingPower",
   Status = "Status",
+  Delegators = "Delegators",
 }
 
 const statusRank: Record<DRepStatus, number> = {
@@ -48,6 +49,11 @@ test("2K_2. Should sort DReps", async ({ page }) => {
   await dRepDirectory.sortAndValidate(
     SortOption.Status,
     (d1, d2) => statusRank[d1.status] <= statusRank[d2.status]
+  );
+
+  await dRepDirectory.sortAndValidate(
+    SortOption.Delegators,
+    (d1, d2) => (d1.delegatorCount ?? -1) >= (d2.delegatorCount ?? -1)
   );
 });
 
@@ -93,8 +99,8 @@ test("2O. Should load more DReps on show more (Deprecated)", async ({ page }) =>
   const dRepDirectory = new DRepDirectoryPage(page);
   await dRepDirectory.goto();
 
-  let dRepIdsBefore: Locator[];
-  let dRepIdsAfter: Locator[];
+  let dRepIdsBefore: string[];
+  let dRepIdsAfter: string[];
 
   await functionWaitedAssert(
     async () => {
@@ -124,33 +130,20 @@ test("2O. Should load more DReps on show more (Deprecated)", async ({ page }) =>
   }
 });
 
-test("2K_1. Should filter DReps", async ({ page }) => {
+test("2K_1. Should filter DReps by status", async ({ page }) => {
   const dRepFilterOptions: DRepStatus[] = ["Active", "Inactive", "Retired"];
 
   const dRepDirectory = new DRepDirectoryPage(page);
   await dRepDirectory.goto();
 
-  await dRepDirectory.filterBtn.click();
-  await page.getByTestId(`Active-checkbox`).click();
-
-  // Single filter
+  // Status is a single choice; the directory opens on Active.
   for (const option of dRepFilterOptions) {
-    await dRepDirectory.filterDReps([option]);
-    await dRepDirectory.validateFilters([option], dRepFilterOptions);
-    await dRepDirectory.unFilterDReps([option]);
+    await dRepDirectory.filterByStatus(option);
+    await dRepDirectory.validateFilters([option]);
   }
 
-  // Multiple filters
-  const multipleFilterOptionNames = [...dRepFilterOptions];
-  while (multipleFilterOptionNames.length > 1) {
-    await dRepDirectory.filterDReps(multipleFilterOptionNames);
-    await dRepDirectory.validateFilters(
-      multipleFilterOptionNames,
-      dRepFilterOptions
-    );
-    await dRepDirectory.unFilterDReps(multipleFilterOptionNames);
-    multipleFilterOptionNames.pop();
-  }
+  await dRepDirectory.filterByStatus("");
+  await expect(dRepDirectory.statusFilterBtn).toHaveText(/All/);
 });
 
 test("2M. Should access dRep directory page on disconnected state", async ({
@@ -174,10 +167,7 @@ test.describe("DRep dependent tests", () => {
   test("2P. Should enable sharing of DRep details", async ({
     page,
     context,
-    isMobile,
   }) => {
-    // The DRep page shows its share button from 1020px wide only.
-    test.skip(isMobile, "Share button is desktop only");
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     const dRepDetailsPage = new DRepDetailsPage(page);
@@ -190,7 +180,7 @@ test.describe("DRep dependent tests", () => {
       navigator.clipboard.readText()
     );
     expect(copiedText).toEqual(
-      `${environments.frontendUrl}/drep_directory/${dRepId}`
+      `${environments.frontendUrl}/dreps/${dRepId}`
     );
   });
 
@@ -218,7 +208,9 @@ test.describe("DRep dependent tests", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
 
     await dRepDirectoryPage.searchInput.fill(dRepId);
-    await page.getByTestId(`${dRepId}-copy-id-button`).click();
+    // The copy items are in the card's menu; this one copies the CIP-105 id.
+    await dRepDirectoryPage.openDRepMenu(dRepId);
+    await page.getByTestId(`${dRepId}-copy-legacy-id-button`).click();
     await expect(page.getByText("Copied to clipboard")).toBeVisible({
       timeout: 60_000,
     });
@@ -255,7 +247,7 @@ Object.values(["script drep", "drep"]).forEach((type, index) => {
       type === "drep" ? false : true
     );
 
-    await page.goto(`/drep_directory/${dRepId}`);
+    await page.goto(`/dreps/${dRepId}`);
     await responsePromise;
 
     await expect(

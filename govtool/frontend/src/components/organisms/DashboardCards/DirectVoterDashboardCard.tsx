@@ -7,7 +7,8 @@ import { PendingTransaction } from "@context";
 import { useTranslation } from "@hooks";
 import { VoterInfo } from "@models";
 import { DashboardActionCard, DashboardActionCardProps } from "@molecules";
-import { correctVoteAdaFormat, openInNewTab } from "@utils";
+import { adaOrUnknown, correctVoteAdaFormat, openInNewTab } from "@utils";
+import { lastRole } from "@/utils/drepDashboard";
 import { LINKS } from "@/consts/links";
 
 type DirectVoterDashboardCardProps = {
@@ -24,7 +25,7 @@ export const DirectVoterDashboardCard = ({
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const ada = correctVoteAdaFormat(votingPower ?? 0);
+  const ada = adaOrUnknown(votingPower, correctVoteAdaFormat);
 
   // learn more button
   const learnMoreButton: LoadingButtonProps = {
@@ -65,7 +66,6 @@ export const DirectVoterDashboardCard = ({
             children: t("dashboard.cards.directVoter.retire"),
             dataTestId: "retire-as-sole-voter-button",
             onClick: () => navigate(PATHS.retireAsDirectVoter),
-            sx: { backgroundColor: "arcticWhite" },
           },
           { ...learnMoreButton, variant: "text" },
         ],
@@ -84,7 +84,8 @@ export const DirectVoterDashboardCard = ({
     }
 
     // was registered
-    if (voter?.wasRegisteredAsSoleVoter) {
+    // Retired as a direct voter, not merely registered as one before switching.
+    if (voter && lastRole(voter) === "directVoter") {
       return {
         buttons: [
           {

@@ -10,7 +10,8 @@ import {
   DashboardActionCard,
   DashboardActionCardProps,
 } from "@molecules";
-import { correctVoteAdaFormat, openInNewTab } from "@utils";
+import { adaOrUnknown, correctVoteAdaFormat, openInNewTab } from "@utils";
+import { lastRole } from "@/utils/drepDashboard";
 import { LINKS } from "@/consts/links";
 
 type DRepDashboardCardProps = {
@@ -43,7 +44,7 @@ export const DRepDashboardCard = ({
 
   const navigateToDrepDirectory = () => {
     if (dRep) {
-      navigate(PATHS.dashboardDRepDirectoryDRep.replace(":dRepId", dRep.view), {
+      navigate(PATHS.dRepDirectoryDRep.replace(":dRepId", dRep.view), {
         state: { enteredFromWithinApp: true },
       });
     }
@@ -65,14 +66,16 @@ export const DRepDashboardCard = ({
             <Trans
               i18nKey="dashboard.cards.drep.retirementInProgressWithGivenName"
               values={{
-                deposit: correctVoteAdaFormat(voter?.deposit),
+                deposit: adaOrUnknown(voter?.deposit, correctVoteAdaFormat),
                 givenName: voter?.givenName,
               }}
             />
           ) : (
             <Trans
               i18nKey="dashboard.cards.drep.retirementInProgress"
-              values={{ deposit: correctVoteAdaFormat(voter?.deposit) }}
+              values={{
+                deposit: adaOrUnknown(voter?.deposit, correctVoteAdaFormat),
+              }}
             />
           ),
           transactionId: pendingTransaction?.retireAsDrep.transactionHash,
@@ -95,7 +98,6 @@ export const DRepDashboardCard = ({
             dataTestId: "view-drep-details-button",
             onClick: navigateToDrepDirectory,
             variant: "outlined",
-            sx: { backgroundColor: "arcticWhite" },
           },
           {
             children: t("dashboard.cards.drep.retire"),
@@ -111,12 +113,15 @@ export const DRepDashboardCard = ({
       };
     }
 
+    // Retired as a DRep, not merely registered as one before switching.
+    const wasDRep = lastRole(voter) === "drep";
+
     // common buttons for was registered or not registered
     const wasRegisteredOrNotRegisteredButtons: DashboardActionCardProps["buttons"] =
       [
         {
           children: t(
-            voter.wasRegisteredAsDRep
+            wasDRep
               ? "dashboard.cards.drep.reRegister"
               : "dashboard.cards.drep.register",
           ),
@@ -124,7 +129,7 @@ export const DRepDashboardCard = ({
           onClick: () => navigate(PATHS.registerAsdRep),
           variant: "contained",
         },
-        voter.wasRegisteredAsDRep
+        wasDRep
           ? {
               children: t("learnMore"),
               dataTestId: "register-learn-more-button",
@@ -134,7 +139,7 @@ export const DRepDashboardCard = ({
       ];
 
     // was registered
-    if (voter?.wasRegisteredAsDRep) {
+    if (wasDRep) {
       return {
         buttons: wasRegisteredOrNotRegisteredButtons,
         description: voter?.givenName ? (

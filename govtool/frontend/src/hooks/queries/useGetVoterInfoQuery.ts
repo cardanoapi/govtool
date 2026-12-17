@@ -27,7 +27,7 @@ export const useGetVoterInfo = (options?: { enabled?: boolean }) => {
     pendingTransaction?.registerAsDirectVoter ||
     pendingTransaction?.retireAsDrep ||
     pendingTransaction?.retireAsDirectVoter;
-  const { data } = useQuery({
+  const { data, error } = useQuery({
     queryKey: [
       QUERY_KEYS.useGetDRepInfoKey,
       voterTransaction?.transactionHash,
@@ -36,6 +36,11 @@ export const useGetVoterInfo = (options?: { enabled?: boolean }) => {
     ],
     enabled: !!dRepID && (options?.enabled ?? true),
     queryFn: () => getVoterInfo(dRepID),
+    // Submitting a registration moves the key to a new, empty entry; keep the
+    // same wallet's voter meanwhile, or pages following it flash a spinner
+    // and drop their state. Never across wallets.
+    placeholderData: (previous, previousQuery) =>
+      (previousQuery?.queryKey[2] === dRepID ? previous : undefined),
     // Read again while a registration or retirement is pending, and for a
     // while after the frontend stopped waiting for one: a registration that
     // lands after its 3-minute expiry would otherwise show only on reload.
@@ -48,5 +53,9 @@ export const useGetVoterInfo = (options?: { enabled?: boolean }) => {
     },
   });
 
-  return { voter: data };
+  return {
+    voter: data,
+    // A read that failed, as opposed to one still loading.
+    isVoterInfoUnavailable: !!error && data === undefined,
+  };
 };

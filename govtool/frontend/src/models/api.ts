@@ -1,4 +1,8 @@
 import { GovernanceActionType } from "@/types/governanceAction";
+import type {
+  GovernanceActionStatus,
+  GovernanceActionVoteAggregate,
+} from "./governanceActions";
 
 export type EpochParams = {
   block_id: number | null;
@@ -94,24 +98,26 @@ export type NetworkInfo = {
   networkName: Network;
 };
 
+/** Each figure is null when the backend's data source does not have it. */
 export type NetworkTotalStake = {
-  totalStakeControlledByDReps: number;
-  totalStakeControlledBySPOs: number;
-  alwaysAbstainVotingPower: number;
-  alwaysNoConfidenceVotingPower: number;
+  totalStakeControlledByDReps: number | null;
+  totalStakeControlledBySPOs: number | null;
+  alwaysAbstainVotingPower: number | null;
+  alwaysNoConfidenceVotingPower: number | null;
 };
 
+/** A counter the backend does not have is null, never 0 (D179). */
 export type NetworkMetrics = {
-  uniqueDelegators: number;
-  totalDelegations: number;
-  totalGovernanceActions: number;
-  totalDRepVotes: number;
-  totalRegisteredDReps: number;
-  totalDRepDistr: number;
-  totalActiveDReps: number;
-  totalInactiveDReps: number;
-  totalActiveCIP119CompliantDReps: number;
-  totalRegisteredDirectVoters: number;
+  uniqueDelegators: number | null;
+  totalDelegations: number | null;
+  totalGovernanceActions: number | null;
+  totalDRepVotes: number | null;
+  totalRegisteredDReps: number | null;
+  totalDRepDistr: number | null;
+  totalActiveDReps: number | null;
+  totalInactiveDReps: number | null;
+  totalActiveCIP119CompliantDReps: number | null;
+  totalRegisteredDirectVoters: number | null;
   noOfCommitteeMembers: number;
   quorumNumerator: number;
   quorumDenominator: number;
@@ -120,7 +126,8 @@ export type NetworkMetrics = {
 export type VoterInfo = {
   dRepRegisterTxHash: string | null;
   dRepRetireTxHash: string | null;
-  deposit: number;
+  /** null when the provider does not know it; shown as "—", never 0. */
+  deposit: number | null;
   givenName: string | null;
   imageHash: string | null;
   imageUrl: string | null;
@@ -151,6 +158,7 @@ export enum DRepListSort {
   RegistrationDate = "RegistrationDate",
   Status = "Status",
   Random = "Random",
+  Delegators = "Delegators",
 }
 
 type Reference = {
@@ -163,14 +171,30 @@ export type DrepDataDTO = {
   deposit: number;
   drepId: string;
   isScriptBased: boolean;
+  /** The newest registration or update certificate's date. */
   latestRegistrationDate: string;
+  /**
+   * The latest registration certificate's date and transaction, without the
+   * updates after it. Absent from backends that predate them; read through
+   * registrationDateOf (utils/drepDashboard.ts).
+   */
+  registrationDate?: string | null;
+  /** That certificate's epoch, known even where its date is not. */
+  registrationEpoch?: number | null;
+  registrationTxHash?: string | null;
   latestTxHash?: string;
   metadataHash?: string;
   status: DRepStatus;
   type: "DRep" | "SoleVoter";
   url?: string;
   view: string;
-  votingPower?: number;
+  /**
+   * null when there is no figure in the newest snapshot: the DRep registered
+   * since, or the provider reported no amount. Shown as "—", never 0 (D179).
+   */
+  votingPower: number | null;
+  /** Current delegators, where the backend's provider counts them; else null. */
+  delegatorCount?: number | null;
   imageUrl: string | null;
   identityReferences: Reference[];
   linkReferences: Reference[];
@@ -245,6 +269,13 @@ export type ProposalData = {
     signature?: string;
   }[];
   json?: Record<string, unknown>;
+  /**
+   * Each role's tally, once /proposal/list rows carry it (no backend sends it
+   * yet); empty where the provider has none.
+   */
+  voteAggregates?: GovernanceActionVoteAggregate[];
+  /** How the action ended, once /drep/getVotes rows carry it; no backend sends it yet. */
+  status?: GovernanceActionStatus;
 } & SubmittedVotesData;
 
 export type NewConstitutionAnchor = {
@@ -261,7 +292,8 @@ export type CurrentDelegation = {
   dRepHash: string | null;
   dRepView: string | null;
   isDRepScriptBased: boolean;
-  txHash: string | null;
+  /** "" when the backend's provider cannot tell the transaction. */
+  txHash: string;
 } | null;
 
 export type Infinite<T> = {
@@ -274,7 +306,8 @@ export type Infinite<T> = {
 type DRepVotingPower = {
   view: string;
   hashRaw: string;
-  votingPower: number;
+  /** Null for a predefined option the backend has no figure for. */
+  votingPower: number | null;
   givenName: string | null;
 };
 
